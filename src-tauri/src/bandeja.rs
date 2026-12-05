@@ -10,7 +10,8 @@ use tauri::tray::TrayIconBuilder;
 use tauri::{AppHandle, Emitter, Manager};
 
 use crate::estado::Estado;
-use crate::ventanas::{app as ventana_app, overlay};
+use crate::ventanas::{app as ventana_app, overlay};  
+
 
 pub fn construir(app: &AppHandle) -> tauri::Result<()> {
     let abrir = MenuItem::with_id(app, "app", "Abrir la app", true, None::<&str>)?;
