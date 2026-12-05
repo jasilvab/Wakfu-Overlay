@@ -1,0 +1,42 @@
+[package]
+name = "wakfu-companion"
+version.workspace = true
+edition.workspace = true
+description = "Wakfu Companion: app compañera + overlay de combate. Solo lee los logs del juego."
+
+[[bin]]
+name = "wakfu-companion"
+path = "src/main.rs"
+
+[features]
+capa = ["dep:gtk-layer-shell"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+wakfu-modelo.workspace = true
+wakfu-logs.workspace = true
+wakfu-combate.workspace = true
+wakfu-botin.workspace = true
+wakfu-almacen.workspace = true
+wakfu-pasadas.workspace = true
+wakfu-catalogo.workspace = true
+wakfu-builds.workspace = true
+wakfu-wakfuli.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+tauri = { version = "2.12", features = ["tray-icon", "image-png"] }
+tauri-plugin-single-instance = "2"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+x11rb = { version = "0.13", features = ["randr"] }
+# ventana del overlay sin gestor de ventanas (override-redirect), como Overwolf
+gtk = "0.18"
+# overlay nativo de Wayland (capa «overlay» del compositor, sin foco): como los paneles de KDE.
+# Necesita la librería del sistema gtk-layer-shell (pacman -S gtk-layer-shell); scripts/compilar.sh
+# activa la función `capa` sola si la encuentra.
+# v0_6: is_supported, is_layer_window, set_keyboard_mode (gtk-layer-shell ≥ 0.6 del sistema)
+gtk-layer-shell = { version = "0.8", features = ["v0_6"], optional = true }

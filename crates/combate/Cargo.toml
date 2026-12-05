@@ -1,0 +1,15 @@
+[package]
+name = "wakfu-combate"
+version.workspace = true
+edition.workspace = true
+description = "Parser de combate, historial, vista del overlay y caza Modulox (a partir de los logs, solo lectura)."
+
+[dependencies]
+wakfu-modelo.workspace = true
+wakfu-logs.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+indexmap.workspace = true
+chrono.workspace = true
+unicode-normalization.workspace = true

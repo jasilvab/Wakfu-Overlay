@@ -1,0 +1,14 @@
+[package]
+name = "wakfu-almacen"
+version.workspace = true
+edition.workspace = true
+description = "Base de datos SQLite de la app: esquema, migraciones, guardar/leer cada colección e importar los datos antiguos."
+
+[dependencies]
+wakfu-modelo.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rusqlite.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

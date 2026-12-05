@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Permisos de las dos ventanas: la app compañera y el overlay.","local":true,"windows":["app","overlay"],"permissions":["core:default"]}}

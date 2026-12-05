@@ -1,0 +1,826 @@
+# Monstruos de la enciclopedia de Wakfu (ES), sacado del bestiario el 2026-11-11.
+# nombre|gfx|nivel máximo|J si es jefe supremo. La imagen es assets/img/monstruos/<gfx>.png
+Lágrima de Ogrest|143604539|1|J
+Mimic fragmentado|101100834|245|
+Mimic dulce|101100834|245|
+Mimic doméstico|101100834|245|
+Mimic de nación|101100834|245|
+Sapomorros|104000326|1|
+Wonejo|117402504|1|
+Mimic rúnico|101100834|245|
+Noxina|189504394|1|
+Tofu corrupto|181404015|2|
+Jalató stasiado|181404014|3|
+Mercenario de Brakmar|166603293|3|
+Mercenario de Bonta|166603293|3|
+Mercenario de Sufokia|166603293|3|
+Mercenario de Amakna|166603293|3|
+Miaumiau|108900833|6|
+Miaumiau blanco|117601209|6|
+Alma agitada|181404013|4|
+Mamá wonejo|117402505|8|
+Jalatín blanco|100200039|8|
+Jalatín negro|100200002|8|
+Bebé tofu|100100006|8|
+Larva nutricia|1014002819|5|
+Miaumiau angora|117602598|8|
+Tofu|100100004|12|
+Larva azul|101400123|18|
+Larva verde|101400125|18|
+Jalató de San Patírico|100201511|12|
+Jalató celestial|100201136|8|
+Larva blanca|101400735|18|
+Jalató amoroso|100201511|12|
+Dark wonejo|117402507|8|
+Jalató|100200001|12|
+Larva naranja|101400124|18|
+Larva violeta|101400785|18|
+Tofona|100100005|14|
+Jalalínea|100200041|14|
+Mein Kuyn|117601816|10|
+Pekewonejo|117402506|10|
+Kiryuk|127802785|10|
+Jefe de guerra jalató|100200003|18|
+Gorditofu|100100704|18|
+Esbirriador|178603774|16|
+Jalató dominante|100204085|23|
+Larva dominante|101404096|23|
+Tofu dominante|100104092|23|
+Rata esqueleto|102800927|23|
+Arakna|182804079|23|
+Contramaestre Terbax Manstock|178603778|20|
+Pío azul|101500088|30|
+Pío verde|101500090|30|
+Pío violeta|101500271|30|
+Gugu rojo|101500780|30|
+Gugu verde|101500781|30|
+Jalató esqueleto|100201533|26|
+Pío rojo|101500087|30|
+Gugu azul|101500782|30|
+Gugu violeta|101500783|30|
+Ganchudo el Acerado|100104101|28|
+Jalató Real|100200044|28|
+Abrakllota|182804077|27|
+Jalabujero el Abandonado|100204086|28|
+Tofu Real|100100050|28|
+Lartificia la Explosiva|101404097|28|
+Shin Larva|101402157|28|
+Arakna tejedora|182804078|29|
+Piolina|101500272|34|
+Guardia esqueleto|165303215|30|
+Abráknido|182804076|33|
+Guardia mal despierto|177704047|30|
+Torrejillä de ärenä|100500868|31|
+Pío dominante|101504093|38|
+Abráknido dominante|182804094|38|
+Mägdärenä|100500867|33|
+Momia de arena|177704055|35|
+Blii de frambuesa|126001359|35|
+Guarda|177704046|35|
+Mordeduro adiestrado|177704048|35|
+Khan Karkasa|112903893|35|
+Blii de limón|126001360|35|
+Blii de fresa|126001361|35|
+Blii de menta|126001362|35|
+Sargento momipnotizado|177704050|36|
+Mekan-0|177704049|36|
+Guardia momipnotizado|177704051|36|
+Mordeduro de ataque|177704052|36|
+Mekan-0 momidificado|177704053|36|
+Torrejä imperiäl|115600968|36|
+Agatank|193804650|45|
+Jadarmado|193804648|45|
+Esmeraldín|193804649|45|
+Pío Real|101501187|43|
+Marquesino, el Protector|182804098|43|
+Piupiu, el Artillero|101504100|43|
+Crujibola|129001451|42|
+Crujibola de la mina|129004880|42|
+Morfor|158102793|43|
+Muuumusca|100500980|42|
+Filibustero de Rano|1109805374|42|
+Mala semilla de girasol|101600135|42|
+Abraknela|182804107|43|
+Cästillo Enhärenädo|115600987|39|
+Rosa demoníaca|101600095|44|
+Glotón espinoso|101601275|44|
+Hermana de la costa|1109805373|44|
+Taponcendio|1110005380|44|
+Bwork incinerado|1110005379|44|
+Rosa tenebrosa|101600144|44|
+Muuugritón|121801220|44|
+Crujidor|129001452|44|
+Muuugresa|121801221|48|
+Crujidor de la mina|129004879|44|
+Malapiel|120501167|43|
+Batallante de los mares|1109805375|48|
+Crujidor ancestral de la mina|129004878|48|
+Girasol explosivo|101601274|48|
+Cojorsario|1109805377|48|
+Difunerario|1110005381|48|
+Fallecinerado dominante|1110005383|48|
+Diente de león diabólico|101600094|48|
+Crujidor ancestral|129001793|48|
+Totankemón|177704054|45|
+Prisionero brizlón|140001824|45|
+Planta contaminada|101601274|45|
+Diente de Lennon, el Universal|101601636|45|
+Pasador|120501168|46|
+Malajeta|120501168|46|
+Muuugritón dominante|121802118|53|
+Planta dominante|101602122|53|
+Crujidor dominante|129004369|53|
+Malcac|120501169|49|
+Jalató salvaje|158102765|50|
+Pätinojäldre|181704022|50|
+Clon del pätinojäldre|181704022|50|
+Surimi|132601583|51|
+Don Kangwejus|132601585|55|
+Jalalínea chamana|158102766|52|
+Crujenueces el Molesto|129004368|58|
+Planta Carnívora|101601726|58|
+Kralamar|188104239|57|
+Pohl el Pulpo|1109805376|58|
+Hark Saniss, Último gigante|1110005382|58|
+Cire Momore|183905357|58|
+Pacmuuungr la Hambrienta|121801632|58|
+Crujidor Real|129002198|58|
+Muuugresa Real|121802271|58|
+Parraguás|1110205386|57|
+Pekekoko|135501686|57|
+Eskualindroso|135901692|57|
+Agonía la Desenterrada|193804651|58|
+Rocío la Matinal|101600401|58|
+Jalatín salvaje|158102767|54|
+Jefe de guerra salvaje|158102764|55|
+Dark Maulusco|188104237|59|
+Eskualo martillo|188304242|59|
+Galería|102201284|55|
+Kokoko|135501687|59|
+Marthos|1110205385|59|
+Minero bwork|158402770|55|
+Albatroz|132901597|60|
+Bomber bwork|158402771|57|
+Eskualo lancero|135901694|63|
+Gorkoko|135501688|63|
+Kasrakol|188104238|63|
+Guerrero bwork|158402772|59|
+Escudacha|1110205387|63|
+Gankr|178603773|60|
+Kangwejator|132601584|64|
+Cybwork|158402773|61|
+Martilloseco dominante|1110205389|68|
+Eskualoco|135901693|68|
+Cangwejo dominante|132602115|68|
+Kokoko dominante|135502116|68|
+Vértigo|188104256|68|
+Jalatobill, el Cabalgador|158104401|68|
+Viernoche|100501383|65|
+Malapiel|120501760|65|
+Malcac|120501758|65|
+Armario|1111105450|65|
+Cuerbakesino|106400565|65|
+Viejo Binsón|1052|65|
+Malajeta|120501756|65|
+Leila|1111105445|65|
+Gran Jalató Salvaje|158102768|65|
+Jamajam|100501620|65|
+Jabatillo|100700052|68|
+Kralaboss|122102178|73|
+Tiburobusto|135902117|73|
+Jalapatillas, el Greñudo|158104371|73|
+Minilubo|105501435|72|
+Sapo Leila|1111105449|71|
+Grala|173803573|72|
+Kraken|188104255|73|
+Kokoblongo el Vertical|135502116|73|
+Pestruz|128802291|72|
+Moskito|100601070|72|
+Arpel|1111105447|71|
+Sapo Ydalipe|1111105453|71|
+Gorkokolost|135501703|73|
+Kangwalbino el Pálido|177804154|73|
+Enca|1111105446|71|
+Sapo Enca|1111105451|71|
+Cangwejo Real|132602285|73|
+Ydalipe|1111105448|71|
+Sapo Arpel|1111105452|71|
+Eskualo Real|135902197|73|
+Balí|100700057|72|
+Goel el Gólem|1110205388|73|
+Cuerbok|106400562|69|
+Ratíquita|107700210|70|
+Milubo|105501433|74|
+Jabalina|100700058|74|
+Portador de caja|173603712|70|
+Gran boo|120001132|74|
+Throll|158402774|70|
+Gramañón|173803568|74|
+Portador de caja|173803568|70|
+Arakna peluda|1103805104|74|
+Pestruzillo|128801446|74|
+Ratuesa|102801789|72|
+Arakna menor|1103805106|72|
+Cuerbik|106400568|72|
+Balí agresivo|100700054|78|
+Sanguijuela Tsu Tsu|100600901|78|
+Pestruzkito|128801447|78|
+Gracky|173803571|78|
+Araknita|103600280|74|
+Arakna mayor|1103805105|78|
+Miluba|105501434|78|
+Ratocina|102801790|74|
+Arakna dominante|1103805108|74|
+Jefe cuerbok|106400636|75|
+Araknomeka|177003708|75|
+Corbot C-200|173603696|75|
+Murciego|140501825|75|
+Pestruz dominante|128802126|82|
+Balí dominante|100702119|82|
+Ratagasd, el Marrón|107702129|83|
+Korbengralas|173803702|83|
+Boo dominante|120002120|83|
+Cuervocaso, el Barquero|106402132|83|
+Excarnus|138901819|80|J
+Corbot C-800|173603696|80|
+Grac Gyver|177003707|80|
+Huevo brizlón|140001839|80|
+Luna|105501456|80|
+Escaramosca|128401430|81|
+Minibrizlón|140001808|81|
+Escarabela|128401432|85|
+Balí Real|100701727|88|
+Zar Tsu Tsu|100601278|88|
+Luna Gigante|105501792|88|
+Grimm Berruguen|138601778|87|
+Murciego|140501829|87|
+Gusano cherniego inmaduro|152802462|87|
+Kadavérica|177103733|87|
+Orroquimaru, el Rastrero|173804370|88|
+Pestrunks el Viajante|128801631|88|
+Tigris Smis|120201407|88|
+Brizlochino|140001809|87|
+Ratafeo, el Tambaleante|107704481|88|
+Ausgría, Thor Pestruz|128802273|88|
+Abrakno Kadabrakno la maga|1103805109|88|
+Chamboo el Samurái|120001277|88|
+Joseju Piler|138604389|87|
+Chafer lancero|104701355|87|
+Chafer lancero de la mina|104704883|87|
+Rey Mystroolrio|133501898|87|
+Jabachlí el Casto|100701645|88|
+Viuda Negra|1103805107|88|
+Hombre milubo pelirrojo con canas|10553373|88|
+Mulligan, el Descartador|105502130|88|
+Ratafiés|107702313|84|
+Gusano cherniego voraz|152802463|89|
+Juanpi Ylsen|138601777|89|
+Ghul|140501827|89|
+Gran Orrok|173803587|85|
+Gárgolo|177103734|89|
+Long Brizlón|140001810|89|
+Cabeza de brizlón|140001820|89|
+The Undertroolker|133501897|89|
+Chafer arquero de la mina|104704881|89|
+Murciego rechoncho|140501825|89|
+Alfombrini|152802460|89|
+Chafer arquero|104701366|89|
+Escaraboss|128401429|90|
+Gran Bayotoro|138601779|93|
+Troolk Hoogan|133501896|93|
+Brizlón mágico|140001811|93|
+Chafer dominante|104701363|93|
+Tiburón maraquillo|152802461|93|
+Aplastelero|177103732|93|
+Chafer de élite de la mina|104704882|93|
+Ghulotony|140501828|93|
+Escaramelo|128401431|95|
+Escara dominante|128302125|98|
+Estirgélida, la Fría|140502133|98|
+Chafer de élite|104701364|98|
+Belcebrizlón|188604281|98|
+Chafo, el del Ocho|104701750|95|
+Vampyro|140501836|95|
+Milkar, el Maxilubo|105501794|95|J
+Magik Riktus dominante|120501171|105|
+Maltrahzero|120501166|105|
+Escaramelo el Derretido|128301738|103|
+Crujibola susurrado|145102083|102|
+Viktoria Franka Enstein|177103735|103|
+Glalito|150702359|102|
+Bilbylmeja Nacarada|152802464|103|
+Susurradores ballesteros|145102075|102|
+Cuermut|151002364|102|
+Trool del Río|152602443|103|
+Brizgalán|188604280|103|
+Escaradoro|128301738|103|
+Reina Brizlona|140001837|103|
+Chaferrancio el Anticuado|104701707|103|
+Monja|138601786|103|
+Bir Alffiguem|138604388|103|
+La Dama Blanca|177104393|103|
+Chaferloko, Rey Chafer|104701707|103|
+Gelatina de frambuesa|126001339|104|
+Crujidor susurrado|145102078|104|
+Bilbyboy de frambuesa|10|104|
+Bilbygirl de menta|11|104|
+Bilbygirl de limón|11|104|
+Gelatina de limón|126001358|104|
+Glalí|150702360|104|
+Etnop, el santo de los huevos|117903606|100|
+Raklur Decidemeollo|117904042|100|
+Malalengua Laboca|117904044|100|
+Glalí cornelado|150702362|104|
+Bilbyboy de fresa|10|104|
+Gelatina de menta|126001340|104|
+Gelatina de fresa|126001341|104|
+Susurrador abanderado|145102076|104|
+Mamiluba|151002366|104|
+Gnat, santo de las caracolas|117904016|100|
+Cojín para pienso mecanizado|117904040|100|
+Savhanna, la Sedosa|117904043|100|
+Neomonje|1115705820|100|J
+Cuerbela|151002365|104|
+Lerä Pästy|117904032|100|
+Carlo Agrio de la Vilardiente|117904039|100|
+Guardaespaldas|117904045|100|
+Neoteniente|1115705819|100|J
+Susurradores de infantería|145102074|108|
+Gran crujidor susurrado|145102084|108|
+Glalí enmasquelado|150702361|108|
+Mimut rabioso|151002367|108|
+Pumgla|150702372|113|
+Gelatina de regaliz|126002474|113|
+Chuchen, el Independiente|145102076|113|
+Cuerberg, la Hundidora|151004500|113|
+Peke charcoso|122602281|113|
+Cuervo Negro|101101150|110|J
+Magmog, el Jálrog|100200042|110|J
+Mekabra|150402350|110|
+Espíritu vengativo|1115705848|110|J
+Fhenris, el Mimut Solitario|151002384|118|
+Jyman|127802792|117|
+Príncipe Gelú|126004390|118|
+Sombrero Mágiko|120504520|118|
+Yech'Ti'Wawa|151002368|118|
+Susurrador Miaumiaulófilo|145102076|118|
+Kralaman|153902709|118|
+Puerkevil|153902714|118|
+Amigorro el Amable|120504520|118|
+Crugmita|149702339|117|
+Arquero norteño|150002346|117|
+Lady Glalí|150702363|118|
+Bilby Queen|153302469|118|
+Merkator|153902708|118|
+Guerrero charcoso|122602279|117|
+Megatún|153902710|118|
+Samaracito|187704228|117|
+Glalipazo, el Carraspeado|150704381|118|
+Pez alfombra|131501556|117|
+Mekarbok|150402351|114|
+Sámara cuático|187704230|119|
+Cruken polar|149702340|119|
+Chusmerluza|131501555|119|
+Cructita|149702341|119|
+Guarda norteño|150002345|119|
+Escorpico|160802967|115|
+Okhlar|127802787|119|
+Mamá charcosa|122602280|119|
+Bárbaro norteño|150002344|119|
+Pez zespadín|131501554|119|
+Mekanistro|150402352|117|
+Slashand|160802968|117|
+Emperador Gelax|1300035|123|
+Cactifloro|160802969|119|
+Jefe charcoso|122602278|123|
+Cruji d’Or|149702342|123|
+Sámara gordinflón|187704229|123|
+Pez muertambre|131501553|123|
+Black pekewabbit|154802559|120|
+Susurrón I|145102100|120|
+Mekazerker|150402353|120|
+Pampactus|160802970|121|
+Black wabbit|154802560|122|
+Charcoso dominante|122602123|128|
+Mekazord, el Combinado|150404384|128|
+Espíritu ancestral|160802982|128|
+Victim, el Frappé|127804392|128|
+Pischis dominante|131502114|128|
+Cactoblongo|160802971|123|
+Samarbón|187704236|128|
+Avalancho, el Ido|14974382|128|
+Fan el Rábano|1111705544|128|
+Kaviar la Berenjena|1111705543|128|
+Leviatún|177804172|125|
+Rastreador norteño|150002347|129|
+Matacando saltarín|161102975|125|
+Black awelito wabbit|154802562|125|
+Dragocerdo|143602430|125|J
+Imagen del conde Kontatrás|104702383|133|
+Amenita bicéfala|161102974|128|
+Tsubo|127803051|132|
+Bebé perforatroz|102200145|132|
+Chistosámara|187704235|133|
+Zespadín Negro|131501696|133|
+LeChark el Pirata|122601633|133|
+Crújian Jerry|149702343|133|
+Kya, Mizz Frizz|150002348|133|
+Gazpischos el Refrescante|131501638|133|
+Pekewabbit|155202565|132|
+Troolglodita|161502992|133|
+Mihmosa, el Florido|127804391|133|
+Charcoso Real|122602272|133|
+Zollo goldo|154502553|132|
+Black wabbit wodo|154802561|128|
+Espectrex, el Atormentador|127802827|133|
+Samarilion|187704231|133|
+Abráknido oscuro|104804888|132|
+Cegalobolla|1111705470|132|
+Puerroculto|1111705468|134|
+Sylargh|150402354|130|
+Perforatroz doméstico|187404221|134|
+Wabbit|155202566|134|
+Zollo|154502551|134|
+Viejo zollo ciego|154502552|130|
+Victus|127803043|134|
+Tronkónido oscuro|104804887|134|
+Haploide esporulador|161102973|131|
+Wabbit wodo|155202567|136|
+Zollo Juniol|154502550|136|
+Mazorcapo|1111705469|136|
+Abráknido Ancestral|104804886|138|
+Zollo viejo|154502552|138|
+Hexaku|127803050|138|
+Awelito wabbit|155202568|138|
+Hozpriora|182204064|134|
+Caniofaro aplastante|161102988|134|
+Perforatroz entrenado|187404222|138|
+Zanahowia zombi|1111705474|138|
+Piktus|160802972|135|
+Don Peleón|182204063|136|
+Abráknido dominante|104802121|142|
+Doña Borgoña|182204062|138|
+Parasizanahowia dominante|1111705472|143|
+Perfonan, el Bárbaro|187404270|143|
+Hapipop, el Agitador|161104373|143|
+Zollo Glis|154504385|143|
+Wambo|155202583|143|
+Curador de Sombra|70|140|
+Guerrero de Sombra|80|140|
+Protector de Sombra|10|140|
+Vilenya|180103926|140|
+Motivador de Sombra|10|140|
+Arquero de Sombra|90|140|
+Suma sacerdotisa Sydonia|182204060|141|
+Copampino|182204061|142|
+Cofrosaurio|163603090|147|
+Perfowarrior|187404254|148|
+Lin Shi, Empeladol Zollo|154502555|148|
+Gwan Visiw Wabbit|155202570|148|
+Gris XIII|187404269|148|
+Roble Blando|104804874|148|
+Abrasivo el Decapante|104800398|148|
+Ugipcio el Maldito|1111705473|148|
+Guawdia wabbit|155602579|147|
+Yonoesío, el Inocente|161104372|148|
+Bulbomatorral|1102905036|147|
+Chaqueador|1111905477|147|
+Jafaw el Genio|154802563|148|
+Pekewabbit huesudo|155202606|147|
+Mihmol, el Empalador|127803048|148|
+Blop flautista|195604777|147|
+Zollix|154502554|148|
+Bulldaga enano|162903076|147|
+Calabaciflor, Gran maestro culinario|1111705471|148|
+Wabbit huesudo|155202604|149|
+Ates, el Challampano|161102977|145|
+Adiestrador hojalarga|162903077|149|
+Bulbiflor|1102905035|149|
+Mantisesina|1111905475|149|
+Caballanza|163603091|149|
+Blop Dylan|195604778|149|
+Cofre malicioso|163603090|146|
+Caballewo wabbit|155602578|151|
+Wobot|155602580|151|
+Zombbit wodo|155202608|151|
+Apotecario macabrasivo|162903078|151|
+Jefe wobot|155602581|151|
+Anucofre|163603092|151|
+Escarabasto|1111905476|153|
+Awelito zombbit vendado|155202607|153|
+Bulbambú|1102905037|153|
+Sramva|162903079|153|
+Caballanza de trola|163603091|149|
+Tiwadow wabbit|155602577|153|
+Kamarácnido|163603093|153|
+Blop tamborrudo|195604779|153|
+Megakrosmo|150403101|150|
+Krosmoglob de seguridad|159303071|150|
+Esbirro de la eminencia|163403122|150|
+Krosmogólem desincronizado|150403515|150|
+Krosmoglob desincronizado|159303514|150|
+Explorador de la eminencia|163403122|150|
+Krosmogólem de seguridad|150403518|150|
+Blop dominante|118800992|157|
+Anutrolano|163603092|152|
+Caballewo Negwo|155604387|158|
+Kamarada, la Espléndida|162904375|158|
+Escarazur dominante|1111905479|158|
+Sramollín, el Chimeneador|162904374|158|
+Plantala dominante|1102905038|158|
+Igow, el Cabeza de Tuwco|155202626|158|
+Tal Kasha|109605000|155|J
+Rykaón|109605001|155|J
+Pirámide elemental|109605002|155|J
+Fraudokama|163603093|155|
+Elitechizo|120501769|165|
+Mago encapuchado|129401464|165|
+Elitandarte|120501767|165|
+Asesino encapuchado|40|165|
+Elitiro|120501768|165|
+Elitespada|120501766|165|
+Protector encapuchado|10|165|
+Riktus de Élite dominante|120501758|165|
+Tymador desbordado|120201408|162|
+Andy Sonesto, el Llavero|163603094|163|
+Blop el Centelleante|137201736|163|
+Wipley, la Supewviviente|155602583|163|
+Blopgang Amadeus Blopzart|195604780|163|
+Gwan Wabbit GM|155202605|163|
+Venonusto, el Devorasombras|162903080|163|
+Sir Adura, el Encerrado|163403101|163|
+Patapikot|13482455|162|
+Bulbruto|1102905040|163|
+Bombyxolita Endopterígota|1111905478|163|
+Zombowabbit el Putrefacto|155202572|163|
+Ordagova|169303395|162|
+Arqueobombyx el Especial|1111905480|163|
+Wey Wabbit|155602582|163|
+Discípulo de Raval|163403098|163|
+Mento|169203392|162|
+Azur el Bulboso|1102905039|163|
+Tym Adorrojo|120201409|162|
+Tankorazón|187204215|166|
+Sangrocente|187204216|166|
+Patator|13482454|164|
+Loradante|169203393|164|
+Goreloj|169303397|164|
+Berserkermana|187204214|166|
+Tymadortista|120201407|168|
+Siclick|169203394|168|
+Lapso|169303396|168|
+Patapatas|13482453|168|
+Rastrejón herido|186604203|165|
+Encapuchado dominante|10|173|
+Patapinxo dominante|134601705|173|
+Soniquete, el Supersónico|169204356|173|
+Tymador dominante|120201407|173|
+Lav'Hos, el Cronometrado|169304355|173|
+Ignemikhal|1116505888|170|J
+Garras de Acero|143603582|170|J
+Remington Smis|197902018|178|
+Kaníbola vudú|179403857|177|
+Dionatrapa|179403862|177|
+Rib'Eri, el Chilenoso|169304357|178|
+Mamapinxo|13482452|178|
+Vertox, el Intemporal|169303398|178|
+Rapyodo, el Infrecuenciable|169203399|178|
+Soldadermana, la Fundida|187204304|178|
+Capuchino el Energizante|129401464|178|
+Bebé gerbilinda|1103905128|177|
+Rompetibias|122401234|178|
+Psikokópata|179403858|177|
+Buly, el Extorsionador|187204232|178|
+Pájaro del Tiempo|169204358|178|
+Rictus el Expresivo|120501170|178|
+Archimonstruo Patkilla el Caballero|197905017|178|
+Cazador Delnilo|181103968|177|
+Kali|187204217|178|
+Riktus Enmascarado|120501771|178|
+Papapinxo el Rígido|134602127|178|
+Javeho|129402228|178|
+Pandócil|1103005043|177|
+Tropiliana|179403863|179|
+Kokoloso|179403860|179|
+Kaníbola zeprot|179403856|179|
+Shamán Delnilo|181103970|179|
+Pandikaze|1103005041|179|
+Gerbilinda|1103905129|179|
+Kaníbola lug|179403855|183|
+Feramona|179403861|183|
+Abuelito gerbilinda|1103905130|183|
+Pandido|1103005042|183|
+Kokolériko|179403859|183|
+Destripador Delnilo|181103969|183|
+Gerbilinda dominante|1103905132|188|
+Rocaliente|189004316|188|
+Rocarámbano|189004317|188|
+Kanibolasombra|179403979|188|
+Ekoko|179404354|188|
+Pandisidente dominante|1103005044|188|
+Coco Ensurrío|181104352|188|
+Tóxica, la Planta Mágica|179404353|188|
+Ful Moon|143603870|185|J
+Bolrag de Dor'Mor|190004324|195|
+Gulnaz de Dor'Mor|190004325|195|
+Rastrejón|186604203|195|
+War'Hg magmático|190004326|195|
+Jadarmado|193804661|195|
+Esmeraldín|193804662|195|
+Tejoso|186604205|195|
+Tejardor|186604204|195|
+Agatank|193804663|195|
+Espinanta|179403866|193|
+Plaguétido|1103105049|192|
+Koko, el Kolgado|179403865|193|
+Barbakó Kokonan|179403867|193|
+Rey Delnilo|181103971|193|
+Fantasma de tanuki chan|1103205055|192|
+Fantasma de yokai|1103205056|192|
+Mamá Gerbilinda|1103905131|193|
+Míster Coco, el Dandy|181103972|193|
+Dragoloso|186704208|192|
+Pandora|1103005046|193|
+Pic Achú el eléctrico|1103905133|193|
+Kanibolístero|179403864|193|
+Gengas Kin|179403868|193|
+Amaníaco|189004258|192|
+Pandémiko el Enfermo|1103005045|193|
+Dragonito vivaz|143604168|190|J
+Sulfurado|189004259|194|
+Fantasma de pandulo|1103205054|194|
+Plagandul|1103105048|194|
+Gentilbúho|1104005136|194|
+Dragonito feroz|143604167|190|J
+Minibuhatrás|1104005134|194|
+Dragohuevo guerrero|186704210|194|
+Esquistérico|189004257|198|
+Mago buhatrás|1104005135|198|
+Dragohuevo cocido|186704209|198|
+Plagueroz|1103105047|198|
+Fantasma de pandido|1103205053|198|
+Dragonito prismático|143604167|195|J
+Eyeliner, la Tejardorosa|186604328|203|
+Dragohuevo Bicéfalo|186704220|203|
+Buhatrás dominante|1104005138|203|
+War'Hg guardián de Dor'Mor|190004331|203|
+Plagoculto|1103105050|203|
+Fantasma de Pandala dominante|1103205057|203|
+Esquistofrénico|189004262|203|
+Yokai Firefux|1103305101|200|
+Escupidor volador|143604795|200|J
+Sedentor|1103305099|200|
+Tanuki chan|1103305100|200|
+Conde Kontatrás|104702383|200|
+Neogerar|1115705816|200|
+Nogord, el Alado|143603433|200|J
+Sombría|143604770|200|J
+Tanukui San|1103305102|200|
+Aguabrial|137201723|200|
+Roca|189004316|200|
+Sombra de Sombría|143604791|200|J
+Destructor|143604796|200|J
+Jadarmado|193805226|210|
+Agatank|193805228|210|
+Esmeraldín|193805227|210|
+Freontuoso, el Gaspachote|189004261|208|
+Saur'Hon, el Señor de la Llama|190004327|208|
+Agonía Corazón Cristalino|193804664|208|
+Plagogro|1103105052|208|
+Bubobubo Buhatrás|1104005137|208|
+Pinchusorio|1105905168|207|
+Cendragón|189004260|208|
+Tejónidas el Furioso|186604318|208|
+Huevo antiguo|186704400|208|
+Plagorripilante, el Fantasma Plaguepardo|1103205058|208|
+Minibulieta|186704218|208|
+Zar Humán, el Sacerdote de la Llama|190004330|208|
+Fantasma de Tanukui San|1103205059|208|
+Archibuhatrás el archimonstruo buhatrás|1104005139|208|
+Caparrabias|1106005175|207|
+Zorrofrénico|1106205187|207|
+Chocogüino|1106805246|207|
+Uhu, el Meloso|186604329|208|
+Cangwepillo|1106105179|207|
+Plagomérico el Poeta|1103105051|208|
+Torturbulento|1106605234|207|
+Kungfoso|1106705240|207|
+Pinsular|1106105181|209|
+Lobín|1106205186|209|
+Camalehombre|1106605233|209|
+Botelligüino|1106805245|209|
+Asesimio|1105905169|209|
+Tatorbellino|1106005174|209|
+Abosotargado|1106705239|209|
+Ciervofante|1105905167|213|
+Pincisión|1106105180|213|
+Dragolfo|1106605232|213|
+Castorbital|1106005173|213|
+Osuezño|1106705238|213|
+Desemplegüino|1106805244|213|
+Tigris|1106205185|213|
+Escapatarazón dominante|1106605236|218|
+Güino dominante|1106805248|218|
+Solgazán dominante|1106005177|218|
+Nievaja dominante|1106205189|218|
+Vandalienado dominante|1105905171|218|
+Crustarisco dominante|1106105183|218|
+Plantiguardia dominante|1106705242|218|
+Vandaltónico el Invidente|1105905172|223|
+Escorpayaso el Chistoso|1106005178|223|
+Tortumulto|1106605235|223|
+Tortumillante el vil|1106605237|223|
+Crisálivacío|1107505282|222|
+Pequeño pezgajoso|1110405391|222|
+Bufalólatra el Egocéntrico|1106205190|223|
+Agonía, Nigromante Lívida|193805229|223|
+Mekano|1110605397|222|
+Jabalirio|1105905170|223|
+Pinzumiso el Rebelde|1106105184|223|
+Sumorsa|1106805247|223|
+Lacrimorsa el Lloroso|1106805249|223|
+Condenador|1107705288|222|
+Escorpisoteador|1106005176|223|
+Crustacerebro|1106105182|223|
+Bufaluciente|1106205188|223|
+Virescente|1107305276|222|
+CeEvroaint|1107905294|222|
+Maestro de las tinieblas|1108105300|222|
+Temerarioso|1106705241|223|
+Scoobidoso el Comiloso|1106705243|223|
+Rapaz despedazador|1107705287|224|
+Unidad stasificadora|1110605399|224|
+Asesirena|1110405393|224|
+Inanido|1107505281|224|
+Oditrevni|1107905293|224|
+Champidiablo|1107305275|224|
+Druidra|1108105299|224|
+Vaciante dominante|1107505284|226|
+Saguijueveto|1107705286|228|
+Demorrible dominante|1107705290|228|
+Meristodio|1107305274|228|
+Vaciequinoideo|1107505280|228|
+Steamer dominante|1110605401|228|
+Golpeador abisal|1110405392|228|
+Remanagobiante|1107905292|228|
+Ido dominante|1107905296|228|
+Zamparrón|1108105298|228|
+Pezgajoso dominante|1110405395|228|
+Artillero de élite|1110605398|228|
+Glutonny|1108105302|232|
+Fitoforme dominante|1107305278|233|
+Rushu|1108305306|230|J
+Anathar|1108305305|230|
+Ogrest|1300060|230|J
+!@#dh`~|1107905295|238|
+Protoesqueleto|1110005384|238|
+Cire Momoriss|1110405396|238|
+Toross Mordal|1113105589|238|
+Velocisesino|1114205623|237|
+Terronita|1114205630|237|
+Quimera vigilante|1114205637|237|
+Noxaraña|1114205648|237|
+Vaal'Enthia, reina demonio|1107305277|238|
+Viil el Incorruptible|1107305279|238|
+Ar'Mantis la Religiosa|1107505285|238|
+~`hd#@! el Incomprendido|1107905297|238|
+Protopulpo|1109805378|238|
+Crateros, verdugo del fin|1107705289|238|
+Sir Kurn Flex|1110605400|238|
+K'abah'al, guardián del camino de los muertos|1108105301|238|
+Constant el Eterno|1108105303|238|
+Protogólem|1110205390|238|
+Raeliss|1110405394|238|
+Stork el Ingenioso|1110605402|238|
+Vieja bwork|1114205643|237|
+Ar'Nan, augurio del vacío|1107505283|238|
+Archibald el Espeluznante|1107705291|238|
+Nabucodonosaurio|1114205624|239|
+Noxbriz|1114205649|239|
+Frisco|1115005716|239|
+Gran mamá bwork|1114205642|239|
+Teralónix|1114205629|239|
+Tartufo|1115005717|239|
+Astrompa|1114205636|239|
+Marama|1115005715|239|
+Rocaceronte|1114205631|242|
+Tragalodón|1114205625|243|
+Machumorado|1114205635|243|
+Mamá bwork|1114205641|243|
+Noxus IV|1114205647|242|
+Sabanastral dominante|1114205639|248|
+Máquinas de Nox dominantes|1114205651|248|
+Primacizo dominante|1114205633|248|
+Denver|1114205627|248|
+Miembro del clan de Bworkana dominante|1114205645|248|
+Gólem de los pantanos bworks|1114705663|245|
+Gólem de la desolación de los esbirrios|1114705663|245|
+Nox|1115005718|245|J
+Gólem del Cosmo Cañón|1114705663|245|
+Gólem de la sabana|1114705663|245|
+Gólem del bosque primario|1114705663|245|
+Imagori|1114205632|253|
+Protozortiempo|1114205650|253|
+Fulgurosaurio|1114205626|253|
+Timó el Poseído|1114205638|253|
+Zulnara, jefa de guerra|1114205644|253|

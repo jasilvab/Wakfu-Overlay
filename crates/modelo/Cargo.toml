@@ -1,0 +1,9 @@
+[package]
+name = "wakfu-modelo"
+version.workspace = true
+edition.workspace = true
+description = "Tipos que comparten el back y la interfaz (se compila también a WebAssembly: solo serde)."
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true

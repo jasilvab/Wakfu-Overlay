@@ -1,0 +1,14 @@
+{
+ "b-wk1": {
+  "source": "wakfuli", "url": "https://wakfuli.com/builder/0b0e4f3c-1111-2222-3333-444455556666", "uuid": "0b0e4f3c-1111-2222-3333-444455556666",
+  "name": "Ocra fuego 131", "cls": "Ocra", "level": 131, "version": "1.93", "author": "alguien",
+  "charId": "c-logo", "status": "En progreso", "stats": [{"k": "Dominio distancia", "v": "1.200"}], "notes": "", "order": 1731290000000,
+  "items": [
+   {"slot": "HEAD", "slotName": "Casco", "name": "Casco del Eskualo", "level": 51, "rarity": "LEGENDARY", "link": "https://www.wakfu.com/es/x", "effects": ["+30 PdV", "+12 Dominio fuego"], "have": false,
+    "src": {"how": ["boss"], "mobs": {"boss": ["Eskualo Real"]}, "frag": []}},
+   {"slot": "NECK", "slotName": "Amuleto", "name": "Amuleto raro", "level": null, "rarity": "", "link": "", "effects": [], "have": true, "src": null}
+  ],
+  "sublimations": [{"name": "Abnegación", "rarity": "RARE", "have": false, "src": {"how": ["chest"], "mobs": {}, "frag": [{"name": "Fragmento", "qty": 3}]}}],
+  "totals": [{"label": "Dominio fuego", "value": 12}, {"label": "PdV", "value": 30.5}]
+ }
+}

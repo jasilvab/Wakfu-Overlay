@@ -1,0 +1,1563 @@
+{
+ "builds": [
+  {
+   "id": "b-demo-yopuka",
+   "nombre": "Yopuka fuego melé",
+   "clase": "Yopuka",
+   "nivel": 230,
+   "personaje_id": null,
+   "estado": "En progreso",
+   "url": "",
+   "notas": "Falta el anillo y la capa. Runas de melé en casco y capa.",
+   "orden": 1.0,
+   "objetivos": [
+    {
+     "nombre": "Dominio de melé",
+     "valor": "1.200"
+    }
+   ],
+   "origen": "editor",
+   "uuid": null,
+   "autor": null,
+   "version": "1.93.1.62",
+   "piezas": [
+    {
+     "ranura": "HEAD",
+     "ranura_nombre": "Casco",
+     "nombre": "Yelmo del caballero hueco",
+     "nivel": 230,
+     "rareza": "LEGENDARY",
+     "tengo": true,
+     "efectos": [
+      "846 PdV",
+      "150 Placaje",
+      "150 Esquiva",
+      "141 Dominio en 3 elementos",
+      "238 Dominio espalda",
+      "240 Dominio de melé",
+      "50 Resistencia al fuego",
+      "50 Resistencia al aire",
+      "50 Resistencia a la tierra"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Fitoforme ancestral"
+       ]
+      },
+      "frag": []
+     },
+     "id": 29156,
+     "gfx": 13429155,
+     "elementos": [
+      "fuego",
+      "tierra"
+     ],
+     "engarces": [
+      {
+       "color": "R",
+       "runa": 27097,
+       "nivel": 10
+      },
+      {
+       "color": "R",
+       "runa": 27097,
+       "nivel": 10
+      },
+      {
+       "color": "V",
+       "runa": null,
+       "nivel": 0
+      },
+      {
+       "color": "A",
+       "runa": 27094,
+       "nivel": 9
+      }
+     ]
+    },
+    {
+     "ranura": "NECK",
+     "ranura_nombre": "Amuleto",
+     "nombre": "El garfio",
+     "nivel": 230,
+     "rareza": "LEGENDARY",
+     "tengo": true,
+     "efectos": [
+      "1 PA",
+      "350 PdV",
+      "7% Armadura dada",
+      "80 Placaje",
+      "80 Esquiva",
+      "429 Dominio en 3 elementos",
+      "25 Resistencia elemental"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "dominant_monsters"
+      ],
+      "mobs": {
+       "dominant_monsters": [
+        "Devastador furioso"
+       ]
+      },
+      "frag": []
+     },
+     "id": 30195,
+     "gfx": 12030194,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "CHEST",
+     "ranura_nombre": "Coraza",
+     "nombre": "Coraza devastadora",
+     "nivel": 230,
+     "rareza": "LEGENDARY",
+     "tengo": false,
+     "efectos": [
+      "1 Alcance",
+      "589 PdV",
+      "157 Placaje",
+      "157 Esquiva",
+      "6% Anticipación",
+      "292 Dominio en 3 elementos",
+      "55 Resistencia elemental"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Gran Devastador"
+       ]
+      },
+      "frag": []
+     },
+     "id": 29326,
+     "gfx": 13629325,
+     "elementos": [],
+     "engarces": [
+      {
+       "color": "A",
+       "runa": null,
+       "nivel": 0
+      },
+      {
+       "color": "A",
+       "runa": null,
+       "nivel": 0
+      },
+      {
+       "color": "V",
+       "runa": null,
+       "nivel": 0
+      }
+     ]
+    },
+    {
+     "ranura": "LEFT_HAND",
+     "ranura_nombre": "Anillo izq.",
+     "nombre": "Anillo de !@#dh`~",
+     "nivel": 230,
+     "rareza": "LEGENDARY",
+     "tengo": false,
+     "efectos": [
+      "236 PdV",
+      "50 Placaje",
+      "210 Dominio de melé",
+      "42 Resistencia al fuego",
+      "42 Resistencia al agua"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Primacizo rey"
+       ]
+      },
+      "frag": []
+     },
+     "id": 29274,
+     "gfx": 10329273,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "RIGHT_HAND",
+     "ranura_nombre": "Anillo der.",
+     "nombre": "El portal",
+     "nivel": 230,
+     "rareza": "RELIC",
+     "tengo": true,
+     "efectos": [
+      "1 PA",
+      "374 PdV",
+      "335 Dominio en 2 elementos",
+      "3% Golpe crítico",
+      "25 Resistencia elemental"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "crafting"
+      ],
+      "mobs": {},
+      "frag": []
+     },
+     "id": 29455,
+     "gfx": 10329455,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "LEGS",
+     "ranura_nombre": "Botas",
+     "nombre": "Botas Arate corruptas",
+     "nivel": 230,
+     "rareza": "LEGENDARY",
+     "tengo": false,
+     "efectos": [
+      "1 PM",
+      "556 PdV",
+      "170 Esquiva",
+      "489 Dominio espalda",
+      "33 Resistencia al fuego",
+      "33 Resistencia al agua",
+      "33 Resistencia al aire"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "boss",
+       "crafting"
+      ],
+      "mobs": {
+       "boss": [
+        "Fitoforme ancestral"
+       ]
+      },
+      "frag": []
+     },
+     "id": 29517,
+     "gfx": 11929516,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "BACK",
+     "ranura_nombre": "Capa",
+     "nombre": "Manto soberano",
+     "nivel": 230,
+     "rareza": "LEGENDARY",
+     "tengo": false,
+     "efectos": [
+      "1 PA",
+      "659 PdV",
+      "130 Esquiva",
+      "241 Dominio espalda",
+      "241 Dominio berserker",
+      "6% Golpe crítico",
+      "39 Resistencia al fuego",
+      "39 Resistencia al agua",
+      "39 Resistencia a la tierra"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "fragments"
+      ],
+      "mobs": {},
+      "frag": [
+       {
+        "name": "Fragmento de manto",
+        "qty": 30
+       }
+      ]
+     },
+     "id": 29334,
+     "gfx": 13229332,
+     "elementos": [],
+     "engarces": [
+      {
+       "color": "R",
+       "runa": 27097,
+       "nivel": 8
+      }
+     ]
+    },
+    {
+     "ranura": "SHOULDERS",
+     "ranura_nombre": "Hombreras",
+     "nombre": "Hombreras de Baba",
+     "nivel": 230,
+     "rareza": "LEGENDARY",
+     "tengo": true,
+     "efectos": [
+      "430 PdV",
+      "75 Placaje",
+      "75 Esquiva",
+      "4% Anticipación",
+      "435 Dominio en 3 elementos",
+      "40 Resistencia elemental"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "dominant_monsters"
+      ],
+      "mobs": {
+       "dominant_monsters": [
+        "Pezgajoso abisal"
+       ]
+      },
+      "frag": []
+     },
+     "id": 30796,
+     "gfx": 13830354,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "BELT",
+     "ranura_nombre": "Cinturón",
+     "nombre": "Busto de Archibald",
+     "nivel": 230,
+     "rareza": "LEGENDARY",
+     "tengo": false,
+     "efectos": [
+      "722 PdV",
+      "80 Esquiva",
+      "459 Dominio distancia",
+      "35 Resistencia elemental"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Señor de la Vaciante"
+       ]
+      },
+      "frag": []
+     },
+     "id": 29176,
+     "gfx": 13329175,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "FIRST_WEAPON",
+     "ranura_nombre": "Arma",
+     "nombre": "Hoja de Toross",
+     "nivel": 230,
+     "rareza": "RELIC",
+     "tengo": false,
+     "efectos": [
+      "2 PA",
+      "1 PM",
+      "-3 PW",
+      "750 PdV",
+      "250 Esquiva",
+      "800 Dominio en 2 elementos",
+      "60 Resistencia al fuego",
+      "60 Resistencia a la tierra"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "ultimate_boss"
+      ],
+      "mobs": {
+       "ultimate_boss": [
+        "Toross"
+       ]
+      },
+      "frag": []
+     },
+     "id": 31523,
+     "gfx": 22331523,
+     "elementos": [
+      "fuego",
+      "tierra"
+     ],
+     "engarces": []
+    },
+    {
+     "ranura": "ACCESSORY",
+     "ranura_nombre": "Emblema",
+     "nombre": "Emblema del impuro II",
+     "nivel": 230,
+     "rareza": "LEGENDARY",
+     "tengo": true,
+     "efectos": [
+      "402 PdV",
+      "50 Placaje",
+      "50 Esquiva",
+      "141 Dominio en 3 elementos",
+      "20 Resistencia elemental"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "shop"
+      ],
+      "mobs": {},
+      "frag": []
+     },
+     "id": 29445,
+     "gfx": 64629420,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "PET",
+     "ranura_nombre": "Mascota",
+     "nombre": "Fab'huritu menor",
+     "nivel": 0,
+     "rareza": "RARE",
+     "tengo": true,
+     "efectos": [
+      "30 PdV",
+      "75 Dominio de melé"
+     ],
+     "enlace": "",
+     "obtencion": null,
+     "id": 26284,
+     "gfx": 58226284,
+     "elementos": [],
+     "engarces": []
+    }
+   ],
+   "sublimaciones": [
+    {
+     "nombre": "Placaje berserker II",
+     "rareza": "MYTHIC",
+     "tengo": true,
+     "id": 27139,
+     "obtencion": {
+      "how": [
+       "chest"
+      ],
+      "mobs": {},
+      "frag": []
+     }
+    },
+    {
+     "nombre": "Longitud II",
+     "rareza": "MYTHIC",
+     "tengo": false,
+     "id": 27160,
+     "obtencion": {
+      "how": [
+       "chest"
+      ],
+      "mobs": {},
+      "frag": []
+     }
+    },
+    {
+     "nombre": "Caos",
+     "rareza": "MYTHIC",
+     "tengo": false,
+     "id": 30995,
+     "obtencion": {
+      "how": [
+       "chest"
+      ],
+      "mobs": {},
+      "frag": []
+     }
+    }
+   ],
+   "totales_wakfuli": [],
+   "editor": {
+    "aptitudes": {
+     "intelecto.pct_pv": 30,
+     "intelecto.res_elemental": 10,
+     "fuerza.dom_elemental": 18,
+     "fuerza.dom_mele": 40,
+     "agilidad.voluntad": 20,
+     "agilidad.placaje": 38,
+     "suerte.golpe_critico": 20,
+     "suerte.dom_critico": 38,
+     "mayor.pa": 1,
+     "mayor.pm_dominio": 1,
+     "mayor.danios_infligidos": 1
+    },
+    "elemento": "fuego",
+    "opciones": {}
+   }
+  },
+  {
+   "id": "b-demo-ocra",
+   "nombre": "Ocra distancia tierra",
+   "clase": "Ocra",
+   "nivel": 140,
+   "personaje_id": "c-logolidas",
+   "estado": "Objetivo",
+   "url": "",
+   "notas": "",
+   "orden": 2.0,
+   "objetivos": [],
+   "origen": "editor",
+   "version": "1.93.1.62",
+   "piezas": [
+    {
+     "ranura": "HEAD",
+     "ranura_nombre": "Casco",
+     "nombre": "Sombrero del sabio",
+     "nivel": 140,
+     "rareza": "LEGENDARY",
+     "tengo": false,
+     "efectos": [
+      "1 Alcance",
+      "180 PdV",
+      "25 Placaje",
+      "25 Esquiva",
+      "5% Anticipación",
+      "78 Dominio elemental",
+      "44 Resistencia en 3 elementos"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Abráknido ancestral"
+       ]
+      },
+      "frag": []
+     },
+     "id": 22978,
+     "gfx": 13417097,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "NECK",
+     "ranura_nombre": "Amuleto",
+     "nombre": "Pensamuleto recolectado",
+     "nivel": 140,
+     "rareza": "LEGENDARY",
+     "tengo": true,
+     "efectos": [
+      "1 PA",
+      "1 Alcance",
+      "129 PdV",
+      "3% Golpe crítico",
+      "37 Dominio en 2 elementos",
+      "13 Dominio crítico",
+      "16 Dominio berserker",
+      "12 Resistencia elemental"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "dominant_monsters"
+      ],
+      "mobs": {
+       "dominant_monsters": [
+        "Negraspora gigante"
+       ]
+      },
+      "frag": []
+     },
+     "id": 22829,
+     "gfx": 12018165,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "CHEST",
+     "ranura_nombre": "Coraza",
+     "nombre": "Coraza de Abráknido Ancestral",
+     "nivel": 140,
+     "rareza": "LEGENDARY",
+     "tengo": false,
+     "efectos": [
+      "1 PM",
+      "161 PdV",
+      "30 Placaje",
+      "30 Esquiva",
+      "82 Dominio en 2 elementos",
+      "90 Resistencia al fuego",
+      "90 Resistencia al aire"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Abráknido ancestral"
+       ]
+      },
+      "frag": []
+     },
+     "id": 25775,
+     "gfx": 13625773,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "LEFT_HAND",
+     "ranura_nombre": "Anillo izq.",
+     "nombre": "Anillo de la dama del alba",
+     "nivel": 140,
+     "rareza": "LEGENDARY",
+     "tengo": false,
+     "efectos": [
+      "132 PdV",
+      "15 Placaje",
+      "15 Esquiva",
+      "40 Dominio en 2 elementos",
+      "15 Resistencia al fuego",
+      "15 Resistencia al agua",
+      "15 Resistencia al aire"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Wa Wabbit"
+       ]
+      },
+      "frag": []
+     },
+     "id": 31118,
+     "gfx": 10331116,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "RIGHT_HAND",
+     "ranura_nombre": "Anillo der.",
+     "nombre": "Kel'Dwa",
+     "nivel": 140,
+     "rareza": "RELIC",
+     "tengo": false,
+     "efectos": [
+      "1 PA",
+      "-1 Alcance",
+      "172 PdV",
+      "20 Placaje",
+      "20 Esquiva",
+      "3% Golpe crítico",
+      "35 Dominio en 3 elementos",
+      "36 Dominio de melé",
+      "22 Resistencia al fuego",
+      "22 Resistencia al agua",
+      "22 Resistencia a la tierra"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "crafting"
+      ],
+      "mobs": {},
+      "frag": []
+     },
+     "id": 21548,
+     "gfx": 10320996,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "LEGS",
+     "ranura_nombre": "Botas",
+     "nombre": "Botas de espora",
+     "nivel": 140,
+     "rareza": "LEGENDARY",
+     "tengo": true,
+     "efectos": [
+      "1 PM",
+      "166 PdV",
+      "37 Placaje",
+      "37 Esquiva",
+      "49 Dominio en 2 elementos",
+      "33 Dominio espalda",
+      "44 Resistencia al fuego",
+      "44 Resistencia al agua",
+      "44 Resistencia a la tierra"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Negraspora madre"
+       ]
+      },
+      "frag": []
+     },
+     "id": 22837,
+     "gfx": 11918179,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "BACK",
+     "ranura_nombre": "Capa",
+     "nombre": "Capa del sabio",
+     "nivel": 140,
+     "rareza": "LEGENDARY",
+     "tengo": false,
+     "efectos": [
+      "1 PA",
+      "147 PdV",
+      "23 Placaje",
+      "23 Esquiva",
+      "4% Golpe crítico",
+      "3% Anticipación",
+      "64 Dominio elemental",
+      "44 Resistencia en 3 elementos"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Sramvil el oscuro"
+       ]
+      },
+      "frag": []
+     },
+     "id": 22966,
+     "gfx": 13217121,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "SHOULDERS",
+     "ranura_nombre": "Hombreras",
+     "nombre": "Esporeras",
+     "nivel": 140,
+     "rareza": "LEGENDARY",
+     "tengo": false,
+     "efectos": [
+      "179 PdV",
+      "35 Esquiva",
+      "4% Golpe crítico",
+      "61 Dominio en 2 elementos",
+      "40 Dominio distancia",
+      "33 Resistencia al fuego",
+      "33 Resistencia al agua",
+      "33 Resistencia a la tierra"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Negraspora madre"
+       ]
+      },
+      "frag": []
+     },
+     "id": 22813,
+     "gfx": 13818161,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "BELT",
+     "ranura_nombre": "Cinturón",
+     "nombre": "Cintulaúd",
+     "nivel": 140,
+     "rareza": "LEGENDARY",
+     "tengo": false,
+     "efectos": [
+      "1 PW",
+      "131 PdV",
+      "15 Placaje",
+      "15 Esquiva",
+      "4% Golpe crítico",
+      "72 Dominio de melé",
+      "33 Resistencia en 3 elementos"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Blop real"
+       ]
+      },
+      "frag": []
+     },
+     "id": 21583,
+     "gfx": 1339654,
+     "elementos": [],
+     "engarces": []
+    }
+   ],
+   "sublimaciones": [],
+   "totales_wakfuli": [],
+   "editor": {
+    "aptitudes": {
+     "fuerza.dom_distancia": 35
+    },
+    "elemento": "tierra",
+    "opciones": {}
+   }
+  },
+  {
+   "id": "b-demo-wakfuli",
+   "nombre": "kana v2",
+   "clase": "Anutrof",
+   "nivel": 245,
+   "personaje_id": null,
+   "estado": "Objetivo",
+   "url": "https://wakfuli.com/es/builder/d7d273b2-86d2-44d8-a00b-ba93d48407a4/items",
+   "notas": "",
+   "orden": 3.0,
+   "objetivos": [],
+   "origen": "wakfuli",
+   "uuid": "d7d273b2-86d2-44d8-a00b-ba93d48407a4",
+   "autor": "Kanails",
+   "version": "1.93.1.5367.336",
+   "piezas": [
+    {
+     "ranura": "HEAD",
+     "ranura_nombre": "Casco",
+     "nombre": "Anteojos de Richard",
+     "nivel": 245,
+     "rareza": "EPIC",
+     "tengo": false,
+     "efectos": [
+      "1 PA",
+      "1 PW",
+      "914 PdV",
+      "100 Placaje",
+      "100 Esquiva",
+      "350 Dominio en 2 elementos",
+      "330 Dominio de melé",
+      "1% Golpe crítico",
+      "45 Resistencia elemental"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "dominant_monsters",
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Señor de las Máquinas de Nox"
+       ]
+      },
+      "frag": []
+     },
+     "id": 32107,
+     "gfx": 13432107,
+     "elementos": [
+      "fuego",
+      "agua"
+     ],
+     "engarces": []
+    },
+    {
+     "ranura": "NECK",
+     "ranura_nombre": "Amuleto",
+     "nombre": "Amuleto sufokeño",
+     "nivel": 230,
+     "rareza": "EPIC",
+     "tengo": false,
+     "efectos": [
+      "2 PA",
+      "1 PW",
+      "420 PdV",
+      "200 Dominio en 3 elementos",
+      "200 Dominio de melé",
+      "7% Golpe crítico",
+      "20 Resistencia al fuego",
+      "20 Resistencia al agua",
+      "20 Resistencia al aire"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Bworkana la grande"
+       ]
+      },
+      "frag": []
+     },
+     "id": 31755,
+     "gfx": 12031755,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "CHEST",
+     "ranura_nombre": "Coraza",
+     "nombre": "Coraza de la presidenta",
+     "nivel": 230,
+     "rareza": "EPIC",
+     "tengo": false,
+     "efectos": [
+      "2 PA",
+      "650 PdV",
+      "60 Placaje",
+      "60 Esquiva",
+      "277 Dominio en 3 elementos",
+      "10% Armadura recibida",
+      "39 Resistencia al fuego",
+      "39 Resistencia al agua",
+      "39 Resistencia al aire"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Sabanastral alfa"
+       ]
+      },
+      "frag": []
+     },
+     "id": 29305,
+     "gfx": 13629305,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "LEFT_HAND",
+     "ranura_nombre": "Anillo izq.",
+     "nombre": "Sigma",
+     "nivel": 230,
+     "rareza": "EPIC",
+     "tengo": false,
+     "efectos": [
+      "1 PA",
+      "1 Alcance",
+      "207 PdV",
+      "182 Dominio en 3 elementos",
+      "-10% Golpe crítico",
+      "10 Resistencia elemental"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Jefe misterioso"
+       ]
+      },
+      "frag": []
+     },
+     "id": 29243,
+     "gfx": 10329243,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "LEGS",
+     "ranura_nombre": "Botas",
+     "nombre": "Boteroínas",
+     "nivel": 230,
+     "rareza": "EPIC",
+     "tengo": false,
+     "efectos": [
+      "1 PA",
+      "1 PM",
+      "1 PW",
+      "450 PdV",
+      "80 Placaje",
+      "80 Esquiva",
+      "2% Anticipación",
+      "294 Dominio en 3 elementos",
+      "40 Resistencia elemental"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Ferocirraptor rey"
+       ]
+      },
+      "frag": []
+     },
+     "id": 29119,
+     "gfx": 11929119,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "BACK",
+     "ranura_nombre": "Capa",
+     "nombre": "Capa iratería",
+     "nivel": 230,
+     "rareza": "EPIC",
+     "tengo": false,
+     "efectos": [
+      "2 PA",
+      "350 PdV",
+      "60 Esquiva",
+      "319 Dominio en 2 elementos",
+      "226 Dominio crítico",
+      "7% Golpe crítico",
+      "69 Resistencia al agua",
+      "69 Resistencia al aire"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "crafting",
+       "fragments"
+      ],
+      "mobs": {},
+      "frag": [
+       {
+        "name": "Fragmento iratero",
+        "qty": 45
+       }
+      ]
+     },
+     "id": 29057,
+     "gfx": 13229057,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "SHOULDERS",
+     "ranura_nombre": "Hombreras",
+     "nombre": "Hombreras de Munkeliar",
+     "nivel": 230,
+     "rareza": "EPIC",
+     "tengo": false,
+     "efectos": [
+      "1 PA",
+      "450 PdV",
+      "488 Dominio en 2 elementos",
+      "149 Dominio espalda",
+      "7% Golpe crítico",
+      "33 Resistencia al fuego",
+      "33 Resistencia al aire",
+      "33 Resistencia a la tierra"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Primacizo rey"
+       ]
+      },
+      "frag": []
+     },
+     "id": 29644,
+     "gfx": 13829644,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "BELT",
+     "ranura_nombre": "Cinturón",
+     "nombre": "Círculo de la muerte",
+     "nivel": 230,
+     "rareza": "EPIC",
+     "tengo": false,
+     "efectos": [
+      "1 PA",
+      "522 PdV",
+      "-50 Placaje",
+      "-50 Esquiva",
+      "300 Dominio crítico",
+      "300 Dominio distancia",
+      "7% Golpe crítico",
+      "50 Resistencia al agua",
+      "50 Resistencia al aire",
+      "50 Resistencia a la tierra"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Esbirros de Nox"
+       ]
+      },
+      "frag": []
+     },
+     "id": 31522,
+     "gfx": 13331522,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "FIRST_WEAPON",
+     "ranura_nombre": "Arma",
+     "nombre": "Espada inmutable",
+     "nivel": 230,
+     "rareza": "LEGENDARY",
+     "tengo": false,
+     "efectos": [
+      "1 PA",
+      "321 PdV",
+      "111 Placaje",
+      "249 Dominio en 2 elementos",
+      "136 Dominio crítico",
+      "6% Golpe crítico",
+      "14 Resistencia elemental"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Ferocirraptor rey"
+       ]
+      },
+      "frag": []
+     },
+     "id": 29298,
+     "gfx": 11029297,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "SECOND_WEAPON",
+     "ranura_nombre": "Segunda mano",
+     "nombre": "Égida del fin de los tiempos",
+     "nivel": 230,
+     "rareza": "MYTHIC",
+     "tengo": false,
+     "efectos": [
+      "523 PdV",
+      "140 Placaje",
+      "140 Esquiva",
+      "10% Anticipación",
+      "40 Resistencia elemental"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "shop"
+      ],
+      "mobs": {},
+      "frag": []
+     },
+     "id": 29489,
+     "gfx": 18929489,
+     "elementos": [],
+     "engarces": []
+    },
+    {
+     "ranura": "ACCESSORY",
+     "ranura_nombre": "Emblema",
+     "nombre": "Dofub'huritu",
+     "nivel": 230,
+     "rareza": "RELIC",
+     "tengo": false,
+     "efectos": [
+      "1 PA",
+      "444 PdV",
+      "306 Dominio en 3 elementos",
+      "6% Golpe crítico"
+     ],
+     "enlace": "",
+     "obtencion": {
+      "how": [
+       "quest"
+      ],
+      "mobs": {},
+      "frag": []
+     },
+     "id": 29456,
+     "gfx": 64629456,
+     "elementos": [],
+     "engarces": []
+    }
+   ],
+   "sublimaciones": [
+    {
+     "nombre": "Desmesurado",
+     "rareza": "MYTHIC",
+     "tengo": false,
+     "id": 30999,
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Primacizo rey"
+       ]
+      },
+      "frag": []
+     }
+    },
+    {
+     "nombre": "Asimilación",
+     "rareza": "MYTHIC",
+     "tengo": false,
+     "id": 29876,
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Primacizo rey"
+       ]
+      },
+      "frag": []
+     }
+    },
+    {
+     "nombre": "Concentración Elemental",
+     "rareza": "MYTHIC",
+     "tengo": false,
+     "id": 27190,
+     "obtencion": {
+      "how": [
+       "boss"
+      ],
+      "mobs": {
+       "boss": [
+        "Primacizo rey"
+       ]
+      },
+      "frag": []
+     }
+    }
+   ],
+   "totales_wakfuli": [
+    {
+     "nombre": "PdV",
+     "valor": 6964.0
+    },
+    {
+     "nombre": "Dominio de melé",
+     "valor": 1290.0
+    },
+    {
+     "nombre": "Dominio en 2 elementos",
+     "valor": 1380.0
+    },
+    {
+     "nombre": "PA",
+     "valor": 4.0
+    }
+   ],
+   "editor": {
+    "aptitudes": {
+     "intelecto.pct_pv": 52,
+     "intelecto.res_elemental": 10,
+     "fuerza.dom_mele": 40,
+     "fuerza.dom_elemental": 22,
+     "mayor.pa": 1
+    },
+    "elemento": "fuego",
+    "opciones": {}
+   }
+  }
+ ],
+ "mazmorras": [
+  {
+   "id": "d-demo-0",
+   "nombre": "Mazmorra de las Negrasporas",
+   "nombre_fr": "Donjon Noirespore",
+   "origen_nombre": "familia",
+   "nivel": 126,
+   "tipo": "mazmorra",
+   "zona": "",
+   "estelas": false,
+   "jefes": [],
+   "coincidencias": [
+    "negraspora"
+   ],
+   "catalogo": true,
+   "notas": "",
+   "orden": 0.0
+  },
+  {
+   "id": "d-demo-1",
+   "nombre": "Mazmorra de los Abráknidos",
+   "nombre_fr": "Donjon Abraknyde",
+   "origen_nombre": "familia",
+   "nivel": 126,
+   "tipo": "mazmorra",
+   "zona": "",
+   "estelas": false,
+   "jefes": [],
+   "coincidencias": [
+    "abráknido"
+   ],
+   "catalogo": true,
+   "notas": "",
+   "orden": 1.0
+  },
+  {
+   "id": "d-demo-2",
+   "nombre": "Mazmorra de Sramvil",
+   "nombre_fr": "Donjon Srambad",
+   "origen_nombre": "llave",
+   "nivel": 141,
+   "tipo": "mazmorra",
+   "zona": "",
+   "estelas": false,
+   "jefes": [],
+   "coincidencias": [
+    "sramvil"
+   ],
+   "catalogo": true,
+   "notas": "",
+   "orden": 2.0
+  },
+  {
+   "id": "d-demo-3",
+   "nombre": "Blopera",
+   "nombre_fr": "Blopéra",
+   "origen_nombre": "aprox",
+   "nivel": 141,
+   "tipo": "mazmorra",
+   "zona": "",
+   "estelas": false,
+   "jefes": [],
+   "coincidencias": [
+    "blop"
+   ],
+   "catalogo": true,
+   "notas": "",
+   "orden": 3.0
+  },
+  {
+   "id": "d-demo-4",
+   "nombre": "Castillo del Wa Wabbit",
+   "nombre_fr": "Château du Wa Wabbit",
+   "origen_nombre": "llave",
+   "nivel": 141,
+   "tipo": "mazmorra",
+   "zona": "",
+   "estelas": false,
+   "jefes": [],
+   "coincidencias": [
+    "wabbit"
+   ],
+   "catalogo": true,
+   "notas": "",
+   "orden": 4.0
+  },
+  {
+   "id": "d-demo-5",
+   "nombre": "Mazmorra Fitoforme",
+   "nombre_fr": "Donjon Phytomorphes",
+   "origen_nombre": "llave",
+   "nivel": 216,
+   "tipo": "mazmorra",
+   "zona": "",
+   "estelas": false,
+   "jefes": [
+    "Fitoforme ancestral"
+   ],
+   "coincidencias": [
+    "fitoforme"
+   ],
+   "catalogo": true,
+   "notas": "",
+   "orden": 5.0
+  },
+  {
+   "id": "d-demo-6",
+   "nombre": "Mazmorra Vaciante",
+   "nombre_fr": "Donjon Vidéants",
+   "origen_nombre": "llave",
+   "nivel": 216,
+   "tipo": "mazmorra",
+   "zona": "",
+   "estelas": false,
+   "jefes": [],
+   "coincidencias": [
+    "vaciante"
+   ],
+   "catalogo": true,
+   "notas": "",
+   "orden": 6.0
+  },
+  {
+   "id": "d-demo-7",
+   "nombre": "Mazmorra Devastadora",
+   "nombre_fr": "Donjon Ravageurs",
+   "origen_nombre": "llave",
+   "nivel": 216,
+   "tipo": "mazmorra",
+   "zona": "",
+   "estelas": false,
+   "jefes": [
+    "Gran Devastador"
+   ],
+   "coincidencias": [
+    "devastador"
+   ],
+   "catalogo": true,
+   "notas": "",
+   "orden": 7.0
+  },
+  {
+   "id": "d-demo-8",
+   "nombre": "Mazmorra de los Pezgajosos Abisales",
+   "nombre_fr": "Donjon Poisseux Abyssaux",
+   "origen_nombre": "familia",
+   "nivel": 216,
+   "tipo": "mazmorra",
+   "zona": "",
+   "estelas": false,
+   "jefes": [],
+   "coincidencias": [
+    "pezgajoso"
+   ],
+   "catalogo": true,
+   "notas": "",
+   "orden": 8.0
+  },
+  {
+   "id": "d-demo-9",
+   "nombre": "Teatro Intemporal",
+   "nombre_fr": "Théâtre intemporel",
+   "origen_nombre": "aprox",
+   "nivel": 231,
+   "tipo": "mazmorra",
+   "zona": "",
+   "estelas": false,
+   "jefes": [],
+   "coincidencias": [
+    "esbirros de nox"
+   ],
+   "catalogo": true,
+   "notas": "",
+   "orden": 9.0
+  },
+  {
+   "id": "d-demo-10",
+   "nombre": "Mazmorra de las Máquinas de Nox",
+   "nombre_fr": "Donjon Machines de Nox",
+   "origen_nombre": "llave",
+   "nivel": 231,
+   "tipo": "mazmorra",
+   "zona": "",
+   "estelas": false,
+   "jefes": [],
+   "coincidencias": [
+    "máquinas de nox",
+    "máquina de nox"
+   ],
+   "catalogo": true,
+   "notas": "",
+   "orden": 10.0
+  },
+  {
+   "id": "d-demo-11",
+   "nombre": "Mazmorra del Clan de Bworkana",
+   "nombre_fr": "Donjon Clan de Bworkana",
+   "origen_nombre": "llave",
+   "nivel": 231,
+   "tipo": "mazmorra",
+   "zona": "",
+   "estelas": false,
+   "jefes": [],
+   "coincidencias": [
+    "bworkana",
+    "bwork"
+   ],
+   "catalogo": true,
+   "notas": "",
+   "orden": 11.0
+  },
+  {
+   "id": "d-demo-12",
+   "nombre": "Mazmorra de los Sabanastrales",
+   "nombre_fr": "Donjon Savanastraux",
+   "origen_nombre": "familia",
+   "nivel": 231,
+   "tipo": "mazmorra",
+   "zona": "",
+   "estelas": false,
+   "jefes": [],
+   "coincidencias": [
+    "sabanastral"
+   ],
+   "catalogo": true,
+   "notas": "",
+   "orden": 12.0
+  },
+  {
+   "id": "d-demo-13",
+   "nombre": "Mazmorra de los Primacizos",
+   "nombre_fr": "Donjon Primassifs",
+   "origen_nombre": "familia",
+   "nivel": 231,
+   "tipo": "mazmorra",
+   "zona": "",
+   "estelas": false,
+   "jefes": [],
+   "coincidencias": [
+    "primacizo"
+   ],
+   "catalogo": true,
+   "notas": "",
+   "orden": 13.0
+  },
+  {
+   "id": "d-demo-14",
+   "nombre": "Mazmorra de los Ferocirraptores",
+   "nombre_fr": "Donjon Férociraptors",
+   "origen_nombre": "familia",
+   "nivel": 231,
+   "tipo": "mazmorra",
+   "zona": "",
+   "estelas": false,
+   "jefes": [],
+   "coincidencias": [
+    "ferocirraptor"
+   ],
+   "catalogo": true,
+   "notas": "",
+   "orden": 14.0
+  }
+ ]
+}

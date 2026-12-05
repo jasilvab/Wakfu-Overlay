@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permisos de las dos ventanas: la app compañera y el overlay.",
+  "windows": ["app", "overlay"],
+  "permissions": ["core:default"]
+}

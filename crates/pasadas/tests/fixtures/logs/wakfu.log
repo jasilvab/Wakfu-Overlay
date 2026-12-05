@@ -1,0 +1,35 @@
+ INFO 03:15:47,328 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073277 Bomba cegadora breed : 3795 [-1724034227419128] isControlledByAI=true obstacleId : 2 join the fight at {Point3 : (-1, -32, -9)}
+ INFO 03:16:00,549 [AWT-EventQueue-0] (aUJ:91) - [FIGHT] End fight with id 1568073277
+ INFO 03:16:08,345 [AWT-EventQueue-0] (aVM:47) - CREATION DU COMBAT
+ INFO 03:16:08,345 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073281 Eskualo lancero breed : 4243 [-1724034227419435] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (4, -47, -17)}
+ INFO 03:16:08,345 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073281 Eskualo lancero breed : 4243 [-1724034227419434] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (-5, -51, -17)}
+ INFO 03:16:08,345 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073281 Eskualo martillo breed : 4242 [-1724034227419436] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (5, -55, -17)}
+ INFO 03:16:08,345 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073281 Eskualo martillo breed : 4242 [-1724034227419437] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (5, -49, -17)}
+ INFO 03:16:08,346 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073281 Eskualo martillo breed : 4242 [-1724034227419438] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (-4, -56, -17)}
+ INFO 03:16:08,346 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073281 Eskualindroso breed : 4241 [-1724034227419439] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (-3, -47, -17)}
+ INFO 03:16:08,346 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073281 Eskualindroso breed : 4241 [-1724034227419440] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (-4, -49, -17)}
+ INFO 03:16:08,346 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073281 Eskualindroso breed : 4241 [-1724034227419441] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (2, -57, -17)}
+ INFO 03:16:08,347 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073281 Logolidas breed : 9 [7253219] isControlledByAI=false obstacleId : -1 join the fight at {Point3 : (1, -51, -17)}
+ INFO 03:16:08,950 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073281 Slumrike-Tyma breed : 13 [10449745] isControlledByAI=false obstacleId : -1 join the fight at {Point3 : (-1, -27, -9)}
+ INFO 03:16:09,003 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073281 Whereiswally breed : 4 [10452034] isControlledByAI=false obstacleId : -1 join the fight at {Point3 : (-1, -23, -9)}
+ INFO 03:16:35,867 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073281 Baliza de alineamiento breed : 3798 [-1724034227418856] isControlledByAI=true obstacleId : 4 join the fight at {Point3 : (4, -49, -17)}
+ INFO 03:16:54,081 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073281 Bomba cegadora breed : 3795 [-1724034227418781] isControlledByAI=true obstacleId : 1 join the fight at {Point3 : (-4, -52, -17)}
+ INFO 03:17:24,101 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073281 Bomba paralizante breed : 3797 [-1724034227418732] isControlledByAI=true obstacleId : 1 join the fight at {Point3 : (-4, -52, -17)}
+ INFO 03:17:48,342 [AWT-EventQueue-0] (aUJ:91) - [FIGHT] End fight with id 1568073281
+ INFO 03:19:01,145 [AWT-EventQueue-0] (aVM:47) - CREATION DU COMBAT
+ INFO 03:19:01,146 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073288 Eskualo Real breed : 4244 [-1724034227419433] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (-27, -76, 0)}
+ INFO 03:19:01,146 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073288 Eskualo martillo breed : 4242 [-1724034227419428] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (-26, -77, 0)}
+ INFO 03:19:01,146 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073288 Eskualo martillo breed : 4242 [-1724034227419429] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (-24, -78, 0)}
+ INFO 03:19:01,146 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073288 Eskualindroso breed : 4241 [-1724034227419430] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (-22, -78, 0)}
+ INFO 03:19:01,146 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073288 Eskualindroso breed : 4241 [-1724034227419431] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (-20, -77, 0)}
+ INFO 03:19:01,147 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073288 Eskualindroso breed : 4241 [-1724034227419432] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (-19, -76, 0)}
+ INFO 03:19:01,147 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073288 Eskualo lancero breed : 4243 [-1724034227419426] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (-18, -75, 0)}
+ INFO 03:19:01,147 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073288 Eskualo lancero breed : 4243 [-1724034227419427] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (-23, -78, 0)}
+ INFO 03:19:01,149 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073288 Logolidas breed : 9 [7253219] isControlledByAI=false obstacleId : -1 join the fight at {Point3 : (-22, -67, 0)}
+ INFO 03:19:01,748 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073288 Slumrike-Tyma breed : 13 [10449745] isControlledByAI=false obstacleId : -1 join the fight at {Point3 : (-5, -52, -17)}
+ INFO 03:19:01,802 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073288 Whereiswally breed : 4 [10452034] isControlledByAI=false obstacleId : -1 join the fight at {Point3 : (1, -56, -17)}
+ INFO 03:19:32,178 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073288 Baliza de destrucción breed : 3800 [-1724034227418425] isControlledByAI=true obstacleId : 2 join the fight at {Point3 : (-24, -77, 0)}
+ INFO 03:20:01,328 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073288 Bomba cegadora breed : 3795 [-1724034227418397] isControlledByAI=true obstacleId : 3 join the fight at {Point3 : (-20, -75, 0)}
+ INFO 03:20:13,142 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073288 Bomba cegadora breed : 3795 [-1724034227418390] isControlledByAI=true obstacleId : 3 join the fight at {Point3 : (-25, -76, 0)}
+ INFO 03:20:53,166 [AWT-EventQueue-0] (fcd:1399) - [_FL_] fightId=1568073288 Baliza de contacto breed : 3799 [-1724034227418260] isControlledByAI=true obstacleId : 4 join the fight at {Point3 : (-26, -75, 0)}
+ INFO 03:20:57,389 [AWT-EventQueue-0] (aUJ:91) - [FIGHT] End fight with id 1568073288

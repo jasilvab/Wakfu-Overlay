@@ -1,0 +1,43 @@
+# Wakfu Companion: app compañera + overlay de combate para Wakfu.
+#
+# Regla número uno: solo lee los logs del juego; jamás escribe nada en el juego ni toca su proceso.
+#
+#   crates/      BACK: lógica sin ventanas, una carpeta por función
+#   src-tauri/   puente entre el back y la interfaz: comandos, ventanas, bandeja, hilos
+#   ui/          FRONT: interfaz en Rust (Leptos → WebAssembly), la app y el overlay
+#   tools/       herramientas de línea de órdenes (descargas, resumen de combates)
+[workspace]
+resolver = "2"
+members = ["crates/*", "src-tauri", "ui", "tools"]
+# la interfaz solo se compila para WebAssembly (con trunk, desde ui/)
+default-members = ["crates/*", "src-tauri", "tools"]
+
+[workspace.package]
+version = "0.3.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+wakfu-modelo = { path = "crates/modelo" }
+wakfu-logs = { path = "crates/logs" }
+wakfu-combate = { path = "crates/combate" }
+wakfu-botin = { path = "crates/botin" }
+wakfu-catalogo = { path = "crates/catalogo" }
+wakfu-builds = { path = "crates/builds" }
+wakfu-almacen = { path = "crates/almacen" }
+wakfu-wakfuli = { path = "crates/wakfuli" }
+wakfu-pasadas = { path = "crates/pasadas" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+indexmap = { version = "2", features = ["serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+unicode-normalization = "0.1"
+ureq = { version = "2", features = ["json"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+png = "0.18"
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+strip = true

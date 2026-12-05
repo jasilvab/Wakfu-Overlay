@@ -1,0 +1,10 @@
+[package]
+name = "wakfu-logs"
+version.workspace = true
+edition.workspace = true
+description = "Encuentra y lee los wakfu.log en SOLO LECTURA: rotación, varios clientes, partir líneas."
+
+[dependencies]
+regex.workspace = true
+indexmap.workspace = true
+chrono.workspace = true

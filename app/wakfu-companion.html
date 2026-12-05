@@ -1,0 +1,1777 @@
+<meta charset="utf-8">
+<title>Wakfu Companion</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<style>
+/* Layout: barra lateral de navegación + contenido; en móvil la navegación pasa arriba y se desliza.
+   Mundo visual: paneles azul tinta, energía wakfu turquesa, oro para lo destacado, rombo isométrico del tablero. */
+:root {
+  --ink-0: #08121D;   /* fondo */
+  --ink-1: #0C1A29;   /* paneles */
+  --ink-2: #11233A;   /* tarjetas */
+  --ink-3: #18304C;   /* chips / controles */
+  --line: #21405E;
+  --line-soft: #183049;
+  --fg: #EEF4F8;
+  --fg-2: #B8C9D8;
+  --fg-3: #8CA3B8;
+  --wakfu: #35D0C6;
+  --wakfu-ink: #03211F;
+  --gold: #F2B544;
+  --good: #3DDC84;
+  --bad: #FF7A6B;
+  --blue: #4C86E8;
+  --font-display: "Fredoka", "Nunito Sans", system-ui, sans-serif;
+  --font-body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: var(--ink-0); color: var(--fg); font-family: var(--font-body); font-size: 14px; line-height: 1.45; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ink-1); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--wakfu); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text-wrap: balance; }
+.num { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ── shell ── */
+.app { display: flex; min-height: 100%; background-image: radial-gradient(rgba(53,208,198,0.05) 1px, transparent 1px); background-size: 24px 24px; }
+.side { width: 252px; flex-shrink: 0; background: var(--ink-1); border-right: 1px solid var(--line-soft); padding: 20px 14px; display: flex; flex-direction: column; gap: 4px; position: sticky; top: env(safe-area-inset-top, 0px); height: 100vh; }
+.brand { display: flex; align-items: center; gap: 11px; padding: 2px 8px 20px; }
+.brand-mark { width: 38px; height: 38px; display: grid; place-items: center; position: relative; }
+.brand-mark::before { content: ""; position: absolute; width: 27px; height: 27px; transform: rotate(45deg); border-radius: 6px; background: var(--wakfu); box-shadow: 0 0 18px rgba(53,208,198,0.45); }
+.brand-mark svg { position: relative; }
+.brand b { font-family: var(--font-display); font-size: 19px; font-weight: 700; display: block; line-height: 1.1; }
+.brand small { color: var(--fg-3); font-size: 12px; }
+.nav-label { font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-3); padding: 0 12px 6px; }
+.nav { display: flex; flex-direction: column; gap: 3px; }
+.nav a { display: flex; align-items: center; gap: 11px; min-height: 44px; padding: 0 12px; border-radius: 12px; color: var(--fg-2); text-decoration: none; font-weight: 600; position: relative; }
+.nav a:hover { background: rgba(255,255,255,0.04); color: var(--fg); }
+.nav a[aria-current="page"] { background: rgba(53,208,198,0.12); color: #fff; box-shadow: inset 0 0 0 1px rgba(53,208,198,0.35); }
+.nav a[aria-current="page"]::after { content: ""; position: absolute; right: 12px; width: 8px; height: 8px; transform: rotate(45deg); background: var(--wakfu); border-radius: 1px; }
+.nav svg { width: 19px; height: 19px; flex-shrink: 0; }
+.nav .count { margin-left: auto; font-size: 11px; color: var(--fg-3); }
+.nav a[aria-current="page"] .count { display: none; }
+.side-foot { margin-top: auto; border: 1px solid var(--line-soft); background: var(--ink-2); border-radius: 14px; padding: 13px; font-size: 12px; color: var(--fg-3); display: flex; flex-direction: column; gap: 6px; }
+.side-foot strong { color: var(--fg); display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+.dot { width: 8px; height: 8px; transform: rotate(45deg); border-radius: 1px; background: var(--good); flex-shrink: 0; }
+.dot.off { background: var(--gold); }
+
+.main { flex: 1; min-width: 0; padding-block: 28px 56px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 22px; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
+.head > div { flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.kicker { display: flex; align-items: center; gap: 8px; color: var(--wakfu); font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+.kicker::before { content: ""; width: 8px; height: 8px; transform: rotate(45deg); background: var(--wakfu); border-radius: 1px; }
+.head h1 { font-size: 34px; line-height: 1.05; }
+.head p { margin: 0; color: var(--fg-2); max-width: 62ch; }
+
+/* ── controles ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--ink-2); color: var(--fg); font-weight: 700; }
+.btn:hover { border-color: #2E5578; background: var(--ink-3); }
+.btn.primary { background: var(--wakfu); border-color: var(--wakfu); color: var(--wakfu-ink); box-shadow: 0 6px 18px rgba(53,208,198,0.25); }
+.btn.primary:hover { background: #4FDCD3; }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--fg-2); }
+.btn.ghost:hover { background: rgba(255,255,255,0.05); color: var(--fg); }
+.btn.danger { background: transparent; border-color: rgba(255,122,107,0.45); color: var(--bad); }
+.btn.danger.armed { background: var(--bad); color: #2A0905; border-color: var(--bad); }
+.btn:disabled, .state:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.sm { min-height: 34px; padding: 0 11px; font-size: 12.5px; border-radius: 10px; }
+.btn svg { width: 16px; height: 16px; }
+.icon-btn { width: 34px; height: 34px; display: inline-grid; place-items: center; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--fg-3); }
+.icon-btn:hover { background: var(--ink-3); color: var(--fg); }
+.icon-btn svg { width: 16px; height: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--fg-2); }
+.field input, .field select, .field textarea, .inline-input { min-height: 44px; border-radius: 11px; border: 1px solid var(--line); background: var(--ink-0); padding: 0 12px; font-size: 14px; font-weight: 600; color: var(--fg); width: 100%; }
+.field textarea { padding: 10px 12px; min-height: 80px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus, .inline-input:focus { border-color: var(--wakfu); outline: none; box-shadow: 0 0 0 3px rgba(53,208,198,0.18); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: var(--ink-3); color: var(--fg-2); }
+.chip.outline { background: transparent; border: 1px dashed var(--line); }
+.muted { color: var(--fg-3); }
+.panel { background: var(--ink-1); border: 1px solid var(--line-soft); border-radius: 18px; }
+.empty { border: 1.5px dashed var(--line); border-radius: 18px; padding: 34px 20px; text-align: center; color: var(--fg-3); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.empty h3 { color: var(--fg); font-size: 18px; }
+.section-title { display: flex; align-items: center; gap: 10px; }
+.section-title h2 { font-size: 20px; }
+.section-title .rule { flex: 1; height: 1px; background: var(--line-soft); }
+.diamond-num { position: relative; width: 28px; height: 28px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 600; font-size: 12.5px; flex-shrink: 0; }
+.diamond-num::before { content: ""; position: absolute; width: 19px; height: 19px; transform: rotate(45deg); border-radius: 4px; background: var(--ink-3); border: 1px solid var(--wakfu); }
+.diamond-num span { position: relative; }
+
+/* ── emblemas ── */
+.emb { display: inline-grid; place-items: center; flex-shrink: 0; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent); }
+.emb svg { fill: none; stroke: #0A1624; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.emb.none { background: var(--ink-3); box-shadow: none; }
+.emb.has-img { overflow: hidden; }
+.emb.has-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.emb.none svg { stroke: var(--fg-3); }
+
+/* ── personajes ── */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 262px), 1fr)); gap: 14px; }
+.char { text-align: left; padding: 0; border-radius: 18px; overflow: hidden; background: var(--ink-2); border: 1px solid color-mix(in srgb, var(--c) 30%, var(--line-soft)); display: flex; flex-direction: column; box-shadow: 0 10px 26px rgba(0,0,0,0.25); transition: transform .15s, box-shadow .15s; }
+.char:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0,0,0,0.35), 0 0 0 1px color-mix(in srgb, var(--c) 50%, transparent); }
+.char-band { display: flex; align-items: center; gap: 12px; padding: 14px; background: color-mix(in srgb, var(--c) 13%, var(--ink-2)); border-bottom: 1px solid color-mix(in srgb, var(--c) 22%, transparent); }
+.char-band .who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.char-band .who b { font-family: var(--font-display); font-size: 18px; font-weight: 600; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.char-band .who span { font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; color: var(--c); }
+.lvl { display: flex; flex-direction: column; align-items: center; padding: 5px 9px; border-radius: 10px; background: rgba(0,0,0,0.3); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
+.lvl small { font-size: 9px; letter-spacing: 0.1em; color: var(--fg-3); font-weight: 800; }
+.lvl b { font-family: var(--font-display); font-size: 18px; line-height: 1; }
+.char-body { padding: 13px 14px 14px; display: flex; flex-direction: column; gap: 11px; }
+.char-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.char-stats div { background: var(--ink-0); border-radius: 10px; padding: 7px 9px; display: flex; flex-direction: column; }
+.char-stats small { font-size: 10.5px; color: var(--fg-3); font-weight: 700; }
+.char-stats b { font-family: var(--font-display); font-size: 16px; font-weight: 600; }
+.slot { min-height: 168px; border-radius: 18px; border: 1.5px dashed var(--line); background: rgba(255,255,255,0.012); color: var(--fg-3); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-weight: 700; }
+.slot:hover { border-color: var(--wakfu); color: var(--fg); }
+.slot .plus { width: 40px; height: 40px; display: grid; place-items: center; position: relative; }
+.slot .plus::before { content: ""; position: absolute; inset: 7px; transform: rotate(45deg); border: 1.5px dashed currentColor; border-radius: 5px; }
+
+/* ── tablas de marcas ── */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line-soft); border-radius: 18px; background: var(--ink-1); }
+table.marks { width: 100%; border-collapse: collapse; min-width: 640px; }
+.marks th { font-size: 12px; font-weight: 700; color: var(--fg-3); text-align: center; padding: 14px 8px; white-space: nowrap; }
+.marks th:first-child, .marks td:first-child { text-align: left; padding-left: 18px; position: sticky; left: 0; background: var(--ink-1); z-index: 1; }
+.marks td { border-top: 1px solid var(--line-soft); padding: 9px 8px; text-align: center; }
+.marks tfoot td { color: var(--fg-3); font-size: 12px; font-weight: 700; }
+.row-name { display: flex; align-items: center; gap: 10px; min-width: 200px; }
+.row-name b { font-weight: 800; }
+.row-name small { color: var(--fg-3); display: block; font-size: 12px; }
+.col-head { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.mark { width: 42px; height: 42px; border-radius: 11px; border: 1px solid var(--line); background: transparent; color: transparent; display: inline-grid; place-items: center; }
+.mark:hover { border-color: var(--wakfu); color: var(--wakfu); }
+.mark.on { background: var(--good); border-color: var(--good); color: #07210F; box-shadow: 0 4px 12px rgba(61,220,132,0.28); }
+.mark svg { width: 18px; height: 18px; }
+.state { min-width: 112px; height: 40px; border-radius: 11px; border: 1px solid var(--line); background: transparent; color: var(--fg-3); font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.state:hover { border-color: var(--wakfu); color: var(--fg); }
+.state.s1 { background: var(--blue); border-color: var(--blue); color: #fff; }
+.state.s2 { background: var(--gold); border-color: var(--gold); color: #2A1C00; box-shadow: 0 4px 12px rgba(242,181,68,0.3); }
+.state svg { width: 14px; height: 14px; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--fg-3); align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--line); }
+.bar { height: 6px; border-radius: 3px; background: var(--ink-3); overflow: hidden; }
+.bar > span { display: block; height: 100%; border-radius: 3px; background: var(--good); }
+
+/* ── combates / medidor ── */
+.fight-layout { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.fight-list { display: flex; flex-direction: column; gap: 8px; }
+.fight-item { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; text-align: left; padding: 11px 13px; border-radius: 14px; border: 1px solid var(--line-soft); background: var(--ink-1); }
+.fight-item:hover { border-color: var(--line); }
+.fight-item[aria-pressed="true"] { border-color: var(--wakfu); background: rgba(53,208,198,0.08); }
+.fight-item b { font-family: var(--font-display); font-weight: 600; font-size: 15px; display: block; }
+.fight-item small { color: var(--fg-3); font-size: 12px; }
+.meter { background: rgba(9,19,30,0.96); border: 1px solid #2B4B63; border-radius: 14px; overflow: hidden; box-shadow: 0 14px 34px rgba(0,0,0,0.45), inset 0 0 0 1px rgba(53,208,198,0.06); max-width: 560px; }
+.meter-head { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; background: #10223A; border-bottom: 1px solid #23415A; }
+.meter-head .gem { width: 15px; height: 15px; transform: rotate(45deg); border-radius: 3px; background: var(--wakfu); box-shadow: 0 0 10px rgba(53,208,198,0.6); }
+.meter-head b { font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+.meter-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #0C1B2C; border-bottom: 1px solid #1B3348; }
+.meter-tabs button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; border: none; background: transparent; color: #7F98AE; font-weight: 700; font-size: 12.5px; }
+.meter-tabs button[aria-selected="true"] { color: #fff; background: rgba(53,208,198,0.1); box-shadow: inset 0 -2px 0 var(--wakfu); }
+.meter-tabs svg { width: 15px; height: 15px; }
+.meter-rows { display: flex; flex-direction: column; gap: 4px; padding: 7px; }
+.mrow { position: relative; display: flex; align-items: center; gap: 9px; width: 100%; height: 34px; padding: 0 10px 0 8px; border: none; border-radius: 6px; background: #13263B; color: #fff; overflow: hidden; text-align: left; text-shadow: 0 1px 2px rgba(0,0,0,0.7); }
+.mrow .fill { position: absolute; inset: 0 auto 0 0; background: var(--c); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -2px 0 rgba(0,0,0,0.18); }
+.mrow > *:not(.fill) { position: relative; }
+.rank { width: 22px; height: 22px; display: grid; place-items: center; font-size: 10.5px; font-weight: 800; }
+.rank::before { content: ""; position: absolute; width: 15px; height: 15px; transform: rotate(45deg); border-radius: 2px; background: rgba(4,12,22,0.6); border: 1px solid rgba(255,255,255,0.35); }
+.rank span { position: relative; }
+.mrow .nm { flex: 1; min-width: 0; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mrow .val { font-weight: 800; }
+.mrow .pct { width: 56px; text-align: right; font-size: 12px; color: rgba(255,255,255,0.82); }
+.mdetail { margin: 2px 0 5px 12px; padding: 8px 11px; border-left: 2px solid var(--c); background: #0D1D2F; border-radius: 0 8px 8px 0; display: flex; flex-direction: column; gap: 2px; }
+.mdetail .turn { display: flex; gap: 6px; align-items: baseline; padding-bottom: 7px; margin-bottom: 4px; border-bottom: 1px solid #1B3348; font-size: 12px; color: var(--fg-3); }
+.mdetail .turn b { color: var(--wakfu); font-size: 14px; }
+.spell { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 64px 56px 40px; align-items: center; gap: 8px; min-height: 24px; font-size: 12.5px; }
+.spell .el { width: 8px; height: 8px; transform: rotate(45deg); border-radius: 1px; margin: 0 2px; }
+.spell .sn { color: #D5E1EA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crit { font-size: 9.5px; font-weight: 800; letter-spacing: 0.05em; padding: 1px 5px; border-radius: 4px; background: rgba(242,181,68,0.16); color: var(--gold); }
+.spell .hits { color: #6F889E; text-align: right; }
+.spell .sv { font-weight: 800; text-align: right; }
+.spell .sp { color: var(--fg-3); text-align: right; }
+.meter-foot { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 14px; background: #0C1B2C; border-top: 1px solid #1B3348; font-size: 11.5px; color: #6F889E; }
+
+/* ── builds ── */
+.picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 14px 0 8px; border-radius: 13px; border: 1px solid var(--line-soft); background: var(--ink-1); color: var(--fg-2); font-weight: 700; }
+.pick[aria-pressed="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 15%, var(--ink-1)); color: #fff; }
+.cols3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; align-items: start; }
+.card { background: var(--ink-2); border: 1px solid var(--line-soft); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.card-head { display: flex; align-items: flex-start; gap: 10px; }
+.card-head > div { flex: 1; min-width: 0; }
+.card-head h3 { font-size: 17px; }
+.card-head a { font-size: 12.5px; color: var(--wakfu); word-break: break-all; }
+.statgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.statgrid div { background: var(--ink-0); border-radius: 9px; padding: 7px 10px; display: flex; flex-direction: column; }
+.statgrid small { font-size: 11px; color: var(--fg-3); font-weight: 700; }
+.statgrid b { font-weight: 800; }
+.steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.step { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; padding: 5px 10px; border-radius: 9px; background: var(--ink-3); }
+.step i { font-style: normal; color: var(--wakfu); font-size: 11px; font-weight: 800; }
+.arrow { width: 12px; height: 12px; color: #5E7890; }
+.big { font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1; }
+.perf-row { display: flex; flex-direction: column; gap: 5px; }
+.perf-row div:first-child { display: flex; font-size: 13px; }
+.perf-row div:first-child span { flex: 1; color: var(--fg-2); }
+
+/* ── grupos ── */
+.member-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.member-pick button { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 12px 0 5px; border-radius: 99px; border: 1px solid var(--line); background: var(--ink-0); font-weight: 700; font-size: 13px; color: var(--fg-2); }
+.member-pick button[aria-pressed="true"] { border-color: var(--wakfu); background: rgba(53,208,198,0.14); color: #fff; }
+.avatar { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--ink-3); font-family: var(--font-display); font-weight: 600; font-size: 12px; color: var(--fg); flex-shrink: 0; }
+.mchip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border-radius: 99px; background: var(--ink-3); font-size: 12.5px; font-weight: 700; }
+.friend { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--ink-2); border: 1px solid var(--line-soft); }
+.friend .avatar { width: 40px; height: 40px; font-size: 16px; }
+.friend div { flex: 1; min-width: 0; }
+.friend b { display: block; font-weight: 800; }
+
+/* ── modal y avisos ── */
+.scrim { position: fixed; inset: 0; z-index: 40; background: rgba(3,9,16,0.72); display: flex; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.dialog { width: min(560px, 100%); max-height: 100%; overflow: auto; background: var(--ink-1); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
+.dialog-head { display: flex; align-items: center; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--line-soft); position: sticky; top: 0; background: var(--ink-1); z-index: 1; }
+.dialog-head h2 { flex: 1; font-size: 20px; }
+.dialog-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+.dialog-foot { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 20px 18px; border-top: 1px solid var(--line-soft); }
+.dialog-foot .spacer { flex: 1; }
+.kv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.toast { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--ink-3); border: 1px solid var(--line); border-radius: 12px; padding: 11px 16px; font-weight: 700; box-shadow: 0 12px 30px rgba(0,0,0,0.5); max-width: calc(100% - 32px); }
+.toast.err { border-color: var(--bad); color: #FFD4CE; }
+.banner { display: flex; gap: 10px; align-items: center; padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(242,181,68,0.4); background: rgba(242,181,68,0.08); color: #F7D9A0; font-weight: 600; font-size: 13px; }
+
+
+/* ── v2: mazmorras, misiones, lágrimas, builds ── */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.tile { background: var(--ink-1); border: 1px solid var(--line-soft); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.tile small { color: var(--fg-3); font-weight: 700; font-size: 12px; }
+.tile b { font-family: var(--font-display); font-size: 24px; font-weight: 600; line-height: 1.15; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; border-radius: 12px; background: var(--ink-0); border: 1px solid var(--line-soft); }
+.seg button { min-height: 38px; padding: 0 14px; border: none; border-radius: 9px; background: transparent; color: var(--fg-2); font-weight: 700; }
+.seg button[aria-pressed="true"] { background: var(--wakfu); color: var(--wakfu-ink); }
+.check { display: flex; align-items: center; gap: 9px; min-height: 44px; font-weight: 700; color: var(--fg-2); }
+.check input { width: 18px; height: 18px; accent-color: var(--wakfu); }
+.sbadge { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 26px; padding: 0 8px; border-radius: 8px; font-weight: 800; font-size: 12.5px; background: color-mix(in srgb, var(--s) 22%, transparent); color: var(--s); border: 1px solid color-mix(in srgb, var(--s) 55%, transparent); }
+.cellbtn { min-width: 104px; gap: 4px; }
+.lvl-pill { min-width: 40px; height: 30px; display: inline-grid; place-items: center; border-radius: 9px; background: var(--ink-3); font-family: var(--font-display); font-weight: 600; font-size: 14px; }
+.runs { display: flex; flex-direction: column; gap: 8px; }
+.run { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; text-align: left; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--line-soft); background: var(--ink-1); }
+.run:hover { border-color: var(--line); }
+.run b { display: block; font-weight: 800; } .run small { color: var(--fg-3); font-size: 12px; }
+.chip.good { color: var(--good); } .chip.bad { color: var(--bad); }
+.locked { font-size: 11.5px; font-weight: 800; color: #5E7890; }
+.month-bar { display: flex; align-items: center; gap: 10px; }
+.ogrest { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 18px; border: 1px solid rgba(242,181,68,0.4); background: rgba(242,181,68,0.07); }
+.ogrest.calm { border-color: rgba(53,208,198,0.45); background: rgba(53,208,198,0.08); }
+.cal { display: grid; grid-template-columns: repeat(16, 16px); gap: 3px; }
+.cal-h { text-align: left !important; }
+.day { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--line); background: transparent; padding: 0; }
+.day.on { background: var(--wakfu); border-color: var(--wakfu); }
+.day.today { outline: 2px solid var(--gold); outline-offset: 1px; }
+.err-text { color: #FFB4A9; font-weight: 700; margin: 0; }
+.code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 12px; background: var(--ink-2); border: 1px solid var(--line-soft); border-radius: 8px; padding: 6px 9px; word-break: break-all; color: var(--fg); }
+.status-select { min-height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--ink-0); padding: 0 10px; font-weight: 700; font-size: 12.5px; }
+.build { gap: 16px; }
+.items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 8px; }
+.item { text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 9px 11px; border-radius: 11px; border: 1px solid var(--line-soft); border-left: 3px solid var(--r); background: var(--ink-1); }
+.item:hover { border-color: var(--line); border-left-color: var(--r); }
+.item.have { background: color-mix(in srgb, var(--good) 10%, var(--ink-1)); border-color: rgba(61,220,132,0.45); border-left-color: var(--r); }
+.item-top { display: flex; align-items: center; justify-content: space-between; }
+.item small { font-size: 11px; color: var(--fg-3); font-weight: 700; }
+.item b { font-weight: 800; font-size: 13.5px; }
+.item-ok { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--good); color: #07210F; }
+.item-fx { font-size: 11.5px; color: var(--fg-2); line-height: 1.4; margin-top: 4px; }
+.subli { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--r) 50%, var(--line)); background: transparent; color: var(--fg-2); font-weight: 700; font-size: 12.5px; }
+.subli.have { background: color-mix(in srgb, var(--good) 14%, transparent); border-color: var(--good); color: #fff; }
+.totals { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+/* ── biblioteca de builds y dónde farmear ── */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filters .inline-input { flex: 1 1 220px; min-height: 40px; }
+.filters .status-select { min-height: 40px; }
+.fr-group { display: flex; flex-direction: column; gap: 8px; }
+.brow-wrap { display: flex; flex-direction: column; gap: 8px; }
+.brow { display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px 14px 10px 10px; border-radius: 14px; border: 1px solid var(--line-soft); background: var(--ink-1); color: inherit; }
+.brow:hover, .brow-wrap.open .brow { border-color: var(--line); background: var(--ink-2); }
+.brow-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.brow-main b { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.brow-main small { color: var(--fg-3); font-size: 12px; }
+.brow-prog { display: flex; flex-direction: column; gap: 4px; width: 84px; font-size: 12px; font-weight: 800; color: var(--fg-2); text-align: right; }
+.brow-chev { color: var(--fg-3); transition: transform .15s; }
+.brow-wrap.open .brow-chev { transform: rotate(90deg); }
+.farm { display: flex; flex-direction: column; gap: 10px; }
+.farm-row { background: var(--ink-1); border: 1px solid var(--line-soft); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+.farm-row .row-name { min-width: 0; }
+.farm-hint { font-size: 12px; font-weight: 700; color: var(--gold); }
+.pieces { display: flex; flex-wrap: wrap; gap: 6px; }
+.piece { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 11px; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--r) 40%, var(--line-soft)); background: var(--ink-2); color: var(--fg); font-weight: 700; font-size: 12.5px; text-align: left; }
+.piece:hover { border-color: var(--r); }
+.piece .rdot { width: 8px; height: 8px; border-radius: 50%; background: var(--r); flex: none; }
+.piece small { color: var(--fg-3); font-weight: 600; font-size: 11.5px; }
+.piece.have { background: color-mix(in srgb, var(--good) 10%, var(--ink-2)); border-color: rgba(61,220,132,0.45); color: var(--fg-2); }
+.piece.have span { text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.35); }
+.piece.have svg { color: var(--good); }
+.loose { display: flex; flex-direction: column; gap: 7px; padding-top: 9px; border-top: 1px solid var(--line-soft); }
+.loose-head { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.tier-row td { background: var(--ink-0); color: var(--fg-3); font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 8px 18px !important; text-align: left !important; }
+.drops { color: var(--gold); font-weight: 700; }
+/* ── pasadas, equipos y misiones ── */
+.pick-block { display: flex; flex-direction: column; gap: 6px; }
+.pick-block > small { font-size: 11.5px; font-weight: 800; color: var(--fg-3); text-transform: uppercase; letter-spacing: .05em; }
+.member-pick button small { font-weight: 700; }
+.team-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--ink-0); color: var(--fg-2); font-weight: 700; font-size: 12.5px; }
+.chip-btn:hover { border-color: var(--wakfu); color: var(--fg); }
+.chip-btn[aria-pressed="true"] { background: rgba(53,208,198,0.16); border-color: var(--wakfu); color: #fff; }
+.chip-btn.ghost { border-style: dashed; }
+.team-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.team-name { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.team-name .inline-input { min-height: 36px; width: 200px; }
+.mission-box { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--ink-0); border: 1px solid var(--line-soft); }
+.mission-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--fg); }
+.inline-num { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--fg-2); }
+.inline-num .inline-input { width: 96px; min-height: 36px; }
+.warn-box { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(242,181,68,0.45); background: rgba(242,181,68,0.08); color: #F6CF85; font-weight: 700; font-size: 12.5px; }
+.mini-team { display: inline-flex; padding-left: 6px; }
+.mini-team > span { margin-left: -6px; border-radius: 50%; box-shadow: 0 0 0 2px var(--ink-1); display: inline-flex; }
+.mission-chip.m-modulox { color: var(--wakfu); }
+.mission-chip.m-lagrimas { color: #8FC8FF; }
+.mission-chip.m-quest { color: var(--gold); }
+.mission-panel { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.mission-panel.calm { border-color: rgba(53,208,198,0.35); }
+.mini-select { max-width: 150px; min-height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--ink-0); font-size: 11.5px; font-weight: 700; padding: 0 6px; color: var(--fg-2); }
+.tear-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tear-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px 0 6px; border-radius: 99px; border: 1px dashed var(--line); background: var(--ink-0); color: var(--fg-2); font-weight: 700; }
+.tear-chip small { color: var(--fg-3); font-weight: 700; }
+.tear-chip:hover { border-color: var(--wakfu); color: var(--fg); }
+.tear-chip.done { border-style: solid; border-color: rgba(61,220,132,0.5); background: rgba(61,220,132,0.1); color: #fff; }
+.tear-chip.done svg { color: var(--good); }
+.det-card { display: flex; flex-direction: column; gap: 9px; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--ink-1); }
+.det-card.done { opacity: 0.7; border-color: var(--line-soft); }
+.det-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.det-head b { font-weight: 800; }
+@media (max-width: 560px) { .brow-prog { display: none; } }
+@media (max-width: 880px) {
+  .app { flex-direction: column; }
+  .side { width: auto; height: auto; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; flex-direction: row; align-items: center; padding: 10px 0; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); border-right: none; border-bottom: 1px solid var(--line-soft); overflow-x: auto; }
+  .brand { padding: 0 10px 0 0; } .brand b, .brand small, .nav-label, .side-foot { display: none; }
+  .nav { flex-direction: row; } .nav a { white-space: nowrap; min-height: 40px; } .cal { grid-template-columns: repeat(11, 16px); } .nav a[aria-current="page"]::after, .nav .count { display: none; }
+  .main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
+  .head h1 { font-size: 28px; }
+  .fight-layout { grid-template-columns: minmax(0, 1fr); }
+  .spell { grid-template-columns: auto minmax(0, 1fr) auto 56px 40px; } .spell .hits { display: none; }
+}
+</style>
+
+<div id="root"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/preact/standalone.umd.js"></script>
+<script>
+const { html, render, useState, useEffect, useMemo, useRef } = htmPreact;
+
+/* ───────────────────────── datos del juego ───────────────────────── */
+// Emblemas originales (no son arte de Ankama): trazos 24×24.
+const CLASSES = {
+  "Feca":       { c: "#E3BE45", d: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8v8M8 12h8" },
+  "Osamodas":   { c: "#7FBF5A", d: "M6.5 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM10 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM14 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17.5 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 21c-3 0-6-1.5-6-4s3-5 6-5 6 2.5 6 5-3 4-6 4z" },
+  "Anutrof":    { c: "#D9B24A", d: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 6.5v11M14.5 9h-4a1.75 1.75 0 0 0 0 3.5h3a1.75 1.75 0 0 1 0 3.5h-4" },
+  "Sram":       { c: "#A48FE0", d: "M12 3a7 7 0 0 0-7 7c0 2.6 1.4 4.2 3 5.2V19h8v-3.8c1.6-1 3-2.6 3-5.2a7 7 0 0 0-7-7zM9.5 10.5h.01M14.5 10.5h.01M10.5 19v2M13.5 19v2" },
+  "Xelor":      { c: "#5C8FE6", d: "M6 3h12M6 21h12M7 3c0 5.5 10 6.5 10 18M17 3c0 5.5-10 6.5-10 18" },
+  "Zurcarák":   { c: "#F0974A", d: "M5 5h14v14H5zM9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" },
+  "Aniripsa":   { c: "#F07FB5", d: "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10zM12 10v5M9.5 12.5h5" },
+  "Yopuka":     { c: "#EE5A45", d: "M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2" },
+  "Ocra":       { c: "#6CC27A", d: "M6 3c6 3 6 15 0 18M6 3v18M6 12h14M16 8.5l4 3.5-4 3.5" },
+  "Sadida":     { c: "#45B06A", d: "M5 21c0-9 5-16 15-17-1 10-8 15-15 17zM5 21l8-8" },
+  "Sacrógrito": { c: "#D9473F", d: "M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11zM10 15a2 2 0 0 0 2 2" },
+  "Pandawa":    { c: "#56C2B4", d: "M10 3h4v3a5 5 0 0 1 3 4.6V19a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8.4A5 5 0 0 1 10 6zM7 13h10" },
+  "Tymador":    { c: "#D39A62", d: "M10 21a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM14.5 8.5l3-3M17.5 3.5v2M20.5 5.5h-2M19.8 3.2l-1.3 1.3" },
+  "Zobal":      { c: "#C979DA", d: "M4 6c3-2 13-2 16 0 0 8-3 13-8 13S4 14 4 6zM8 10.5h2.5M13.5 10.5H16M10 15c1.3.8 2.7.8 4 0" },
+  "Uginak":     { c: "#B98A55", d: "M4 20l3-15 5 5 5-5 3 15zM10 15h.01M14 15h.01M11 18h2" },
+  "Steamer":    { c: "#47B3D6", d: "M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 8v13M5 13a7 7 0 0 0 14 0M8 11H5M19 11h-3" },
+  "Selatrop":   { c: "#3BC0B0", d: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" },
+  "Hipermago":  { c: "#7C86F0", d: "M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" },
+};
+const CLASS_NAMES = Object.keys(CLASSES);
+const ROLES = ["Tanque", "Curas", "DPS distancia", "DPS melé", "Apoyo", "Colocador", "Otro"];
+const ELEMENTS = { fuego: "#F06A3C", agua: "#4AA8F0", tierra: "#8BB94A", aire: "#B28CF0", luz: "#F2D24C", estasis: "#7C5CBF", neutral: "#A0A4AB" };
+const VIEWS = [
+  ["combates", "Combates", "M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M9.5 17.5L21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4"],
+  ["personajes", "Personajes", "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"],
+  ["builds", "Builds y combos", "M12 2l9 5-9 5-9-5zM3 12l9 5 9-5M3 17l9 5 9-5"],
+  ["grupos", "Equipos y amigos", "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM20 8v6M23 11h-6"],
+  ["mazmorras", "Mazmorras", "M4 21V9l3 2V6l5-3 5 3v5l3-2v12zM10 21v-5h4v5"],
+  ["misiones", "Misiones", "M8 3h11v15a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2h11v2a3 3 0 0 0 3 3M8 3a3 3 0 0 0-3 3v10M11 8h5M11 12h5"],
+  ["lagrimas", "Lágrimas", "M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"],
+];
+const I = {
+  plus: "M12 5v14M5 12h14", edit: "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z", x: "M18 6L6 18M6 6l12 12",
+  check: "M5 12l5 5L20 7", star: "M12 3l2.6 5.6 6 .7-4.5 4 1.3 6L12 16.2 6.6 19.3l1.3-6-4.5-4 6-.7z",
+  chev: "M9 18l6-6-6-6", up: "M18 15l-6-6-6 6", down: "M6 9l6 6 6-6", link: "M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1",
+  heart: "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z", shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", tower: "M4 21V8l8-5 8 5v13M9 21v-6h6v6",
+  sword: "M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4",
+};
+const Icon = ({ d, size = 16, w = 2.2 }) => html`<svg viewBox="0 0 24 24" width=${size} height=${size} fill="none" stroke="currentColor" stroke-width=${w} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${d} /></svg>`;
+// En la app de escritorio, las caras de clase de Ankama (assets/img/clases/<breed>.png); en el navegador, el emblema.
+const ASSET = location.protocol === "wo:" ? "wo://localhost/" : location.hostname === "wo.localhost" ? "http://wo.localhost/" : null;
+const BREED = { "Feca": 1, "Osamodas": 2, "Anutrof": 3, "Sram": 4, "Xelor": 5, "Zurcarák": 6, "Aniripsa": 7, "Yopuka": 8, "Ocra": 9, "Sadida": 10,
+  "Sacrógrito": 11, "Pandawa": 12, "Tymador": 13, "Zobal": 14, "Uginak": 15, "Steamer": 16, "Selatrop": 18, "Hipermago": 19 };
+const classImg = (cls) => (ASSET && BREED[cls] ? ASSET + "img/clases/" + BREED[cls] + ".png" : null);
+const Emblem = ({ cls, size = 32, round }) => {
+  const k = CLASSES[cls];
+  const [broken, setBroken] = useState(false);
+  const img = !broken && classImg(cls);
+  return html`<span class=${"emb" + (k ? "" : " none") + (img ? " has-img" : "")} style=${`--c:${k ? k.c : "#18304C"};width:${size}px;height:${size}px;border-radius:${round ? "50%" : Math.round(size * 0.3) + "px"}`} title=${cls || "Sin clase"}>
+    ${img
+      ? html`<img src=${img} alt="" width=${size} height=${size} onError=${() => setBroken(true)} />`
+      : html`<svg viewBox="0 0 24 24" width=${Math.round(size * 0.6)} height=${Math.round(size * 0.6)} aria-hidden="true"><path d=${k ? k.d : "M12 8v.01M12 12v4"} /></svg>`}</span>`;
+};
+const fmt = (n) => Math.round(n || 0).toLocaleString("es-ES");
+const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.name || "").localeCompare(String(b.name || ""));
+
+/* ───────────────────────── almacenamiento ───────────────────────── */
+const COLS = ["chars", "builds", "combos", "groups", "friends", "dungeons", "runs", "quests", "daily", "weekly", "ogrest", "fights", "logseen"];
+let DB = null, localSet = null, toastFn = () => {};
+const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const store = {
+  async save(col, id, body) {
+    const docId = id || rid();
+    try {
+      if (DB) await DB.collection(col).doc(docId).set(body);
+      else localSet((d) => ({ ...d, [col]: [...d[col].filter((x) => x.id !== docId), { id: docId, ...body }] }));
+    } catch (e) { toastFn(errText(e), true); throw e; }
+    return docId;
+  },
+  async patch(col, id, partial) {
+    try {
+      if (DB) await DB.collection(col).doc(id).update(partial);
+      else localSet((d) => ({ ...d, [col]: d[col].map((x) => (x.id === id ? deepMerge(x, partial) : x)) }));
+    } catch (e) { toastFn(errText(e), true); }
+  },
+  // Escribe el documento completo combinando lo que ya hay con los cambios (crea el documento si no existe).
+  async merge(col, id, partial, current) {
+    const { id: _ignored, ...base } = current || {};
+    return this.save(col, id, deepMerge(base, partial));
+  },
+  async remove(col, id) {
+    try {
+      if (DB) await DB.collection(col).doc(id).delete();
+      else localSet((d) => ({ ...d, [col]: d[col].filter((x) => x.id !== id) }));
+    } catch (e) { toastFn(errText(e), true); }
+  },
+};
+function deepMerge(a, b) {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) out[k] = v && typeof v === "object" && !Array.isArray(v) && a[k] && typeof a[k] === "object" ? deepMerge(a[k], v) : v;
+  return out;
+}
+function errText(e) {
+  if (e && e.code === "quota_exceeded") return "Se llenó el almacenamiento. Borra algo antes de añadir más.";
+  if (e && (e.code === "not_granted" || e.code === "revoked")) return "No tienes permiso para guardar cambios aquí.";
+  if (e && e.code === "invalid_argument") return "No se pudo guardar: solo quien puede editar la página puede cambiar datos.";
+  return "No se pudo guardar. Inténtalo de nuevo en un momento.";
+}
+function useStore() {
+  const [data, setData] = useState(() => Object.fromEntries(COLS.map((c) => [c, []])));
+  const [status, setStatus] = useState("connecting");
+  useEffect(() => {
+    localSet = setData;
+    const unsubs = [];
+    let alive = true;
+    (async () => {
+      let db = null;
+      try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch (e) { db = null; }
+      if (!alive) return;
+      if (!db) { setStatus("offline"); return; }
+      DB = db; setStatus("ok");
+      for (const c of COLS) {
+        unsubs.push(db.collection(c).onSnapshot(
+          (s) => setData((d) => ({ ...d, [c]: s.docs.map((x) => ({ id: x.id, ...x.data() })) })),
+          () => setStatus("error"),
+        ));
+      }
+    })();
+    return () => { alive = false; unsubs.forEach((u) => u()); };
+  }, []);
+  return { data, status };
+}
+
+/* ───────────────────────── piezas comunes ───────────────────────── */
+function Modal({ title, onClose, children, foot }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current && ref.current.querySelector("input, select, textarea");
+    if (el) el.focus();
+  }, []);
+  return html`<div class="scrim" onClick=${(e) => e.target === e.currentTarget && onClose()} onKeyDown=${(e) => e.key === "Escape" && onClose()}>
+    <div class="dialog" role="dialog" aria-modal="true" aria-label=${title} ref=${ref}>
+      <div class="dialog-head"><h2>${title}</h2><button type="button" class="icon-btn" aria-label="Cerrar" onClick=${onClose}><${Icon} d=${I.x} /></button></div>
+      <div class="dialog-body">${children}</div>
+      <div class="dialog-foot">${foot}</div>
+    </div></div>`;
+}
+function DeleteButton({ onConfirm, label = "Borrar" }) {
+  const [armed, setArmed] = useState(false);
+  useEffect(() => { if (!armed) return; const t = setTimeout(() => setArmed(false), 4000); return () => clearTimeout(t); }, [armed]);
+  return html`<button type="button" class=${"btn danger" + (armed ? " armed" : "")} onClick=${() => (armed ? onConfirm() : setArmed(true))}>${armed ? "Pulsa otra vez para borrar" : label}</button>`;
+}
+const Field = ({ label, children }) => html`<label class="field">${label}${children}</label>`;
+const Head = ({ kicker, title, sub, action }) => html`<header class="head"><div><span class="kicker">${kicker}</span><h1>${title}</h1>${sub && html`<p>${sub}</p>`}</div>${action}</header>`;
+const Empty = ({ title, text, action }) => html`<div class="empty"><h3>${title}</h3><p style="margin:0;max-width:46ch">${text}</p>${action}</div>`;
+
+/* ───────────────────────── COMBATES ───────────────────────── */
+const METER_TABS = [["dano", "Daño", I.sword], ["curas", "Curas", I.heart], ["armadura", "Armadura", I.shield], ["tanqueo", "Tanqueo", I.tower]];
+function Meter({ fight }) {
+  const [tab, setTab] = useState("dano");
+  const [open, setOpen] = useState({});
+  const rows = (fight.tabs && fight.tabs[tab]) || [];
+  const top = rows.length ? rows[0].v : 1;
+  const sum = rows.reduce((a, r) => a + r.v, 0) || 1;
+  return html`<div class="meter">
+    <div class="meter-head"><span class="gem"></span><b>${METER_TABS.find((t) => t[0] === tab)[1]}</b><span class="muted" style="flex:1;font-size:12.5px">Combate ${fight.n}${fight.enemies ? " · " + fight.enemies : ""}</span><span class="muted num" style="font-size:12px">${fight.time} · ${fight.dur}</span></div>
+    <div class="meter-tabs" role="tablist">${METER_TABS.map(([k, l, d]) => html`<button role="tab" aria-selected=${tab === k} onClick=${() => setTab(k)}><${Icon} d=${d} />${l}</button>`)}</div>
+    <div class="meter-rows">
+      ${rows.length === 0 && html`<p class="muted" style="text-align:center;padding:26px 8px;margin:0">Nadie registró ${tab === "curas" ? "curas" : tab === "armadura" ? "armadura" : tab === "tanqueo" ? "daño recibido" : "daño"} en este combate.</p>`}
+      ${rows.map((r, i) => {
+        const c = (CLASSES[r.cls] || {}).c || "#5E7890";
+        const isOpen = !!open[r.name];
+        return html`<div key=${r.name}>
+          <button class="mrow" style=${"--c:" + c} aria-expanded=${isOpen} onClick=${() => setOpen({ ...open, [r.name]: !isOpen })}>
+            <span class="fill" style=${"width:" + Math.max(3, (100 * r.v) / top) + "%"}></span>
+            <span class="rank"><span>${i + 1}</span></span>
+            <${Emblem} cls=${r.cls} size=${22} round />
+            <span class="nm">${r.name}</span><span class="val num">${fmt(r.v)}</span><span class="pct num">(${((100 * r.v) / sum).toFixed(1).replace(".", ",")}%)</span>
+          </button>
+          ${isOpen && html`<div class="mdetail" style=${"--c:" + c}>
+            ${r.turns > 0 && html`<div class="turn"><b class="num">${fmt(r.v / r.turns)}</b> por turno · ${r.turns} ${r.turns === 1 ? "turno" : "turnos"}</div>`}
+            ${(r.spells || []).map(([n, v, el, hits, crits]) => html`<div class="spell">
+              <span class="el" style=${"background:" + (ELEMENTS[el] || ELEMENTS.neutral)}></span><span class="sn">${n}</span>
+              <span>${crits > 0 && html`<span class="crit">${crits === hits ? "CRÍT" : crits + " CRÍT"}</span>`}</span>
+              <span class="hits num">${hits} ${hits === 1 ? "golpe" : "golpes"}</span><span class="sv num">${fmt(v)}</span><span class="sp num">${Math.round((100 * v) / (r.v || 1))}%</span></div>`)}
+          </div>`}
+        </div>`;
+      })}
+    </div>
+    <div class="meter-foot"><span class="dot"></span><span style="flex:1">Leído de wakfu.log · solo lectura</span><span>${fight.group || ""}</span></div>
+  </div>`;
+}
+function Combates({ data }) {
+  const fights = [...data.fights].sort((a, b) => (b.n || 0) - (a.n || 0));
+  const [sel, setSel] = useState(null);
+  const cur = fights.find((f) => f.id === sel) || fights[0];
+  return html`<${Head} kicker="Historial" title="Combates" sub="Lo que el overlay leyó de wakfu.log. Elige un combate para ver el medidor completo; toca un nombre para ver sus hechizos y su daño por turno." />
+    ${fights.length === 0 ? html`<${Empty} title="Todavía no hay combates" text="Cuando el overlay lea un combate de wakfu.log aparecerá aquí con su daño, curas, armadura y tanqueo." />`
+    : html`<div class="fight-layout">
+      <div class="fight-list">${fights.map((f) => {
+        const top = f.tabs && f.tabs.dano && f.tabs.dano[0];
+        const total = f.tabs && f.tabs.dano ? f.tabs.dano.reduce((a, r) => a + r.v, 0) : 0;
+        return html`<button key=${f.id} class="fight-item" aria-pressed=${cur && cur.id === f.id} onClick=${() => setSel(f.id)}>
+          <span class="diamond-num"><span>${f.n}</span></span>
+          <span style="min-width:0"><b>${f.enemies || "Combate " + f.n}</b><small>${f.date ? f.date + " · " : ""}${f.time} · ${f.dur} · ${f.group || ""}</small></span>
+          <span style="text-align:right"><b class="num">${fmt(total)}</b><small style="display:inline-flex;align-items:center;gap:5px">${top && html`<${Emblem} cls=${top.cls} size=${16} round />`}${top ? top.name : ""}</small></span>
+        </button>`;
+      })}</div>
+      ${cur && html`<${Meter} key=${cur.id} fight=${cur} />`}
+    </div>`}`;
+}
+
+/* ───────────────────────── PERSONAJES ───────────────────────── */
+function CharForm({ initial, onClose }) {
+  const [f, setF] = useState({ name: "", cls: "Feca", level: 1, role: "Tanque", account: 1, notes: "", ...initial });
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  const save = async (e) => {
+    e.preventDefault();
+    if (!f.name.trim()) return;
+    const body = { name: f.name.trim(), cls: f.cls, level: Math.max(1, parseInt(f.level, 10) || 1), role: f.role, account: parseInt(f.account, 10) || 1, notes: f.notes || "", order: f.order ?? Date.now() };
+    await store.save("chars", f.id, body); onClose();
+  };
+  return html`<form onSubmit=${save}><${Modal} title=${f.id ? "Editar personaje" : "Nuevo personaje"} onClose=${onClose}
+    foot=${html`${f.id && html`<${DeleteButton} onConfirm=${async () => { await store.remove("chars", f.id); onClose(); }} />`}<span class="spacer"></span><button type="button" class="btn ghost" onClick=${onClose}>Cancelar</button><button class="btn primary" type="submit">Guardar</button>`}>
+    <div style="display:flex;align-items:center;gap:14px"><${Emblem} cls=${f.cls} size=${56} /><div><b style="font-family:var(--font-display);font-size:20px">${f.name || "Sin nombre"}</b><div class="muted">${f.cls} · Nv. ${f.level}</div></div></div>
+    <${Field} label="Nombre"><input id="c-name" required value=${f.name} onInput=${set("name")} /></${Field}>
+    <div class="grid2">
+      <${Field} label="Clase"><select id="c-cls" value=${f.cls} onChange=${set("cls")}>${CLASS_NAMES.map((c) => html`<option value=${c}>${c}</option>`)}</select></${Field}>
+      <${Field} label="Nivel"><input id="c-lvl" type="number" min="1" value=${f.level} onInput=${set("level")} /></${Field}>
+      <${Field} label="Rol"><select id="c-role" value=${f.role} onChange=${set("role")}>${ROLES.map((r) => html`<option value=${r}>${r}</option>`)}</select></${Field}>
+      <${Field} label="Cuenta"><select id="c-acc" value=${f.account} onChange=${set("account")}><option value="1">Cuenta 1</option><option value="2">Cuenta 2</option></select></${Field}>
+    </div>
+    <${Field} label="Notas"><textarea id="c-notes" value=${f.notes} onInput=${set("notes")} placeholder="Equipo, objetivos, recordatorios…"></textarea></${Field}>
+  </${Modal}></form>`;
+}
+function Personajes({ data, go }) {
+  const [edit, setEdit] = useState(null);
+  const month = dayKey().slice(0, 7);
+  const tearMi = missionIndex(data);
+  const tearsOf = (cid) => [...tearMi.dates.entries()].filter(([d]) => d.slice(0, 7) === dayKey().slice(0, 7)).reduce((a, [, m]) => a + ((m.get(cid) || { tears: [] }).tears.reduce((x, t) => x + t.n, 0)), 0);
+  const accounts = [1, 2].map((a) => data.chars.filter((c) => (c.account || 1) === a).sort(byOrder));
+  return html`<${Head} kicker="Tu roster" title="Personajes" sub="Dos cuentas con 6 huecos cada una. Toca un personaje para editarlo o un hueco libre para añadir uno."
+      action=${html`<button class="btn primary" onClick=${() => setEdit({ account: data.chars.filter((c) => c.account === 1).length < 6 ? 1 : 2 })}><${Icon} d=${I.plus} />Añadir personaje</button>`} />
+    ${accounts.map((list, ai) => html`<section style="display:flex;flex-direction:column;gap:14px" key=${ai}>
+      <div class="section-title"><span class="diamond-num"><span>${ai + 1}</span></span><h2>Cuenta ${ai + 1}</h2><span class="rule"></span><span class="muted">${list.length} de 6</span></div>
+      <div class="cards">
+        ${list.map((c) => {
+          const k = CLASSES[c.cls] || { c: "#5E7890" };
+          const nB = data.builds.filter((b) => b.charId === c.id).length;
+          const nG = data.groups.filter((g) => (g.members || []).includes(c.id)).length;
+          return html`<button key=${c.id} class="char" style=${"--c:" + k.c} onClick=${() => setEdit(c)} aria-label=${"Editar " + c.name}>
+            <div class="char-band"><${Emblem} cls=${c.cls} size=${50} /><div class="who"><b>${c.name}</b><span>${(c.cls || "").toUpperCase()}</span></div><div class="lvl"><small>NV</small><b class="num">${c.level}</b></div></div>
+            <div class="char-body">
+              <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">${c.role}</span>${c.notes && html`<span class="chip outline" style="max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.notes}</span>`}</div>
+              <div class="char-stats"><div><small>Builds</small><b class="num">${nB}</b></div><div><small>Equipos</small><b class="num">${nG}</b></div><div><small>Lágrimas (mes)</small><b class="num">${fmt(tearsOf(c.id))}</b></div></div>
+            </div></button>`;
+        })}
+        ${Array.from({ length: Math.max(0, 6 - list.length) }).map((_, i) => html`<button key=${"s" + i} class="slot" onClick=${() => setEdit({ account: ai + 1 })}><span class="plus"><${Icon} d=${I.plus} /></span>Hueco libre</button>`)}
+      </div></section>`)}
+    ${edit && html`<${CharForm} initial=${edit} onClose=${() => setEdit(null)} />`}`;
+}
+
+/* ───────────────────────── BUILDS Y COMBOS ───────────────────────── */
+const RARITY = { COMMON: ["Común", "#B9C3CC"], UNCOMMON: ["Inusual", "#8FD18F"], RARE: ["Raro", "#5FCF6B"], MYTHIC: ["Mítico", "#F0974A"], LEGENDARY: ["Legendario", "#F2D24C"], RELIC: ["Reliquia", "#E36FD8"], SOUVENIR: ["Recuerdo", "#6FC7F0"], EPIC: ["Épico", "#B57CF2"] };
+const BUILD_STATUS = ["Objetivo", "En progreso", "Completa"];
+const WK_CLASS = { feca: "Feca", osamodas: "Osamodas", enutrof: "Anutrof", sram: "Sram", xelor: "Xelor", ecaflip: "Zurcarák", eniripsa: "Aniripsa", iop: "Yopuka", cra: "Ocra", sadida: "Sadida", sacrier: "Sacrógrito", sacrieur: "Sacrógrito", pandawa: "Pandawa", rogue: "Tymador", roublard: "Tymador", zobal: "Zobal", masqueraider: "Zobal", ouginak: "Uginak", steamer: "Steamer", foggernaut: "Steamer", eliotrope: "Selatrop", huppermage: "Hipermago" };
+const WK_SLOT = { HEAD: "Casco", NECK: "Amuleto", CHEST: "Coraza", LEFT_HAND: "Anillo izq.", RIGHT_HAND: "Anillo der.", LEGS: "Botas", BACK: "Capa", SHOULDERS: "Hombreras", BELT: "Cinturón", FIRST_WEAPON: "Arma", SECOND_WEAPON: "Segunda mano", ACCESSORY: "Emblema", PET: "Mascota", COSTUME: "Traje", MOUNT: "Montura", AURA: "Aura", RUN: "Carrera" };
+const wkUuid = (s) => { const m = String(s || "").match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i); return m ? m[0].toLowerCase() : null; };
+// Cómo se consigue un objeto según Wakfuli: métodos, monstruos por método y fragmentos (igual que wakfuli.py).
+function wkSources(it) {
+  const acq = (it && it.acquisition_data) || {};
+  const mobs = {};
+  for (const [kind, lst] of Object.entries(acq.monsters || {})) {
+    const names = [...new Set((lst || []).map((m) => m && m.name).filter(Boolean))];
+    if (names.length) mobs[kind] = names;
+  }
+  return { how: [...(it.acquisition_method || [])], mobs, frag: (acq.fragments || []).map((f) => ({ name: f.name || "?", qty: f.quantity ?? null })) };
+}
+// Acepta lo que imprime tools/import_wakfuli.py o la respuesta tal cual de la API de Wakfuli.
+function parseWakfuli(text, link) {
+  let j;
+  try { j = JSON.parse(text); } catch (e) { throw new Error("Eso no es el texto completo de la build. Copia todo, desde la primera llave { hasta la última }."); }
+  if (j && j.source === "wakfuli" && Array.isArray(j.items)) return j;
+  const d = j && (j.data || j);
+  if (!d || !Array.isArray(d.equipments)) throw new Error("No reconozco el formato. Pega el resultado del importador o los datos de la build de Wakfuli.");
+  const items = [], totals = {};
+  for (const eq of d.equipments) {
+    const it = eq && eq.item; if (!it) continue;
+    const slot = (eq.data && eq.data.id) || "";
+    const effects = [];
+    for (const e of it.effects || []) {
+      const t = String(e.format || "").trim(); if (!t || t.includes("{")) continue;
+      effects.push(t);
+      if (typeof e.value === "number") { const lab = t.replace(/^\s*-?\d[\d.,]*\s*%?\s*/, "").trim() || e.type; totals[lab] = (totals[lab] || 0) + e.value; }
+    }
+    items.push({ slot, slotName: WK_SLOT[slot] || slot, name: it.name || "?", level: it.level ?? null, rarity: it.rarity || "", link: it.encyclopedia_link || "", effects, have: false, src: wkSources(it) });
+  }
+  const sublimations = (d.sublimations || []).filter((s) => s && s.sublimationData).map((s) => ({ name: s.sublimationData.name || "?", rarity: s.sublimationData.rarity || "", have: false, src: wkSources(s.sublimationData) }));
+  const uuid = d.uuid || wkUuid(link) || "";
+  return { source: "wakfuli", url: link || (uuid ? "https://wakfuli.com/builder/" + uuid : ""), uuid, name: d.name || "Build de Wakfuli",
+    cls: WK_CLASS[String(d.characterClass || "").toLowerCase()] || d.characterClass || "", level: d.level ?? null, version: d.version || "",
+    author: (d.user && d.user.username) || "", items, sublimations, totals: Object.entries(totals).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).map(([label, value]) => ({ label, value })) };
+}
+function ImportForm({ ch, chars, onClose }) {
+  const [charId, setCharId] = useState(ch ? ch.id : "");
+  const target = chars.find((c) => c.id === charId) || null;
+  const [link, setLink] = useState("");
+  const [text, setText] = useState("");
+  const [err, setErr] = useState("");
+  const [copied, setCopied] = useState(false);
+  const uuid = wkUuid(link);
+  let preview = null;
+  if (text.trim()) { try { preview = parseWakfuli(text, link || undefined); } catch (e) { preview = null; } }
+  const cmd = 'python3 tools/import_wakfuli.py ' + (uuid ? "https://wakfuli.com/builder/" + uuid : "<enlace de la build>");
+  const copy = async () => { try { await navigator.clipboard.writeText(cmd); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch (e) { setCopied(false); } };
+  const save = async (e) => {
+    e.preventDefault();
+    let b; try { b = parseWakfuli(text, link || undefined); } catch (ex) { setErr(ex.message); return; }
+    await store.save("builds", null, { ...b, charId: charId || null, status: "Objetivo", stats: [], notes: "", order: Date.now() });
+    onClose();
+  };
+  return html`<form onSubmit=${save}><${Modal} title="Importar build de Wakfuli" onClose=${onClose}
+    foot=${html`<span class="spacer"></span><button type="button" class="btn ghost" onClick=${onClose}>Cancelar</button><button class="btn primary" type="submit" disabled=${!preview}>Guardar build</button>`}>
+    <${Field} label="1. Enlace de la build"><input id="w-link" value=${link} onInput=${(e) => setLink(e.target.value)} placeholder="https://wakfuli.com/builder/…" /></${Field}>
+    <div class="field">2. Trae sus datos con una de estas dos opciones
+      <div class="card" style="background:var(--ink-0);padding:12px;gap:8px">
+        <b>Con el importador del proyecto</b>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><code class="code">${cmd}</code><button type="button" class="btn sm" onClick=${copy}>${copied ? "Copiado" : "Copiar"}</button></div>
+        <span class="muted">Ejecútalo en la carpeta Wakfu Overlay y copia lo que imprime.</span>
+      </div>
+      <div class="card" style="background:var(--ink-0);padding:12px;gap:8px">
+        <b>Desde el navegador</b>
+        ${uuid ? html`<a class="btn sm" style="align-self:flex-start" href=${"https://api.wakfuli.com/api/v2/builds/" + uuid} target="_blank" rel="noopener"><${Icon} d=${I.link} />Abrir los datos de la build</a>` : html`<span class="muted">Pega primero el enlace de arriba.</span>`}
+        <span class="muted">Se abre el texto de la build; selecciónalo todo y cópialo. Los nombres salen en el idioma de tu navegador.</span>
+      </div>
+    </div>
+    <${Field} label="3. Pega aquí el texto"><textarea id="w-json" value=${text} onInput=${(e) => { setText(e.target.value); setErr(""); }} style="min-height:110px;font-family:ui-monospace,monospace;font-size:12px" placeholder='{"source": "wakfuli", …}'></textarea></${Field}>
+    ${err && html`<p class="err-text">${err}</p>`}
+    ${text.trim() && !preview && !err && html`<p class="err-text">Todavía no reconozco el texto: asegúrate de pegarlo completo.</p>`}
+    ${preview && html`<div class="card" style="background:var(--ink-0);padding:12px">
+      <div style="display:flex;align-items:center;gap:10px"><${Emblem} cls=${preview.cls} size=${34} /><div><b>${preview.name}</b><div class="muted">${preview.cls} · Nv. ${preview.level ?? "?"} · ${preview.items.length} objetos · ${preview.sublimations.length} sublimaciones</div></div></div>
+      ${preview.cls && target && target.cls && preview.cls !== target.cls && html`<p class="err-text" style="margin:0">Ojo: esta build es de ${preview.cls} y ${target.name} es ${target.cls}.</p>`}
+    </div>`}
+    <${Field} label="4. ¿Para qué personaje?"><select id="w-char" value=${charId} onChange=${(e) => setCharId(e.target.value)}><option value="">Ninguno: solo guardarla en la biblioteca</option>${chars.map((c) => html`<option value=${c.id}>${c.name} · ${c.cls} ${c.level || ""}</option>`)}</select></${Field}>
+  </${Modal}></form>`;
+}
+function BuildForm({ initial, chars, onClose }) {
+  const [f, setF] = useState({ name: "", url: "", cls: "", level: "", charId: "", stats: [{ k: "", v: "" }], notes: "", status: "Objetivo", ...initial });
+  const stats = f.stats && f.stats.length ? f.stats : [{ k: "", v: "" }];
+  const setStat = (i, key, v) => setF({ ...f, stats: stats.map((s, j) => (j === i ? { ...s, [key]: v } : s)) });
+  const save = async (e) => {
+    e.preventDefault();
+    if (!f.name.trim()) return;
+    const { id, ...rest } = f;
+    await store.save("builds", id, { ...rest, name: f.name.trim(), url: (f.url || "").trim(), cls: f.cls || "", level: parseInt(f.level, 10) || null, charId: f.charId || null, stats: stats.filter((s) => s.k.trim() || s.v.trim()), notes: f.notes || "", status: f.status || "Objetivo", order: f.order ?? Date.now() });
+    onClose();
+  };
+  return html`<form onSubmit=${save}><${Modal} title=${f.id ? "Editar build" : "Nueva build objetivo"} onClose=${onClose}
+    foot=${html`${f.id && html`<${DeleteButton} onConfirm=${async () => { await store.remove("builds", f.id); onClose(); }} />`}<span class="spacer"></span><button type="button" class="btn ghost" onClick=${onClose}>Cancelar</button><button class="btn primary" type="submit">Guardar</button>`}>
+    <${Field} label="Nombre de la build"><input id="b-name" required value=${f.name} onInput=${(e) => setF({ ...f, name: e.target.value })} placeholder="Ej.: Distancia fuego para mazmorras" /></${Field}>
+    <div class="grid2">
+      <${Field} label="Estado"><select id="b-status" value=${f.status} onChange=${(e) => setF({ ...f, status: e.target.value })}>${BUILD_STATUS.map((s) => html`<option value=${s}>${s}</option>`)}</select></${Field}>
+      <${Field} label="Enlace"><input id="b-url" type="url" value=${f.url} onInput=${(e) => setF({ ...f, url: e.target.value })} placeholder="https://…" /></${Field}>
+      <${Field} label="Clase"><select id="b-cls" value=${f.cls || ""} onChange=${(e) => setF({ ...f, cls: e.target.value })}><option value="">Sin clase</option>${CLASS_NAMES.map((c) => html`<option value=${c}>${c}</option>`)}</select></${Field}>
+      <${Field} label="Nivel"><input id="b-lvl" type="number" min="1" max="245" value=${f.level || ""} onInput=${(e) => setF({ ...f, level: e.target.value })} /></${Field}>
+    </div>
+    <${Field} label="Personaje"><select id="b-char" value=${f.charId || ""} onChange=${(e) => setF({ ...f, charId: e.target.value })}><option value="">Ninguno (solo biblioteca)</option>${chars.map((c) => html`<option value=${c.id}>${c.name} · ${c.cls} ${c.level || ""}</option>`)}</select></${Field}>
+    <div class="field">Características objetivo (además de las del equipo)
+      ${stats.map((s, i) => html`<div class="kv" key=${i}>
+        <input class="inline-input" aria-label="Característica" value=${s.k} onInput=${(e) => setStat(i, "k", e.target.value)} placeholder="Dominio distancia" />
+        <input class="inline-input" aria-label="Valor" value=${s.v} onInput=${(e) => setStat(i, "v", e.target.value)} placeholder="1.200" />
+        <button type="button" class="icon-btn" aria-label="Quitar" onClick=${() => setF({ ...f, stats: stats.filter((_, j) => j !== i) })}><${Icon} d=${I.x} /></button></div>`)}
+      <button type="button" class="btn sm" style="align-self:flex-start" onClick=${() => setF({ ...f, stats: [...stats, { k: "", v: "" }] })}><${Icon} d=${I.plus} />Añadir característica</button>
+    </div>
+    <${Field} label="Notas"><textarea id="b-notes" value=${f.notes} onInput=${(e) => setF({ ...f, notes: e.target.value })} placeholder="Runas, piezas que faltan, dónde se consigue cada una…"></textarea></${Field}>
+  </${Modal}></form>`;
+}
+function ComboForm({ initial, onClose }) {
+  const [f, setF] = useState({ name: "", steps: [], notes: "", ...initial });
+  const [step, setStep] = useState("");
+  const addStep = () => { if (step.trim()) { setF({ ...f, steps: [...f.steps, step.trim()] }); setStep(""); } };
+  const move = (i, d) => { const s = [...f.steps]; const j = i + d; if (j < 0 || j >= s.length) return; [s[i], s[j]] = [s[j], s[i]]; setF({ ...f, steps: s }); };
+  const save = async (e) => {
+    e.preventDefault();
+    if (!f.name.trim()) return;
+    await store.save("combos", f.id, { charId: f.charId, name: f.name.trim(), steps: f.steps, notes: f.notes || "", source: f.source || "manual", order: f.order ?? Date.now() });
+    onClose();
+  };
+  return html`<form onSubmit=${save}><${Modal} title=${f.id ? "Editar combo" : "Nuevo combo"} onClose=${onClose}
+    foot=${html`${f.id && html`<${DeleteButton} onConfirm=${async () => { await store.remove("combos", f.id); onClose(); }} />`}<span class="spacer"></span><button type="button" class="btn ghost" onClick=${onClose}>Cancelar</button><button class="btn primary" type="submit">Guardar</button>`}>
+    <${Field} label="Nombre del combo"><input id="k-name" required value=${f.name} onInput=${(e) => setF({ ...f, name: e.target.value })} placeholder="Ej.: Apertura con balizas" /></${Field}>
+    <div class="field">Hechizos en orden
+      <div style="display:flex;gap:8px"><input class="inline-input" id="k-step" aria-label="Hechizo" value=${step} onInput=${(e) => setStep(e.target.value)} onKeyDown=${(e) => { if (e.key === "Enter") { e.preventDefault(); addStep(); } }} placeholder="Escribe un hechizo y pulsa Intro" /><button type="button" class="btn" onClick=${addStep}>Añadir</button></div>
+      ${f.steps.length === 0 && html`<span class="muted" style="font-weight:600">Aún no hay hechizos.</span>`}
+      ${f.steps.map((s, i) => html`<div key=${i} style="display:flex;align-items:center;gap:6px;background:var(--ink-0);border-radius:10px;padding:4px 4px 4px 12px">
+        <span style="color:var(--wakfu);font-weight:800;width:20px">${i + 1}</span><span style="flex:1;color:var(--fg)">${s}</span>
+        <button type="button" class="icon-btn" aria-label="Subir" onClick=${() => move(i, -1)}><${Icon} d=${I.up} /></button>
+        <button type="button" class="icon-btn" aria-label="Bajar" onClick=${() => move(i, 1)}><${Icon} d=${I.down} /></button>
+        <button type="button" class="icon-btn" aria-label="Quitar" onClick=${() => setF({ ...f, steps: f.steps.filter((_, j) => j !== i) })}><${Icon} d=${I.x} /></button></div>`)}
+    </div>
+    <${Field} label="Notas"><textarea id="k-notes" value=${f.notes} onInput=${(e) => setF({ ...f, notes: e.target.value })} placeholder="Cuándo usarlo, PA/PM necesarios…"></textarea></${Field}>
+  </${Modal}></form>`;
+}
+/* ── dónde conseguir las piezas ── */
+function togglePiece(e) {
+  const key = e.kind === "item" ? "items" : "sublimations";
+  store.patch("builds", e.b.id, { [key]: (e.b[key] || []).map((x, j) => (j === e.idx ? { ...x, have: !x.have } : x)) });
+}
+const ALT = { crafting: "fabricar", fragments: "fragmentos" };
+function Piece({ e, showBuild, extra }) {
+  const r = RARITY[e.it.rarity] || ["", "#5E7890"];
+  const tags = [e.kind === "subli" && "sublimación", showBuild && e.b.name, (e.alt || []).length > 0 && "o " + e.alt.map((a) => ALT[a]).join(" / "), extra].filter(Boolean);
+  return html`<button class=${"piece" + (e.it.have ? " have" : "")} style=${"--r:" + r[1]} aria-pressed=${!!e.it.have} onClick=${() => togglePiece(e)} title=${(r[0] ? r[0] + " · " : "") + (e.it.have ? "La tienes. Toca para desmarcar." : "Toca cuando la consigas.")}>
+    ${e.it.have ? html`<${Icon} d=${I.check} size=${12} w=${3} />` : html`<i class="rdot"></i>`}<span>${e.it.name}</span>${tags.map((t, i) => html`<small key=${i}>${t}</small>`)}
+  </button>`;
+}
+// <option>s de mazmorras agrupadas por franja de nivel.
+function dungeonOptions(dungeons) {
+  const groups = new Map();
+  for (const d of [...dungeons].sort(dungeonOrder)) {
+    const k = d.kind === "mision" || d.kind === "evento" ? KIND[d.kind] : franjaLabel(franjaOf(d.level));
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(d);
+  }
+  return [...groups.entries()].map(([k, list]) => html`<optgroup key=${k} label=${k}>${list.map((d) => html`<option value=${d.id}>${d.name}${d.level ? " (" + d.level + ")" : ""}</option>`)}</optgroup>`);
+}
+function FarmPlan({ builds, dungeons, showBuild }) {
+  const [onlyMissing, setOnly] = useState(true);
+  const idx = farmIndex(builds, dungeons);
+  const keep = (list) => (onlyMissing ? list.filter((e) => !e.it.have) : list);
+  const groups = [...idx.byDungeon.values()].map((g) => ({ ...g, list: keep(g.entries) })).filter((g) => g.list.length)
+    .sort((a, b) => b.list.length - a.list.length || (a.d.level || 0) - (b.d.level || 0));
+  const loose = [...idx.loose.values()].map((g) => ({ ...g, list: keep(g.entries) })).filter((g) => g.list.length);
+  const craft = keep(idx.craft), frags = keep(idx.frags), other = keep(idx.other);
+  const assign = (name, id) => { const d = dungeons.find((x) => x.id === id); if (d) store.patch("dungeons", id, { bosses: [...(d.bosses || []), name] }); };
+  const noSrc = builds.every((b) => [...(b.items || []), ...(b.sublimations || [])].every((it) => !it.src));
+  const empty = !groups.length && !loose.length && !craft.length && !frags.length && !other.length;
+  const mobText = (m) => (m.kind === "boss" || m.kind === "ultimate_boss" ? "jefe " : "") + m.name + (m.guessed ? " (deducido)" : "");
+  return html`<div class="farm">
+    <label class="check" style="min-height:32px;align-self:flex-start"><input type="checkbox" checked=${onlyMissing} onChange=${(e) => setOnly(e.target.checked)} />Solo lo que me falta</label>
+    ${noSrc ? html`<p class="muted" style="margin:0">Estas builds no traen el origen de las piezas. Vuelve a importarlas desde Wakfuli para verlo.</p>`
+    : empty && html`<p class="muted" style="margin:0">${onlyMissing ? "Ya tienes todo lo que piden estas builds." : "Sin piezas."}</p>`}
+    ${groups.map((g) => {
+      const br = g.d.level ? bracketOf(g.d.level) : -1;
+      const rare = g.list.some((e) => !e.it.have && RARE_DROP.includes(e.it.rarity));
+      return html`<div class="farm-row" key=${g.d.id}>
+        <div class="row-name"><span class="lvl-pill num">${g.d.level || "?"}</span>
+          <div style="flex:1;min-width:0"><b>${g.d.name}</b><small>${[[...g.mobs.values()].map(mobText).join(", "), br >= 0 && "Modulox " + BRACKETS[br].join("–")].filter(Boolean).join(" · ")}</small></div>
+          <span class="chip num">${g.list.length} ${g.list.length === 1 ? "pieza" : "piezas"}</span></div>
+        ${rare && html`<span class="farm-hint">Hay legendarios, épicos o reliquias: necesitas estasis 3 o más.</span>`}
+        <div class="pieces">${g.list.map((e, i) => html`<${Piece} key=${i} e=${e} showBuild=${showBuild} />`)}</div>
+      </div>`;
+    })}
+    ${loose.length > 0 && html`<div class="farm-row">
+      <div class="row-name"><span class="lvl-pill">?</span><div style="flex:1;min-width:0"><b>Jefes sin mazmorra reconocida</b><small>Elige de qué mazmorra es cada uno; la app lo recuerda para todas tus builds.</small></div></div>
+      ${loose.map((g) => html`<div class="loose" key=${g.name}>
+        <div class="loose-head"><span><b>${g.name}</b> <span class="muted">${HOW[g.kind] || g.kind}</span></span>
+          <select class="status-select" aria-label=${"Mazmorra de " + g.name} value="" onChange=${(ev) => assign(g.name, ev.target.value)}><option value="">¿De qué mazmorra es?</option>${dungeonOptions(dungeons)}</select></div>
+        <div class="pieces">${g.list.map((e, i) => html`<${Piece} key=${i} e=${e} showBuild=${showBuild} />`)}</div></div>`)}
+    </div>`}
+    ${craft.length > 0 && html`<div class="farm-row"><div class="row-name"><span class="lvl-pill"><${Icon} d=${I.tower} size=${15} /></span><div style="flex:1;min-width:0"><b>Fabricación</b><small>Con oficios: la receta está en la enciclopedia del objeto.</small></div><span class="chip num">${craft.length}</span></div>
+      <div class="pieces">${craft.map((e, i) => html`<${Piece} key=${i} e=${e} showBuild=${showBuild} />`)}</div></div>`}
+    ${frags.length > 0 && html`<div class="farm-row"><div class="row-name"><span class="lvl-pill">×</span><div style="flex:1;min-width:0"><b>Fragmentos</b><small>Se juntan fragmentos y se canjean por la pieza.</small></div><span class="chip num">${frags.length}</span></div>
+      <div class="pieces">${frags.map((e, i) => html`<${Piece} key=${i} e=${e} showBuild=${showBuild} extra=${e.frag.map((f) => (f.qty ? f.qty + " × " : "") + f.name).join(", ")} />`)}</div></div>`}
+    ${other.length > 0 && html`<div class="farm-row"><div class="row-name"><span class="lvl-pill">…</span><div style="flex:1;min-width:0"><b>Otros orígenes</b><small>Tienda, misiones, eventos o cofres: Wakfuli no da más detalle.</small></div><span class="chip num">${other.length}</span></div>
+      <div class="pieces">${other.map((e, i) => html`<${Piece} key=${i} e=${e} showBuild=${showBuild} extra=${e.how.filter((h) => h !== "other").map((h) => HOW[h] || h).join(", ")} />`)}</div></div>`}
+  </div>`;
+}
+
+function BuildCard({ b, ch, data, onEdit }) {
+  const [effects, setEffects] = useState(false);
+  const [farm, setFarm] = useState(false);
+  const items = b.items || [], sublis = b.sublimations || [];
+  const total = items.length + sublis.length;
+  const have = items.filter((i) => i.have).length + sublis.filter((s) => s.have).length;
+  const toggleItem = (idx) => store.patch("builds", b.id, { items: items.map((it, j) => (j === idx ? { ...it, have: !it.have } : it)) });
+  const toggleSub = (idx) => store.patch("builds", b.id, { sublimations: sublis.map((it, j) => (j === idx ? { ...it, have: !it.have } : it)) });
+  const setStatus = (e) => store.patch("builds", b.id, { status: e.target.value });
+  const setChar = (e) => store.patch("builds", b.id, { charId: e.target.value || null });
+  const fr = franjaOf(b.level);
+  return html`<article class="card build">
+    <div class="card-head">
+      ${b.cls && html`<${Emblem} cls=${b.cls} size=${40} />`}
+      <div>
+        <h3>${b.name}</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;align-items:center">
+          ${b.source === "wakfuli" && html`<span class="chip" style="color:var(--wakfu)">Wakfuli</span>`}
+          ${(b.cls || b.level) && html`<span class="chip">${b.cls || "Sin clase"} · Nv. ${b.level ?? "?"}</span>`}
+          ${fr >= 0 && html`<span class="chip outline">Franja ${FRANJAS[fr].join("–")}</span>`}
+          ${b.author && html`<span class="muted" style="font-size:12px">de ${b.author}</span>`}
+          ${b.url && html`<a href=${b.url} target="_blank" rel="noopener" style="font-size:12.5px">Abrir en la página</a>`}
+        </div>
+      </div>
+      <select class="status-select" aria-label="Estado de la build" value=${b.status || "Objetivo"} onChange=${setStatus}>${BUILD_STATUS.map((s) => html`<option value=${s}>${s}</option>`)}</select>
+      <button class="icon-btn" aria-label=${"Editar " + b.name} onClick=${onEdit}><${Icon} d=${I.edit} /></button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="muted" style="font-weight:700;font-size:12.5px">Personaje</span>
+      <select class="status-select" aria-label="Personaje de la build" value=${b.charId || ""} onChange=${setChar}><option value="">Ninguno</option>${data.chars.map((c) => html`<option value=${c.id}>${c.name} · ${c.cls} ${c.level || ""}</option>`)}</select>
+      ${b.cls && ch && ch.cls && b.cls !== ch.cls && html`<span class="err-text" style="margin:0">Esta build es de ${b.cls}; ${ch.name} es ${ch.cls}.</span>`}
+    </div>
+    ${total > 0 && html`<div><div style="display:flex;justify-content:space-between;font-weight:800;font-size:13px;margin-bottom:6px"><span>Conseguido</span><span class="num">${have} / ${total}</span></div><div class="bar"><span style=${"width:" + (100 * have) / total + "%"}></span></div></div>`}
+    ${items.length > 0 && html`<div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap"><b style="flex:1">Equipo</b><span class="muted" style="font-size:12px">Toca una pieza cuando la tengas</span><button class="btn sm ghost" onClick=${() => setEffects(!effects)}>${effects ? "Ocultar efectos" : "Ver efectos"}</button></div>
+      <div class="items">${items.map((it, i) => { const r = RARITY[it.rarity] || ["", "#5E7890"]; return html`<button key=${i} class=${"item" + (it.have ? " have" : "")} style=${"--r:" + r[1]} aria-pressed=${!!it.have} onClick=${() => toggleItem(i)}>
+        <span class="item-top"><small>${it.slotName}</small>${it.have && html`<span class="item-ok"><${Icon} d=${I.check} size=${12} w=${3} /></span>`}</span>
+        <b>${it.name}</b><small style="color:var(--r)">${r[0]}${it.level ? " · Nv. " + it.level : ""}</small>
+        ${effects && html`<span class="item-fx">${(it.effects || []).join(" · ")}</span>`}
+      </button>`; })}</div></div>`}
+    ${sublis.length > 0 && html`<div><b style="display:block;margin-bottom:8px">Sublimaciones</b><div style="display:flex;flex-wrap:wrap;gap:6px">${sublis.map((s, i) => { const r = RARITY[s.rarity] || ["", "#5E7890"]; return html`<button key=${i} class=${"subli" + (s.have ? " have" : "")} style=${"--r:" + r[1]} aria-pressed=${!!s.have} onClick=${() => toggleSub(i)}>${s.have && html`<${Icon} d=${I.check} size=${12} w=${3} />`}${s.name}</button>`; })}</div></div>`}
+    ${total > 0 && html`<div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><b style="flex:1">Dónde conseguir cada pieza</b><button class="btn sm" aria-expanded=${farm} onClick=${() => setFarm(!farm)}>${farm ? "Ocultar" : "Ver por mazmorra"}</button></div>
+      ${farm && html`<${FarmPlan} builds=${[b]} dungeons=${data.dungeons} />`}
+    </div>`}
+    ${(b.totals || []).length > 0 && html`<div><b style="display:block;margin-bottom:8px">Estadísticas del equipo <span class="muted" style="font-weight:600;font-size:12px">(solo objetos, sin aptitudes ni base)</span></b>
+      <div class="statgrid totals">${b.totals.slice(0, 16).map((t, i) => html`<div key=${i}><small>${t.label}</small><b class="num">${fmt(t.value)}</b></div>`)}</div></div>`}
+    ${(b.stats || []).length > 0 && html`<div><b style="display:block;margin-bottom:8px">Objetivos propios</b><div class="statgrid">${b.stats.map((s, i) => html`<div key=${i}><small>${s.k}</small><b>${s.v}</b></div>`)}</div></div>`}
+    ${b.notes && html`<p class="muted" style="margin:0">${b.notes}</p>`}
+  </article>`;
+}
+
+const buildProgress = (b) => { const all = [...(b.items || []), ...(b.sublimations || [])]; return { have: all.filter((x) => x.have).length, total: all.length }; };
+function BuildRow({ b, data, open, onToggle, onEdit }) {
+  const ch = data.chars.find((c) => c.id === b.charId) || null;
+  const { have, total } = buildProgress(b);
+  return html`<div class=${"brow-wrap" + (open ? " open" : "")}>
+    <button class="brow" aria-expanded=${open} onClick=${onToggle}>
+      ${b.cls ? html`<${Emblem} cls=${b.cls} size=${34} />` : html`<span class="avatar" style="width:34px;height:34px">${(b.name || "?")[0]}</span>`}
+      <span class="brow-main"><b>${b.name}</b><small>${[b.cls || "Sin clase", "Nv. " + (b.level ?? "?"), ch ? "para " + ch.name : "sin personaje", b.author && "de " + b.author].filter(Boolean).join(" · ")}</small></span>
+      ${total > 0 && html`<span class="brow-prog"><span class="num">${have}/${total}</span><span class="bar"><span style=${"width:" + (100 * have) / total + "%"}></span></span></span>`}
+      <span class=${"chip" + (b.status === "Completa" ? " good" : "")}>${b.status || "Objetivo"}</span>
+      <span class="brow-chev" aria-hidden="true"><${Icon} d=${I.chev} size=${14} w=${2.6} /></span>
+    </button>
+    ${open && html`<${BuildCard} b=${b} ch=${ch} data=${data} onEdit=${onEdit} />`}
+  </div>`;
+}
+function Biblioteca({ data, onEdit }) {
+  const [q, setQ] = useState("");
+  const [fr, setFr] = useState("all");
+  const [cls, setCls] = useState("");
+  const [st, setSt] = useState("");
+  const [open, setOpen] = useState(null);
+  const all = data.builds;
+  const frCount = {};
+  for (const b of all) { const i = franjaOf(b.level); frCount[i] = (frCount[i] || 0) + 1; }
+  const classes = [...new Set(all.map((b) => b.cls).filter(Boolean))].sort();
+  const nq = norm(q);
+  const list = all.filter((b) => (!nq || norm(b.name).includes(nq) || norm(b.author).includes(nq)) && (fr === "all" || String(franjaOf(b.level)) === fr) && (!cls || b.cls === cls) && (!st || (b.status || "Objetivo") === st));
+  const byFr = new Map();
+  for (const b of [...list].sort((a, b) => (b.level || 0) - (a.level || 0) || String(a.name).localeCompare(b.name))) { const i = franjaOf(b.level); if (!byFr.has(i)) byFr.set(i, []); byFr.get(i).push(b); }
+  for (const l of byFr.values()) l.sort((a, b) => String(a.name).localeCompare(b.name, "es"));
+  const pending = list.filter((b) => b.status !== "Completa");
+  if (all.length === 0) return html`<${Empty} title="La biblioteca está vacía" text="Busca en Wakfuli una build de tu clase y nivel, copia su enlace y usa Importar de Wakfuli. Puedes guardarla sin asignarla a nadie." />`;
+  return html`
+    <div class="filters">
+      <input class="inline-input" type="search" aria-label="Buscar build por nombre" placeholder="Buscar por nombre o autor" value=${q} onInput=${(e) => setQ(e.target.value)} />
+      <select class="status-select" aria-label="Franja de nivel" value=${fr} onChange=${(e) => setFr(e.target.value)}><option value="all">Todas las franjas (${all.length})</option>${Object.keys(frCount).map(Number).sort((a, b) => b - a).map((i) => html`<option value=${String(i)}>${franjaLabel(i)} (${frCount[i]})</option>`)}</select>
+      <select class="status-select" aria-label="Clase" value=${cls} onChange=${(e) => setCls(e.target.value)}><option value="">Todas las clases</option>${classes.map((c) => html`<option value=${c}>${c}</option>`)}</select>
+      <select class="status-select" aria-label="Estado" value=${st} onChange=${(e) => setSt(e.target.value)}><option value="">Cualquier estado</option>${BUILD_STATUS.map((s) => html`<option value=${s}>${s}</option>`)}</select>
+    </div>
+    ${list.length === 0 ? html`<p class="muted" style="margin:0">Ninguna build coincide con esos filtros.</p>`
+    : [...byFr.entries()].map(([i, l]) => html`<section key=${i} class="fr-group">
+        <div class="section-title"><h2>${franjaLabel(i)}</h2><span class="rule"></span><span class="muted num" style="font-weight:700">${l.length} ${l.length === 1 ? "build" : "builds"}</span></div>
+        ${l.map((b) => html`<${BuildRow} key=${b.id} b=${b} data=${data} open=${open === b.id} onToggle=${() => setOpen(open === b.id ? null : b.id)} onEdit=${() => onEdit(b)} />`)}
+      </section>`)}
+    ${pending.length > 0 && html`<section class="card">
+      <div class="card-head"><div><h3>Plan de farmeo</h3><span class="muted">Lo que te falta de las ${pending.length} ${pending.length === 1 ? "build" : "builds"} sin completar de esta lista, agrupado por mazmorra.</span></div></div>
+      <${FarmPlan} builds=${pending} dungeons=${data.dungeons} showBuild=${pending.length > 1} />
+    </section>`}`;
+}
+
+function Builds({ data }) {
+  const chars = [...data.chars].sort((a, b) => (a.account || 1) - (b.account || 1) || byOrder(a, b));
+  const [mode, setMode] = useState("biblioteca");
+  const [sel, setSel] = useState(null);
+  const [form, setForm] = useState(null);
+  const ch = chars.find((c) => c.id === sel) || chars[0] || null;
+  const builds = ch ? data.builds.filter((b) => b.charId === ch.id).sort(byOrder) : [];
+  const combos = ch ? data.combos.filter((b) => b.charId === ch.id).sort(byOrder) : [];
+  const perf = (() => {
+    let total = 0, n = 0; const spells = {};
+    if (ch) for (const f of data.fights) {
+      const r = f.tabs && f.tabs.dano && f.tabs.dano.find((x) => x.name === ch.name);
+      if (!r) continue; total += r.v; n++;
+      for (const [s, v] of r.spells || []) spells[s] = (spells[s] || 0) + v;
+    }
+    return { avg: n ? total / n : 0, n, spells: Object.entries(spells).sort((a, b) => b[1] - a[1]).slice(0, 5) };
+  })();
+  const maxSp = perf.spells.length ? perf.spells[0][1] : 1;
+  const color = ch ? (CLASSES[ch.cls] || {}).c || "#5E7890" : "#5E7890";
+  const forChar = mode === "personaje" && ch;
+  return html`<${Head} kicker="Equipo" title="Builds y combos" sub="Tu biblioteca de builds ordenada por franja de nivel y nombre, con lo que te falta y en qué mazmorra se farmea cada pieza."
+      action=${html`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onClick=${() => setForm({ type: "build", v: { charId: forChar ? ch.id : "" } })}><${Icon} d=${I.plus} />Build a mano</button><button class="btn primary" onClick=${() => setForm({ type: "import" })}><${Icon} d=${I.link} />Importar de Wakfuli</button></div>`} />
+    <div class="seg" role="tablist" style="align-self:flex-start">${[["biblioteca", "Biblioteca"], ["personaje", "Por personaje"]].map(([k, l]) => html`<button role="tab" aria-pressed=${mode === k} onClick=${() => setMode(k)}>${l}</button>`)}</div>
+    ${mode === "biblioteca" ? html`<${Biblioteca} data=${data} onEdit=${(b) => setForm({ type: "build", v: b })} />`
+    : !ch ? html`<${Empty} title="Primero añade personajes" text="Los combos y el rendimiento se guardan por personaje." action=${html`<a class="btn primary" href="#personajes">Ir a Personajes</a>`} />`
+    : html`
+    <div class="picker">${chars.map((c) => html`<button key=${c.id} class="pick" style=${"--c:" + ((CLASSES[c.cls] || {}).c || "#5E7890")} aria-pressed=${c.id === ch.id} onClick=${() => setSel(c.id)}><${Emblem} cls=${c.cls} size=${28} />${c.name}</button>`)}</div>
+    ${builds.length === 0 ? html`<${Empty} title=${"Sin builds para " + ch.name} text="Importa una de Wakfuli o asigna a este personaje una build de la biblioteca." action=${html`<button class="btn primary" onClick=${() => setForm({ type: "import" })}>Importar de Wakfuli</button>`} />`
+      : html`<div style="display:flex;flex-direction:column;gap:14px">${builds.map((b) => html`<${BuildCard} key=${b.id} b=${b} ch=${ch} data=${data} onEdit=${() => setForm({ type: "build", v: b })} />`)}</div>`}
+    <div class="cols3">
+      <section class="card">
+        <div class="card-head"><div><h3>Rendimiento real</h3><span class="muted">Según los combates leídos</span></div></div>
+        ${perf.n === 0 ? html`<p class="muted" style="margin:0">Sin combates registrados de ${ch.name} todavía.</p>` : html`
+          <div style="display:flex;gap:26px;flex-wrap:wrap"><div><div class="big num" style=${"color:" + color}>${fmt(perf.avg)}</div><small class="muted">daño medio por combate</small></div><div><div class="big num">${perf.n}</div><small class="muted">combates</small></div></div>
+          ${perf.spells.map(([s, v]) => html`<div class="perf-row" key=${s}><div><span>${s}</span><b class="num">${fmt(v)}</b></div><div class="bar"><span style=${"background:" + color + ";width:" + (100 * v) / maxSp + "%"}></span></div></div>`)}`}
+      </section>
+      <section class="card">
+        <div class="card-head"><div><h3>Combos</h3><span class="muted">${combos.length} guardados</span></div><button class="btn sm primary" onClick=${() => setForm({ type: "combo", v: { charId: ch.id } })}><${Icon} d=${I.plus} />Nuevo</button></div>
+        ${combos.length === 0 && html`<p class="muted" style="margin:0">Guarda la secuencia de hechizos que te funciona.</p>`}
+        ${combos.map((k) => html`<div key=${k.id} style="background:var(--ink-1);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px">
+          <div class="card-head"><div><b>${k.name}</b>${k.source === "log" && html` <span class="chip" style="margin-left:6px;font-size:10.5px">del log</span>`}</div><button class="icon-btn" aria-label=${"Editar " + k.name} onClick=${() => setForm({ type: "combo", v: k })}><${Icon} d=${I.edit} /></button></div>
+          <div class="steps">${(k.steps || []).map((s, i) => html`<span key=${i} class="step"><i>${i + 1}</i>${s}</span>${i < k.steps.length - 1 && html`<span class="arrow"><${Icon} d=${I.chev} size=${12} w=${2.6} /></span>`}`)}</div>
+          ${k.notes && html`<span class="muted">${k.notes}</span>`}
+        </div>`)}
+      </section>
+    </div>`}
+    ${form && form.type === "import" && html`<${ImportForm} ch=${forChar ? ch : null} chars=${chars} onClose=${() => setForm(null)} />`}
+    ${form && form.type === "build" && html`<${BuildForm} initial=${form.v} chars=${chars} onClose=${() => setForm(null)} />`}
+    ${form && form.type === "combo" && html`<${ComboForm} initial=${form.v} onClose=${() => setForm(null)} />`}`;
+}
+
+/* ───────────────────────── GRUPOS Y AMIGOS ───────────────────────── */
+function memberInfo(data, id) {
+  if (id.startsWith("f:")) { const fr = data.friends.find((x) => x.id === id.slice(2)); return fr ? { name: fr.name, cls: fr.cls, friend: true } : null; }
+  const c = data.chars.find((x) => x.id === id); return c ? { name: c.name, cls: c.cls } : null;
+}
+const MemberChip = ({ m }) => html`<span class="mchip">${m.cls ? html`<${Emblem} cls=${m.cls} size=${22} round />` : html`<span class="avatar" style="width:22px;height:22px;font-size:11px">${m.name[0]}</span>`}${m.name}${m.friend && html`<span class="muted" style="font-size:11px">amigo</span>`}</span>`;
+function GroupForm({ initial, data, onClose }) {
+  const [f, setF] = useState({ name: "", members: [], notes: "", ...initial });
+  const toggle = (id) => setF({ ...f, members: f.members.includes(id) ? f.members.filter((x) => x !== id) : [...f.members, id] });
+  const save = async (e) => { e.preventDefault(); if (!f.name.trim()) return; await store.save("groups", f.id, { name: f.name.trim(), members: f.members, notes: f.notes || "", order: f.order ?? Date.now() }); onClose(); };
+  const opt = (id, name, cls) => html`<button type="button" key=${id} aria-pressed=${f.members.includes(id)} onClick=${() => toggle(id)}>${cls ? html`<${Emblem} cls=${cls} size=${26} round />` : html`<span class="avatar">${name[0]}</span>`}${name}</button>`;
+  return html`<form onSubmit=${save}><${Modal} title=${f.id ? "Editar equipo" : "Nuevo equipo"} onClose=${onClose}
+    foot=${html`${f.id && html`<${DeleteButton} onConfirm=${async () => { await store.remove("groups", f.id); onClose(); }} />`}<span class="spacer"></span><button type="button" class="btn ghost" onClick=${onClose}>Cancelar</button><button class="btn primary" type="submit">Guardar</button>`}>
+    <${Field} label="Nombre del equipo"><input id="g-name" required value=${f.name} onInput=${(e) => setF({ ...f, name: e.target.value })} placeholder="Ej.: Tanque + curas + 4 DPS" /></${Field}>
+    <span class=${f.members.length > 6 ? "err-text" : "muted"} style="font-weight:700;font-size:12.5px">${f.members.length} elegidos${f.members.length > 6 ? " · en Wakfu un grupo es de 6 como máximo" : " · mezcla personajes de las dos cuentas y amigos como quieras"}</span>
+    ${[...new Set(data.chars.map((c) => c.account || 1))].sort().map((a) => { const list = data.chars.filter((c) => (c.account || 1) === a).sort(byOrder); return list.length > 0 && html`<div class="field" key=${a}>Cuenta ${a}<div class="member-pick">${list.map((c) => opt(c.id, c.name, c.cls))}</div></div>`; })}
+    ${data.friends.length > 0 && html`<div class="field">Amigos<div class="member-pick">${[...data.friends].sort(byOrder).map((fr) => opt("f:" + fr.id, fr.name, fr.cls))}</div></div>`}
+    <${Field} label="Notas"><textarea id="g-notes" value=${f.notes} onInput=${(e) => setF({ ...f, notes: e.target.value })} placeholder="Horarios, composición, para qué mazmorras…"></textarea></${Field}>
+  </${Modal}></form>`;
+}
+function FriendForm({ initial, onClose }) {
+  const [f, setF] = useState({ name: "", level: "", cls: "", notes: "", ...initial });
+  const save = async (e) => { e.preventDefault(); if (!f.name.trim()) return; await store.save("friends", f.id, { name: f.name.trim(), level: parseInt(f.level, 10) || null, cls: f.cls || null, notes: f.notes || "", order: f.order ?? Date.now() }); onClose(); };
+  return html`<form onSubmit=${save}><${Modal} title=${f.id ? "Editar amigo" : "Nuevo amigo"} onClose=${onClose}
+    foot=${html`${f.id && html`<${DeleteButton} onConfirm=${async () => { await store.remove("friends", f.id); onClose(); }} />`}<span class="spacer"></span><button type="button" class="btn ghost" onClick=${onClose}>Cancelar</button><button class="btn primary" type="submit">Guardar</button>`}>
+    <${Field} label="Nombre del personaje"><input id="f-name" required value=${f.name} onInput=${(e) => setF({ ...f, name: e.target.value })} /></${Field}>
+    <div class="grid2">
+      <${Field} label="Clase"><select id="f-cls" value=${f.cls || ""} onChange=${(e) => setF({ ...f, cls: e.target.value })}><option value="">No sé</option>${CLASS_NAMES.map((c) => html`<option value=${c}>${c}</option>`)}</select></${Field}>
+      <${Field} label="Nivel"><input id="f-lvl" type="number" min="1" value=${f.level || ""} onInput=${(e) => setF({ ...f, level: e.target.value })} /></${Field}>
+    </div>
+    <${Field} label="Notas"><textarea id="f-notes" value=${f.notes} onInput=${(e) => setF({ ...f, notes: e.target.value })} placeholder="Cuándo juega, qué le falta…"></textarea></${Field}>
+  </${Modal}></form>`;
+}
+function Grupos({ data }) {
+  const [form, setForm] = useState(null);
+  const groups = [...data.groups].sort(byOrder);
+  const runs = [...data.runs].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  return html`<${Head} kicker="Social" title="Equipos y amigos" sub="Arma tus propios equipos con cualquiera de tus personajes, de las dos cuentas, y con amigos. Al registrar una pasada eliges el equipo de un toque."
+      action=${html`<button class="btn primary" onClick=${() => setForm({ type: "group", v: {} })}><${Icon} d=${I.plus} />Nuevo equipo</button>`} />
+    ${groups.length === 0 ? html`<${Empty} title="Sin equipos" text="Crea tu primer equipo eligiendo personajes de tus cuentas y amigos." />`
+    : html`<div class="cards">${groups.map((g) => {
+      const members = (g.members || []).map((id) => ({ id, ...memberInfo(data, id) })).filter((m) => m.name);
+      const tc = teamChars(g);
+      const together = runs.filter((r) => { const rc = runChars(r, data); return tc.length > 0 && tc.every((c) => rc.includes(c)); });
+      const won = together.filter((r) => r.result !== "derrota");
+      const done = new Set(won.map((r) => r.dungeonId)).size;
+      const mod = new Set(won.filter((r) => r.mode === "modulado").map((r) => r.dungeonId)).size;
+      const classes = members.map((m) => m.cls).filter(Boolean);
+      const roles = tc.map((id) => (findDoc(data.chars, id) || {}).role).filter(Boolean);
+      return html`<article key=${g.id} class="card">
+        <div class="card-head"><div><h3>${g.name}</h3><span class=${members.length > 6 ? "err-text" : "muted"}>${members.length} ${members.length === 1 ? "miembro" : "miembros"}${members.length > 6 ? " · más de 6" : ""}</span></div><button class="icon-btn" aria-label=${"Editar " + g.name} onClick=${() => setForm({ type: "group", v: g })}><${Icon} d=${I.edit} /></button></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${members.map((m, i) => html`<${MemberChip} key=${i} m=${m} />`)}</div>
+        ${roles.length > 0 && html`<span class="muted" style="font-size:12.5px">${[...new Set(roles)].map((r) => r + (roles.filter((x) => x === r).length > 1 ? " ×" + roles.filter((x) => x === r).length : "")).join(" · ")}</span>`}
+        ${classes.length !== new Set(classes).size && html`<span class="muted" style="font-size:12.5px">Clases repetidas: ${[...new Set(classes.filter((c, i) => classes.indexOf(c) !== i))].join(", ")}</span>`}
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip"><${Icon} d=${I.check} size=${12} />${done} mazmorras juntos</span><span class="chip" style="color:var(--gold)"><${Icon} d=${I.star} size=${12} />${mod} en modulado</span>${together[0] && html`<span class="chip outline">Última: ${fmtDay(together[0].date)}</span>`}</div>
+        ${g.notes && html`<span class="muted">${g.notes}</span>`}
+        <button class="btn sm" style="align-self:flex-start" onClick=${() => setForm({ type: "run", v: { chars: tc, friends: teamFriends(g) } })}><${Icon} d=${I.plus} />Registrar pasada con este equipo</button>
+      </article>`;
+    })}</div>`}
+    <div class="section-title"><h2>Amigos</h2><span class="rule"></span><button class="btn sm" onClick=${() => setForm({ type: "friend", v: {} })}><${Icon} d=${I.plus} />Añadir amigo</button></div>
+    ${data.friends.length === 0 ? html`<p class="muted" style="margin:0">Aún no tienes amigos guardados.</p>`
+    : html`<div class="cards">${[...data.friends].sort(byOrder).map((fr) => html`<div key=${fr.id} class="friend">
+        ${fr.cls ? html`<${Emblem} cls=${fr.cls} size=${40} round />` : html`<span class="avatar">${fr.name[0]}</span>`}
+        <div><b>${fr.name}</b><span class="muted">${fr.cls || "Clase sin anotar"}${fr.level ? " · Nv. " + fr.level : ""}</span>${fr.notes && html`<span class="muted" style="display:block;font-size:12px">${fr.notes}</span>`}</div>
+        <button class="icon-btn" aria-label=${"Editar " + fr.name} onClick=${() => setForm({ type: "friend", v: fr })}><${Icon} d=${I.edit} /></button></div>`)}</div>`}
+    ${form && form.type === "group" && html`<${GroupForm} initial=${form.v} data=${data} onClose=${() => setForm(null)} />`}
+    ${form && form.type === "friend" && html`<${FriendForm} initial=${form.v} onClose=${() => setForm(null)} />`}
+    ${form && form.type === "run" && html`<${RunForm} initial=${form.v} data=${data} onClose=${() => setForm(null)} />`}`;
+}
+
+/* ───────────────────────── reglas del juego ───────────────────────── */
+// Estasis: categoría y bono de experiencia/botín (modulado / normal), según Method Wakfu.
+const STASIS = [null,
+  { t: "Fácil", m: 60, n: 60 }, { t: "Normal", m: 100, n: 100 }, { t: "Difícil", m: 140, n: 120 }, { t: "Difícil", m: 250, n: 160 },
+  { t: "Muy difícil", m: 400, n: 188 }, { t: "Muy difícil", m: 550, n: 200 }, { t: "Muy difícil", m: 600, n: 205 },
+  { t: "Extremo", m: 650, n: 210 }, { t: "Extremo", m: 680, n: 215 }, { t: "Extremo", m: 710, n: 220 }];
+const TIER_COLOR = { "Fácil": "#7FBF5A", "Normal": "#47B3D6", "Difícil": "#F2B544", "Muy difícil": "#F0974A", "Extremo": "#EE5A45" };
+const stasisColor = (s) => (s && STASIS[s] ? TIER_COLOR[STASIS[s].t] : "#5E7890");
+// Franjas de la caza Modulox de Mod'Ule: de 15 en 15 niveles, como sale en el juego ("Caza de los jefes, 96 a 110").
+// Un personaje puede cazar en una franja desde su nivel mínimo.
+const BRACKETS = [[6, 20], [21, 35], [36, 50], [51, 65], [66, 80], [81, 95], [96, 110], [111, 125], [126, 140], [141, 155], [156, 170], [171, 185], [186, 200], [201, 215], [216, 230], [231, 245]];
+const bracketOf = (lvl) => (lvl > 245 ? BRACKETS.length - 1 : BRACKETS.findIndex(([a, b]) => lvl >= a && lvl <= b));
+const FREQ = { diaria: "Diaria", semanal: "Semanal", unica: "Una vez" };
+// Franjas de 15 niveles, las mismas en que salen los objetos y las mazmorras (21, 36, 51…).
+const FRANJAS = [[1, 20], [21, 35], [36, 50], [51, 65], [66, 80], [81, 95], [96, 110], [111, 125], [126, 140], [141, 155], [156, 170], [171, 185], [186, 200], [201, 215], [216, 230], [231, 245]];
+const franjaOf = (lvl) => { const n = parseInt(lvl, 10); if (!(n > 0)) return -1; if (n > 245) return FRANJAS.length - 1; return FRANJAS.findIndex(([a, b]) => n >= a && n <= b); };
+const franjaLabel = (i) => (i >= 0 ? "Nv. " + FRANJAS[i].join("–") : "Sin nivel");
+const KIND = { mazmorra: "Mazmorra", torre: "Torre Mineral", mision: "De misión", evento: "De evento" };
+const KIND_RANK = { mision: 1, evento: 2 };
+const dungeonOrder = (a, b) => (KIND_RANK[a.kind] || 0) - (KIND_RANK[b.kind] || 0) || (a.level || 999) - (b.level || 999) || String(a.name).localeCompare(String(b.name), "es");
+
+/* ── de dónde sale cada objeto ── */
+const HOW = { boss: "Jefe", dominant_monsters: "Dominantes", monsters: "Monstruos", ultimate_boss: "Jefe definitivo", crafting: "Fabricación", fragments: "Fragmentos", other: "Otro", archmonster: "Archimonstruo", chest: "Cofre", quest: "Misión", shop: "Tienda", pvp: "JcJ" };
+const RARE_DROP = ["LEGENDARY", "EPIC", "RELIC"];
+const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+// Mazmorra de un monstruo: primero los jefes que anotaste en la mazmorra; si no, por familia (inicio de palabra),
+// eligiendo la mazmorra de nivel más cercano por debajo del objeto.
+function dungeonOfMob(name, level, dungeons) {
+  const n = norm(name);
+  const byBoss = dungeons.find((d) => (d.bosses || []).some((b) => norm(b) === n));
+  if (byBoss) return byBoss;
+  const padded = " " + n + " ";
+  const cands = dungeons.filter((d) => (d.match || []).some((m) => m && padded.includes(" " + norm(m))));
+  if (cands.length <= 1) return cands[0] || null;
+  const lvl = parseInt(level, 10);
+  if (!(lvl > 1)) return null;
+  const below = cands.filter((d) => d.level && d.level <= lvl).sort((a, b) => b.level - a.level);
+  return below[0] || [...cands].sort((a, b) => (a.level || 999) - (b.level || 999))[0];
+}
+function placesOf(it, dungeons, learned) {
+  const src = it.src || {};
+  const found = new Map(), loose = [];
+  for (const [kind, names] of Object.entries(src.mobs || {})) for (const nm of names) {
+    const d = dungeonOfMob(nm, it.level, dungeons) || (learned && learned.get(norm(nm)));
+    if (d) { if (!found.has(d.id)) found.set(d.id, { d, mobs: [] }); found.get(d.id).mobs.push({ kind, name: nm }); }
+    else loose.push({ kind, name: nm });
+  }
+  // Si el resto de monstruos del objeto son de una sola mazmorra, el jefe sin reconocer también es de ahí.
+  if (found.size === 1 && loose.length) { const [g] = found.values(); for (const m of loose) g.mobs.push({ ...m, guessed: true }); loose.length = 0; }
+  return { places: [...found.values()], loose, how: src.how || [], frag: src.frag || [] };
+}
+// Aprende jefes desconocidos a partir de los objetos donde aparecen junto a monstruos ya reconocidos.
+function learnBosses(builds, dungeons) {
+  const learned = new Map();
+  for (const b of builds) for (const it of [...(b.items || []), ...(b.sublimations || [])]) {
+    const src = it.src || {}; const found = new Set(); const loose = [];
+    for (const names of Object.values(src.mobs || {})) for (const nm of names) { const d = dungeonOfMob(nm, it.level, dungeons); if (d) found.add(d); else loose.push(nm); }
+    if (found.size === 1) { const [d] = found; for (const nm of loose) if (!learned.has(norm(nm))) learned.set(norm(nm), d); }
+  }
+  return learned;
+}
+// Junta las piezas de varias builds por lugar donde se consiguen.
+function farmIndex(builds, dungeons) {
+  const learned = learnBosses(builds, dungeons);
+  const byDungeon = new Map(), loose = new Map(), craft = [], frags = [], other = [];
+  for (const b of builds) {
+    const add = (it, kind, idx) => {
+      const e = { b, it, kind, idx };
+      const p = placesOf(it, dungeons, learned);
+      for (const { d, mobs } of p.places) {
+        if (!byDungeon.has(d.id)) byDungeon.set(d.id, { d, mobs: new Map(), entries: [] });
+        const g = byDungeon.get(d.id); g.entries.push({ ...e, alt: p.how.filter((h) => h === "crafting" || h === "fragments") });
+        for (const m of mobs) g.mobs.set(m.name, m);
+      }
+      for (const m of p.loose) { if (!loose.has(m.name)) loose.set(m.name, { ...m, entries: [] }); loose.get(m.name).entries.push(e); }
+      if (!p.places.length && !p.loose.length) {
+        if (p.frag.length) frags.push({ ...e, frag: p.frag });
+        else if (p.how.includes("crafting")) craft.push(e);
+        else other.push({ ...e, how: p.how });
+      }
+    };
+    (b.items || []).forEach((it, i) => add(it, "item", i));
+    (b.sublimations || []).forEach((it, i) => add(it, "subli", i));
+  }
+  return { byDungeon, loose, craft, frags, other };
+}
+
+const pad2 = (n) => String(n).padStart(2, "0");
+const dayKey = (d = new Date()) => d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+const weekKey = (s) => { const d = new Date(s + "T12:00:00"); const wd = (d.getDay() + 6) % 7; d.setDate(d.getDate() - wd + 3); const y = d.getFullYear(); const jan4 = new Date(y, 0, 4); const w = 1 + Math.round((d - jan4) / 86400000 / 7 - ((jan4.getDay() + 6) % 7 - 3) / 7); return y + "-W" + pad2(w); };
+const fmtDay = (s) => (s ? new Date(s + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "short" }) : "—");
+const monthName = (m) => new Date(m + "-15T12:00:00").toLocaleDateString("es-ES", { month: "long", year: "numeric" });
+const daysInMonth = (m) => { const [y, mo] = m.split("-").map(Number); return new Date(y, mo, 0).getDate(); };
+const findDoc = (list, id) => list.find((x) => x.id === id);
+const StasisBadge = ({ s, mode }) => html`<span class="sbadge" style=${"--s:" + stasisColor(s)}>${mode === "normal" ? "N " : ""}S${s || "?"}</span>`;
+
+/* ───────────────────────── MAZMORRAS ───────────────────────── */
+function DungeonForm({ initial, onClose }) {
+  const [f, setF] = useState({ name: "", level: "", zone: "", steles: false, notes: "", kind: "mazmorra", ...initial, bossText: [...(initial.bosses || []), ...(initial.boss && !(initial.bosses || []).includes(initial.boss) ? [initial.boss] : [])].join(", ") });
+  const save = async (e) => {
+    e.preventDefault(); if (!f.name.trim()) return;
+    const { id, bossText, boss, ...rest } = f;
+    const bosses = [...new Set(bossText.split(",").map((x) => x.trim()).filter(Boolean))];
+    await store.save("dungeons", id, { ...rest, name: f.name.trim(), bosses, level: parseInt(f.level, 10) || null, zone: (f.zone || "").trim(), steles: !!f.steles, notes: f.notes || "", kind: f.kind || "mazmorra", match: f.match || [], order: f.order ?? Date.now() });
+    onClose();
+  };
+  return html`<form onSubmit=${save}><${Modal} title=${f.id ? "Editar mazmorra" : "Nueva mazmorra"} onClose=${onClose}
+    foot=${html`${f.id && html`<${DeleteButton} onConfirm=${async () => { await store.remove("dungeons", f.id); onClose(); }} />`}<span class="spacer"></span><button type="button" class="btn ghost" onClick=${onClose}>Cancelar</button><button class="btn primary" type="submit">Guardar</button>`}>
+    <${Field} label="Nombre de la mazmorra"><input id="d-name" required value=${f.name} onInput=${(e) => setF({ ...f, name: e.target.value })} placeholder="Ej.: Mazmorra Milubo" /></${Field}>
+    ${f.nameFr && html`<p class="muted" style="margin:0">En francés: <b>${f.nameFr}</b>${f.src === "aprox" ? " · el nombre en español es aproximado: cámbialo por el que ves en el juego" : f.src === "llave" ? " · nombre tomado de su llave en el juego" : ""}</p>`}
+    <div class="grid2">
+      <${Field} label="Nivel de la mazmorra"><input id="d-lvl" type="number" min="1" value=${f.level || ""} onInput=${(e) => setF({ ...f, level: e.target.value })} /></${Field}>
+      <${Field} label="Tipo"><select id="d-kind" value=${f.kind} onChange=${(e) => setF({ ...f, kind: e.target.value })}>${Object.entries(KIND).map(([k, l]) => html`<option value=${k}>${l}</option>`)}</select></${Field}>
+      <${Field} label="Zona"><input id="d-zone" value=${f.zone || ""} onInput=${(e) => setF({ ...f, zone: e.target.value })} /></${Field}>
+      <label class="check"><input type="checkbox" checked=${!!f.steles} onChange=${(e) => setF({ ...f, steles: e.target.checked })} />Tiene estelas</label>
+    </div>
+    <${Field} label="Jefes (separados por comas)"><input id="d-boss" value=${f.bossText} onInput=${(e) => setF({ ...f, bossText: e.target.value })} placeholder="Como salen en Wakfuli o en el combate" /></${Field}>
+    <span class="muted" style="font-weight:600;font-size:12.5px;margin-top:-6px">Con los jefes anotados, la app sabe de qué mazmorra caen las piezas de tus builds.</span>
+    ${parseInt(f.level, 10) > 0 && html`<p class="muted" style="margin:0">Franja ${FRANJAS[franjaOf(f.level)].join("–")} · tramo Modulox ${bracketOf(parseInt(f.level, 10)) >= 0 ? BRACKETS[bracketOf(parseInt(f.level, 10))].join("–") : "fuera de los tramos"}</p>`}
+    <${Field} label="Notas"><textarea id="d-notes" value=${f.notes} onInput=${(e) => setF({ ...f, notes: e.target.value })} placeholder="Mecánicas del jefe, estelas que conviene, botín buscado…"></textarea></${Field}>
+  </${Modal}></form>`;
+}
+/* ── pasadas: quién fue y para qué misión ── */
+// Una pasada guarda los personajes que la hicieron y, solo si tú lo marcas, las misiones para las que contó:
+// missions: [{ type: "modulox", bracket, chars }, { type: "lagrimas", tears, chars }, { type: "quest", questId, chars }, { type: "farmeo" }, { type: "estelas" }]
+const MISSION_TYPES = [["modulox", "Caza Modulox"], ["lagrimas", "Recuperación de lágrimas"], ["farmeo", "Farmeo"], ["estelas", "Estelas o ranking"]];
+const PER_CHAR = ["modulox", "lagrimas", "quest"];
+const sortedChars = (data) => [...data.chars].sort((a, b) => (a.account || 1) - (b.account || 1) || byOrder(a, b));
+// Personajes de una pasada; las antiguas guardaban un grupo en vez de personajes.
+function runChars(r, data) {
+  if (Array.isArray(r.chars)) return r.chars;
+  const g = findDoc(data.groups, r.groupId);
+  return g ? (g.members || []).filter((m) => !m.startsWith("f:")) : [];
+}
+const runMissions = (r) => (Array.isArray(r.missions) ? r.missions : []);
+const missionChars = (m, r, data) => { const rc = runChars(r, data); return Array.isArray(m.chars) ? m.chars.filter((c) => rc.includes(c)) : rc; };
+const missionKey = (m) => (m.type === "quest" ? "q:" + m.questId : m.type);
+function missionLabel(m, data) {
+  if (m.type === "modulox") return "Modulox" + (BRACKETS[m.bracket] ? " " + BRACKETS[m.bracket].join("–") : "");
+  if (m.type === "lagrimas") return "Lágrimas" + (m.tears ? " · " + fmt(m.tears) : "");
+  if (m.type === "quest") return (findDoc(data.quests, m.questId) || {}).name || "Misión borrada";
+  return (MISSION_TYPES.find((x) => x[0] === m.type) || [m.type, m.type])[1];
+}
+// Qué misiones hizo cada personaje cada día, según las pasadas.
+function missionIndex(data) {
+  const idx = new Map();
+  const empty = () => ({ mod: new Map(), tears: [], quests: new Map() });
+  const at = (date, cid) => { if (!idx.has(date)) idx.set(date, new Map()); const m = idx.get(date); if (!m.has(cid)) m.set(cid, empty()); return m.get(cid); };
+  for (const r of data.runs) for (const m of runMissions(r)) for (const cid of missionChars(m, r, data)) {
+    if (m.type === "modulox" && BRACKETS[m.bracket]) at(r.date, cid).mod.set(m.bracket, r);
+    else if (m.type === "lagrimas") at(r.date, cid).tears.push({ r, n: parseInt(m.tears, 10) || 0 });
+    else if (m.type === "quest") at(r.date, cid).quests.set(m.questId, r);
+  }
+  return { get: (date, cid) => (idx.get(date) && idx.get(date).get(cid)) || empty(), dates: idx };
+}
+// Equipo guardado que coincide exactamente con los personajes y amigos de una pasada.
+const teamChars = (g) => (g.members || []).filter((m) => !m.startsWith("f:"));
+const teamFriends = (g) => (g.members || []).filter((m) => m.startsWith("f:")).map((m) => m.slice(2));
+const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
+const teamOf = (chars, friends, data) => data.groups.find((g) => sameSet(teamChars(g), chars) && sameSet(teamFriends(g), friends || []));
+
+const MiniTeam = ({ ids, data }) => html`<span class="mini-team">${ids.map((id) => findDoc(data.chars, id)).filter(Boolean).map((c) => html`<span key=${c.id} title=${c.name}><${Emblem} cls=${c.cls} size=${24} round /></span>`)}</span>`;
+
+function CharPicker({ data, chars, friends, onChange }) {
+  const [naming, setNaming] = useState(null);
+  const teams = [...data.groups].sort(byOrder);
+  const current = (chars.length || friends.length) ? teamOf(chars, friends, data) : null;
+  const toggle = (id) => onChange(chars.includes(id) ? chars.filter((x) => x !== id) : [...chars, id], friends);
+  const toggleF = (id) => onChange(chars, friends.includes(id) ? friends.filter((x) => x !== id) : [...friends, id]);
+  const n = chars.length + friends.length;
+  const accounts = [...new Set(data.chars.map((c) => c.account || 1))].sort();
+  const saveTeam = async () => {
+    const name = (naming || "").trim(); if (!name) return;
+    await store.save("groups", null, { name, members: [...chars, ...friends.map((x) => "f:" + x)], notes: "", order: Date.now() });
+    setNaming(null);
+  };
+  return html`<div class="field">¿Quiénes la hicieron?
+    ${teams.length > 0 && html`<div class="team-row"><span class="muted" style="font-weight:700">Equipos</span>
+      ${teams.map((g) => html`<button type="button" key=${g.id} class="chip-btn" aria-pressed=${!!current && current.id === g.id} onClick=${() => onChange(teamChars(g), teamFriends(g))}>${g.name}</button>`)}
+      ${n > 0 && html`<button type="button" class="chip-btn ghost" onClick=${() => onChange([], [])}>Quitar todos</button>`}</div>`}
+    ${accounts.map((a) => html`<div key=${a} class="pick-block"><small>Cuenta ${a}</small><div class="member-pick">${sortedChars(data).filter((c) => (c.account || 1) === a).map((c) => html`<button type="button" key=${c.id} aria-pressed=${chars.includes(c.id)} onClick=${() => toggle(c.id)}><${Emblem} cls=${c.cls} size=${26} round />${c.name}<small class="muted">${c.level}</small></button>`)}</div></div>`)}
+    ${data.friends.length > 0 && html`<div class="pick-block"><small>Amigos</small><div class="member-pick">${[...data.friends].sort(byOrder).map((fr) => html`<button type="button" key=${fr.id} aria-pressed=${friends.includes(fr.id)} onClick=${() => toggleF(fr.id)}>${fr.cls ? html`<${Emblem} cls=${fr.cls} size=${26} round />` : html`<span class="avatar">${fr.name[0]}</span>`}${fr.name}</button>`)}</div></div>`}
+    <div class="team-foot">
+      <span class=${n > 6 ? "err-text" : "muted"} style="font-weight:700">${n === 0 ? "Elige al menos un personaje" : n + (n === 1 ? " personaje" : " en el grupo") + (n > 6 ? " · en Wakfu el máximo es 6" : "") + (current ? " · equipo «" + current.name + "»" : "")}</span>
+      ${!current && n > 1 && (naming === null
+        ? html`<button type="button" class="btn sm ghost" onClick=${() => setNaming("")}><${Icon} d=${I.plus} />Guardar como equipo</button>`
+        : html`<span class="team-name"><input class="inline-input" aria-label="Nombre del equipo" value=${naming} onInput=${(e) => setNaming(e.target.value)} onKeyDown=${(e) => { if (e.key === "Enter") { e.preventDefault(); saveTeam(); } }} placeholder="Nombre del equipo" /><button type="button" class="btn sm" onClick=${saveTeam}>Guardar</button></span>`)}
+    </div>
+  </div>`;
+}
+
+function MissionPicker({ data, f, setF, bracketHint }) {
+  const missions = f.missions;
+  const keys = missions.map(missionKey);
+  const quests = [...data.quests].sort(byOrder);
+  const opts = [...MISSION_TYPES.map(([k, l]) => ({ key: k, label: l, make: () => ({ type: k, ...(k === "modulox" ? { bracket: null } : {}), ...(k === "lagrimas" ? { tears: "" } : {}) }) })),
+    ...quests.map((q) => ({ key: "q:" + q.id, label: q.name, make: () => ({ type: "quest", questId: q.id }) }))];
+  const set = (i, patch) => setF({ ...f, missions: missions.map((m, j) => (j === i ? { ...m, ...patch } : m)) });
+  const toggle = (o) => setF({ ...f, missions: keys.includes(o.key) ? missions.filter((m) => missionKey(m) !== o.key) : [...missions, o.make()] });
+  const charsOf = (m) => (Array.isArray(m.chars) ? m.chars.filter((c) => f.chars.includes(c)) : f.chars);
+  const toggleChar = (i, cid) => { const cur = charsOf(missions[i]); set(i, { chars: cur.includes(cid) ? cur.filter((x) => x !== cid) : [...cur, cid] }); };
+  return html`<div class="field">¿Para qué misión contó?
+    <span class="muted" style="font-weight:600">Marca solo las que quieras contar. Sin ninguna, la pasada queda solo en el registro.</span>
+    <div class="team-row">${opts.map((o) => html`<button type="button" key=${o.key} class="chip-btn" aria-pressed=${keys.includes(o.key)} onClick=${() => toggle(o)}>${keys.includes(o.key) && html`<${Icon} d=${I.check} size=${12} w=${3} />`}${o.label}</button>`)}</div>
+    ${missions.map((m, i) => PER_CHAR.includes(m.type) && html`<div class="mission-box" key=${missionKey(m)}>
+      <div class="mission-head"><b>${missionLabel({ ...m, tears: 0 }, data)}</b>
+        ${m.type === "modulox" && html`<select class="status-select" aria-label="Franja de la caza Modulox" value=${m.bracket == null ? "auto" : String(m.bracket)} onChange=${(e) => set(i, { bracket: e.target.value === "auto" ? null : parseInt(e.target.value, 10) })}><option value="auto">Según la mazmorra${bracketHint >= 0 ? " (" + BRACKETS[bracketHint].join("–") + ")" : ""}</option>${BRACKETS.map(([a, b], bi) => html`<option value=${String(bi)}>Franja ${a}–${b}</option>`)}</select>`}
+        ${m.type === "lagrimas" && html`<label class="inline-num">Lágrimas por personaje<input class="inline-input" type="number" min="0" value=${m.tears} onInput=${(e) => set(i, { tears: e.target.value })} placeholder="0" /></label>`}
+      </div>
+      ${f.chars.length === 0 ? html`<span class="muted">Elige arriba quiénes la hicieron.</span>` : html`<div class="team-row"><span class="muted" style="font-weight:700">Cuenta para</span>${f.chars.map((cid) => { const c = findDoc(data.chars, cid); return c && html`<button type="button" key=${cid} class="chip-btn" aria-pressed=${charsOf(m).includes(cid)} onClick=${() => toggleChar(i, cid)}><${Emblem} cls=${c.cls} size=${18} round />${c.name}</button>`; })}</div>`}
+    </div>`)}
+  </div>`;
+}
+
+function RunForm({ initial, data, onClose, onSaved }) {
+  const legacyChars = initial.id && !Array.isArray(initial.chars) ? runChars(initial, data) : null;
+  const [f, setF] = useState({ date: dayKey(), dungeonId: "", chars: [], friends: [], missions: [], mode: "modulado", stasis: 4, steles: 0, result: "victoria", notes: "", ...initial, ...(legacyChars ? { chars: legacyChars } : {}) });
+  const st = STASIS[f.stasis] || null;
+  const d = findDoc(data.dungeons, f.dungeonId);
+  const bi = d && d.level ? bracketOf(d.level) : -1;
+  const mi = missionIndex(data);
+  const notes = [];
+  const mod = f.missions.find((m) => m.type === "modulox");
+  const tears = f.missions.find((m) => m.type === "lagrimas");
+  const charsOf = (m) => (Array.isArray(m.chars) ? m.chars.filter((c) => f.chars.includes(c)) : f.chars).map((id) => findDoc(data.chars, id)).filter(Boolean);
+  if ((mod || tears) && f.mode !== "modulado") notes.push("Ojo: en el juego la caza Modulox y las lágrimas solo cuentan en modo modulado.");
+  const modB = mod ? (mod.bracket ?? bi) : -1;
+  if (mod && modB < 0) notes.push("Elige la franja de la caza Modulox.");
+  if (mod && modB >= 0) {
+    const locked = charsOf(mod).filter((c) => (c.level || 0) < BRACKETS[modB][0]);
+    if (locked.length) notes.push(locked.map((c) => c.name).join(", ") + (locked.length === 1 ? " aún no llega" : " aún no llegan") + " a la franja " + BRACKETS[modB].join("–") + ".");
+    const dup = charsOf(mod).filter((c) => { const r = mi.get(f.date, c.id).mod.get(modB); return r && r.id !== f.id; });
+    if (dup.length) notes.push(dup.map((c) => c.name).join(", ") + " ya tiene esa caza Modulox registrada ese día.");
+  }
+  if (tears) {
+    const og = findDoc(data.ogrest, String(f.date).slice(0, 7)) || {};
+    if (!og.calm) notes.push("Ese mes no está marcado que Ogrest esté calmado (lo cambias en Lágrimas).");
+    const dup = charsOf(tears).filter((c) => mi.get(f.date, c.id).tears.some((t) => t.r.id !== f.id));
+    if (dup.length) notes.push(dup.map((c) => c.name).join(", ") + " ya cobró lágrimas ese día.");
+  }
+  const save = async (e) => {
+    e.preventDefault();
+    if (!(f.dungeonId || f.missions.length) || f.chars.length + f.friends.length === 0) return;
+    const { id, groupId, ...rest } = f;
+    const missions = f.missions.map((m) => {
+      const out = { ...m };
+      if (PER_CHAR.includes(m.type)) out.chars = Array.isArray(m.chars) ? m.chars.filter((c) => f.chars.includes(c)) : [...f.chars];
+      if (m.type === "lagrimas") out.tears = parseInt(m.tears, 10) || 0;
+      if (m.type === "modulox") out.bracket = m.bracket ?? (bi >= 0 ? bi : null);
+      return out;
+    });
+    const runId = await store.save("runs", id, { ...rest, missions, stasis: f.stasis ? parseInt(f.stasis, 10) : null, steles: parseInt(f.steles, 10) || 0 });
+    if (onSaved) await onSaved(runId, { ...rest, missions });
+    onClose();
+  };
+  const ready = (f.dungeonId || f.missions.length > 0) && f.chars.length + f.friends.length > 0 && !(mod && modB < 0);
+  return html`<form onSubmit=${save}><${Modal} title=${f.id ? "Editar pasada" : "Registrar pasada"} onClose=${onClose}
+    foot=${html`${f.id && html`<${DeleteButton} onConfirm=${async () => { await store.remove("runs", f.id); onClose(); }} />`}<span class="spacer"></span><button type="button" class="btn ghost" onClick=${onClose}>Cancelar</button><button class="btn primary" type="submit" disabled=${!ready}>Guardar</button>`}>
+    <div class="grid2">
+      <${Field} label="Mazmorra"><select id="r-d" value=${f.dungeonId} onChange=${(e) => setF({ ...f, dungeonId: e.target.value })}><option value="">${f.missions.length ? "Sin mazmorra (solo la misión)" : "Elige…"}</option>${dungeonOptions(data.dungeons)}</select></${Field}>
+      <${Field} label="Día"><input id="r-date" type="date" value=${f.date} onInput=${(e) => setF({ ...f, date: e.target.value })} /></${Field}>
+    </div>
+    <${CharPicker} data=${data} chars=${f.chars} friends=${f.friends || []} onChange=${(chars, friends) => setF({ ...f, chars, friends })} />
+    <${MissionPicker} data=${data} f=${f} setF=${setF} bracketHint=${bi} />
+    ${notes.length > 0 && html`<div class="warn-box">${notes.map((n, i) => html`<span key=${i}>${n}</span>`)}</div>`}
+    <div class="grid2">
+      <div class="field">Modo
+        <div class="seg">${[["modulado", "Modulado"], ["normal", "Normal"]].map(([k, l]) => html`<button type="button" aria-pressed=${f.mode === k} onClick=${() => setF({ ...f, mode: k })}>${l}</button>`)}</div></div>
+      <${Field} label="Resultado"><select id="r-res" value=${f.result} onChange=${(e) => setF({ ...f, result: e.target.value })}><option value="victoria">Victoria</option><option value="derrota">Derrota</option></select></${Field}>
+    </div>
+    <div class="field">Estasis
+      <div style="display:flex;align-items:center;gap:12px"><input id="r-st" type="range" min="1" max="10" value=${f.stasis || 1} onInput=${(e) => setF({ ...f, stasis: parseInt(e.target.value, 10) })} style="flex:1;accent-color:var(--wakfu)" /><${StasisBadge} s=${f.stasis} /></div>
+      ${st && html`<span class="muted" style="font-weight:600">${st.t} · experiencia y botín ×${(f.mode === "modulado" ? st.m : st.n) / 100}${f.stasis >= 3 ? " · desbloquea legendarios, épicos y reliquias" : " · solo comunes, raros y míticos"}</span>`}
+    </div>
+    <div class="grid2">
+      <${Field} label="Estelas activadas"><select id="r-stl" value=${f.steles} onChange=${(e) => setF({ ...f, steles: e.target.value })}>${[0, 1, 2, 3, 4].map((n) => html`<option value=${n}>${n === 0 ? "Ninguna" : n}</option>`)}</select></${Field}>
+    </div>
+    <${Field} label="Notas"><textarea id="r-notes" value=${f.notes} onInput=${(e) => setF({ ...f, notes: e.target.value })} placeholder="Qué falló, qué funcionó, botín…"></textarea></${Field}>
+  </${Modal}></form>`;
+}
+
+/* ── pasadas detectadas en los logs ── */
+// tools/detectar_pasadas.py lee los logs (solo lectura) y la app propone pasadas que tú confirmas.
+const DET_KEY = "wakfu-detectadas";
+const loadDet = () => { try { const t = localStorage.getItem(DET_KEY); return t ? JSON.parse(t) : null; } catch (e) { return null; } };
+const saveDet = (d) => { try { if (d) localStorage.setItem(DET_KEY, JSON.stringify(d)); else localStorage.removeItem(DET_KEY); } catch (e) { /* sin almacenamiento local */ } };
+function parseDet(text) {
+  let j; try { j = JSON.parse(text); } catch (e) { throw new Error("Eso no es el texto completo. Copia todo lo que imprime la herramienta, desde { hasta }."); }
+  if (!j || j.source !== "wakfu-log" || !Array.isArray(j.fights)) throw new Error("No reconozco el formato. Pega lo que imprime tools/detectar_pasadas.py.");
+  return j;
+}
+const tsOf = (date, hm) => new Date(date + "T" + (hm || "00:00") + ":00").getTime();
+const bracketOfRange = (a, b) => BRACKETS.findIndex(([x, y]) => (b != null ? b >= x && b <= y : a >= x && a <= y));
+function dungeonOfChest(item, dungeons) {
+  const n = norm(String(item).replace(/^(cofre|coffre|chest)\s+(de|d'|of)\s+(la\s+|el\s+|los\s+|las\s+|l')?/i, ""));
+  return n ? dungeons.find((d) => norm(d.name) === n || norm(d.name).includes(n) || n.includes(norm(d.name))) || null : null;
+}
+// Reconoce la mazmorra y el jefe de un combate; devuelve también por qué.
+function readFight(f, data) {
+  const why = [];
+  let d = null, boss = null;
+  for (const item of Object.keys(f.loot || {})) if (/^(cofre|coffre|chest)\b/i.test(item)) { const x = dungeonOfChest(item, data.dungeons); if (x) { d = x; why.push(item); } }
+  const known = f.monsters.find((m) => data.dungeons.some((x) => (x.bosses || []).some((b) => norm(b) === norm(m))));
+  if (known) { boss = known; d = d || data.dungeons.find((x) => (x.bosses || []).some((b) => norm(b) === norm(known))); why.push("Jefe " + known); }
+  if (f.hunt && f.hunt.inFight) { boss = boss || f.hunt.boss; why.push("Jefe de la caza Modulox: " + f.hunt.boss); }
+  if (!d) for (const m of f.monsters) { const x = dungeonOfMob(m, null, data.dungeons); if (x) { d = x; why.push("Monstruos de " + x.name); break; } }
+  const tears = Object.entries(f.loot || {}).filter(([k]) => /l[aá]grima de ogrest|larme d'ogrest|ogrest's tear/i.test(k)).reduce((a, [, v]) => a + v, 0);
+  const tokens = Object.entries(f.loot || {}).filter(([k]) => /^(ficha|jeton|token)\b/i.test(k));
+  if (tears) why.push(tears + " lágrimas de botín");
+  for (const [k, v] of tokens) why.push(v + "× " + k);
+  return { d, boss, tears, tokens, why };
+}
+function buildProposals(det, data) {
+  const byName = (n) => data.chars.find((c) => norm(c.name) === norm(n));
+  const frByName = (n) => data.friends.find((c) => norm(c.name) === norm(n));
+  const groups = [];
+  let loose = 0;
+  for (const f of det.fights) {
+    const r = readFight(f, data);
+    const chars = f.allies.map((a) => byName(a.name)).filter(Boolean).map((c) => c.id);
+    const friends = f.allies.map((a) => frByName(a.name)).filter(Boolean).map((x) => x.id);
+    const others = f.allies.filter((a) => !byName(a.name) && !frByName(a.name)).map((a) => a.name);
+    const notable = r.d || r.boss || r.tears || r.tokens.length;
+    const last = groups[groups.length - 1];
+    const sameParty = last && last.date === f.date && sameSet(last.chars, chars) && (tsOf(f.date, f.start) - last.endTs) / 60000 < 25;
+    // Las salas de una mazmorra son combates seguidos con el mismo equipo: se juntan en una pasada.
+    if (sameParty && (!r.d || !last.d || last.d.id === r.d.id)) {
+      last.fights.push(f); last.end = f.end; last.endTs = tsOf(f.date, f.end);
+      last.d = last.d || r.d; last.boss = r.boss || last.boss; last.tears += r.tears; last.tokens.push(...r.tokens);
+      last.hunt = (f.hunt && f.hunt.inFight ? f.hunt : null) || last.hunt || f.hunt; last.why.push(...r.why); last.notable = last.notable || notable;
+      continue;
+    }
+    groups.push({ key: "f:" + f.fightId, kind: "pasada", date: f.date, start: f.start, end: f.end, endTs: tsOf(f.date, f.end), chars, friends, others, fights: [f],
+      d: r.d, boss: r.boss, tears: r.tears, tokens: [...r.tokens], hunt: f.hunt, why: [...r.why], notable });
+  }
+  loose = groups.filter((g) => !g.notable).reduce((a, g) => a + g.fights.length, 0);
+  const props = groups.filter((g) => g.notable).map((g) => {
+    g.key = "f:" + g.fights[g.fights.length - 1].fightId;
+    const missions = [];
+    const hb = g.hunt && g.hunt.max != null ? bracketOfRange(g.hunt.min, g.hunt.max) : -1;
+    if ((g.hunt && g.hunt.inFight) || g.tokens.length) missions.push({ type: "modulox", bracket: hb >= 0 ? hb : null });
+    if (g.tears) missions.push({ type: "lagrimas", tears: Math.round(g.tears / Math.max(1, g.chars.length)) });
+    const notes = [];
+    if (g.tears) notes.push("Cayeron " + g.tears + " lágrimas en total entre el grupo; el log no dice a quién, así que se reparten por igual.");
+    if (g.tokens.length && !(g.hunt && g.hunt.inFight)) notes.push("Cayeron fichas Modulox: suele ser la caza del día. Confirma la franja.");
+    if (g.others.length) notes.push("También estaban: " + g.others.join(", ") + " (no están en tus personajes ni amigos).");
+    return { ...g, why: [...new Set(g.why)], missions, notes };
+  });
+  // Misión de lágrimas entregada: quién no sale en el log, solo cuántos personajes.
+  for (const q of det.quests || []) {
+    if (q.event !== "done" || !/l[aá]grimas|larmes|tears/i.test(q.name)) continue;
+    const at = tsOf(q.date, q.time);
+    const dl = (det.delivered || []).filter((x) => /l[aá]grima|larme|tear/i.test(x.item) && x.date === q.date && Math.abs(tsOf(x.date, x.time) - at) < 5 * 60000);
+    const each = dl.length ? dl[dl.length - 1].each : [];
+    const prev = [...props].reverse().find((p) => p.date === q.date && p.endTs <= at + 60000);
+    props.push({ key: "q:" + q.date + "T" + q.time + ":" + q.name, kind: "mision", date: q.date, start: q.time, end: q.time, endTs: at, chars: prev ? prev.chars.slice(0, q.count) : [], friends: [], others: [],
+      d: null, boss: null, why: ["Misión «" + q.name + "» completada por " + q.count + (q.count === 1 ? " personaje" : " personajes")].concat(each.length ? ["Entregaron " + each.join(", ") + " lágrimas"] : []),
+      missions: [{ type: "lagrimas", tears: each.length ? Math.round(each.reduce((a, b) => a + b, 0) / each.length) : "" }],
+      notes: ["El log no dice qué personajes la completaron: elige los " + q.count + "."], fights: [] });
+  }
+  props.sort((a, b) => b.endTs - a.endTs);
+  return { props, loose };
+}
+// ¿Ya hay una pasada registrada que parece esta?
+const matchingRun = (p, data) => data.runs.find((r) => r.date === p.date && (p.d ? r.dungeonId === p.d.id : !r.dungeonId) && runChars(r, data).some((c) => p.chars.includes(c)));
+function levelUpdates(det, data) {
+  const last = {};
+  for (const lv of det.levels || []) last[norm(lv.name)] = Math.max(last[norm(lv.name)] || 0, lv.level);
+  return data.chars.filter((c) => last[norm(c.name)] > (c.level || 0)).map((c) => ({ c, level: last[norm(c.name)] }));
+}
+function Detectadas({ data, openRun }) {
+  const [det, setDet] = useState(loadDet);
+  const [text, setText] = useState("");
+  const [err, setErr] = useState("");
+  const [showAll, setShowAll] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const cmd = "python3 tools/detectar_pasadas.py";
+  const load = (t) => { try { const j = parseDet(t); setDet(j); saveDet(j); setText(""); setErr(""); } catch (e) { setErr(e.message); } };
+  const onFile = (e) => { const file = e.target.files && e.target.files[0]; if (!file) return; file.text().then(load).catch(() => setErr("No pude leer ese archivo.")); };
+  const copy = async () => { try { await navigator.clipboard.writeText(cmd); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch (e) { setCopied(false); } };
+  const seen = new Map(data.logseen.map((x) => [x.id, x]));
+  const { props, loose } = det ? buildProposals(det, data) : { props: [], loose: 0 };
+  const pending = props.filter((p) => !seen.has(p.key));
+  const list = showAll ? props : pending;
+  const ups = det ? levelUpdates(det, data) : [];
+  const discard = (p) => store.save("logseen", p.key, { status: "descartada", date: p.date });
+  const review = (p) => openRun({ date: p.date, dungeonId: p.d ? p.d.id : "", chars: p.chars, friends: p.friends, missions: p.missions, mode: "modulado", stasis: null,
+    notes: "Detectada en el log (" + p.start + (p.end !== p.start ? "–" + p.end : "") + ")" }, p);
+  return html`
+    <section class="panel mission-panel">
+      <div class="section-title"><h2>Leer los logs</h2><span class="rule"></span>${det && html`<span class="muted" style="font-weight:700;font-size:12.5px">Leído: ${det.generated} · ${det.fights.length} combates</span>`}</div>
+      <p class="muted" style="margin:0">La herramienta solo lee los logs del juego. Ejecútala en la carpeta Wakfu Overlay y pega aquí lo que imprime, o guárdalo con <code class="code">-o pasadas.json</code> y elige el archivo.</p>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><code class="code">${cmd}</code><button type="button" class="btn sm" onClick=${copy}>${copied ? "Copiado" : "Copiar"}</button>
+        <label class="btn sm ghost" style="cursor:pointer"><input type="file" accept=".json,application/json" onChange=${onFile} style="display:none" />Elegir archivo…</label>
+        ${det && html`<button type="button" class="btn sm ghost" onClick=${() => { setDet(null); saveDet(null); }}>Olvidar lo leído</button>`}</div>
+      <textarea class="inline-input" aria-label="Pega aquí lo que imprime la herramienta" value=${text} onInput=${(e) => { setText(e.target.value); setErr(""); }} placeholder='{"source":"wakfu-log", …}' style="min-height:70px;padding:10px 12px;font-family:ui-monospace,monospace;font-size:12px"></textarea>
+      ${text.trim() && html`<button type="button" class="btn primary" style="align-self:flex-start" onClick=${() => load(text)}>Leer</button>`}
+      ${err && html`<p class="err-text">${err}</p>`}
+    </section>
+    ${ups.length > 0 && html`<div class="warn-box" style="flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px;color:var(--fg)">
+      <span style="flex:1 1 260px">Los logs muestran subidas de nivel: ${ups.map((u) => u.c.name + " " + (u.c.level || "?") + " → " + u.level).join(", ")}.</span>
+      <button class="btn sm primary" onClick=${() => ups.forEach((u) => store.patch("chars", u.c.id, { level: u.level }))}>Actualizar niveles</button></div>`}
+    ${det && html`<div class="filters"><div class="seg">${[[false, "Pendientes (" + pending.length + ")"], [true, "Todas (" + props.length + ")"]].map(([k, l]) => html`<button aria-pressed=${showAll === k} onClick=${() => setShowAll(k)}>${l}</button>`)}</div>
+      <span class="muted" style="font-size:12.5px;font-weight:600">${loose > 0 ? loose + " combates sin jefe, mazmorra ni botín de misión no se proponen." : ""} La estasis y el modo no salen en el log: revísalos al guardar.</span></div>`}
+    ${det && list.length === 0 && html`<p class="muted" style="margin:0">${props.length ? "Ya revisaste todas las pasadas detectadas." : "No encontré pasadas en estos logs."}</p>`}
+    <div class="runs">${list.map((p) => {
+      const st = seen.get(p.key);
+      const dup = !st && matchingRun(p, data);
+      return html`<article key=${p.key} class=${"det-card" + (st ? " done" : "")}>
+        <div class="det-head">
+          <span class="muted num" style="font-weight:800;min-width:96px">${fmtDay(p.date)} · ${p.start}${p.end !== p.start ? "–" + p.end : ""}</span>
+          <span style="flex:1 1 200px;min-width:0"><b>${p.kind === "mision" ? "Recolección de lágrimas entregada" : p.d ? p.d.name : "Mazmorra sin reconocer"}${p.d && p.d.level ? html` <span class="muted">· ${p.d.level}</span>` : ""}</b>
+            <small class="muted" style="display:block">${p.fights.length > 1 ? p.fights.length + " combates (salas) · " : ""}${p.boss ? "jefe " + p.boss : p.kind === "mision" ? "" : "jefe sin identificar"}</small></span>
+          <${MiniTeam} ids=${p.chars} data=${data} />
+          ${st && html`<span class=${"chip " + (st.status === "confirmada" ? "good" : "")}>${st.status === "confirmada" ? "Guardada" : "Descartada"}</span>`}
+        </div>
+        <div class="team-row">${p.why.map((w, i) => html`<span key=${i} class="chip outline">${w}</span>`)}${p.missions.map((m, i) => html`<span key=${"m" + i} class=${"chip mission-chip m-" + m.type}>Propuesta: ${missionLabel(m, data)}</span>`)}</div>
+        ${p.notes.length > 0 && html`<span class="muted" style="font-size:12.5px">${p.notes.join(" ")}</span>`}
+        ${dup && html`<span class="farm-hint">Parece que ya la registraste (${(findDoc(data.dungeons, dup.dungeonId) || {}).name || "sin mazmorra"}, ${fmtDay(dup.date)}).</span>`}
+        ${!st && html`<div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${dup ? html`<button class="btn sm primary" onClick=${() => openRun({ ...dup, missions: [...runMissions(dup), ...p.missions.filter((m) => !runMissions(dup).some((x) => x.type === m.type))] }, p)}>Completar la que ya tengo</button><button class="btn sm" onClick=${() => review(p)}>Guardar como nueva</button>`
+            : html`<button class="btn sm primary" onClick=${() => review(p)}>Revisar y guardar</button>`}
+          <button class="btn sm ghost" onClick=${() => discard(p)}>Descartar</button></div>`}
+        ${st && html`<button class="btn sm ghost" style="align-self:flex-start" onClick=${() => store.remove("logseen", p.key)}>Volver a pendientes</button>`}
+      </article>`;
+    })}</div>`;
+}
+
+function RunRow({ r, data, onOpen }) {
+  const d = findDoc(data.dungeons, r.dungeonId);
+  const ids = runChars(r, data);
+  const team = teamOf(ids, r.friends || [], data);
+  const names = ids.map((id) => (findDoc(data.chars, id) || {}).name).filter(Boolean);
+  const friendNames = (r.friends || []).map((id) => (findDoc(data.friends, id) || {}).name).filter(Boolean);
+  const who = team ? team.name : [...names, ...friendNames].join(", ") || "Sin personajes";
+  return html`<button class="run" onClick=${onOpen}>
+    <span class="muted num" style="width:64px;font-weight:800">${fmtDay(r.date)}</span>
+    <span style="flex:1 1 220px;min-width:0"><b>${d ? d.name : r.dungeonId ? "Mazmorra borrada" : "Sin mazmorra"}${d && d.level ? html` <span class="muted" style="font-weight:700">· ${d.level}</span>` : ""}</b>
+      <small>${who}${team && (names.length || friendNames.length) ? " · " + [...names, ...friendNames].join(", ") : ""}${r.notes ? " · " + r.notes : ""}</small></span>
+    <${MiniTeam} ids=${ids} data=${data} />
+    ${runMissions(r).map((m, i) => html`<span key=${i} class=${"chip mission-chip m-" + m.type}>${missionLabel(m, data)}</span>`)}
+    ${r.steles > 0 && html`<span class="chip">${r.steles} estela${r.steles > 1 ? "s" : ""}</span>`}
+    <span class="chip">${r.mode === "modulado" ? "Modulado" : "Normal"}</span>
+    <${StasisBadge} s=${r.stasis} />
+    <span class=${"chip " + (r.result === "derrota" ? "bad" : "good")}>${r.result === "derrota" ? "Derrota" : "Victoria"}</span>
+  </button>`;
+}
+function Mazmorras({ data }) {
+  const [tab, setTab] = useState("progreso");
+  const [form, setForm] = useState(null);
+  const [q, setQ] = useState("");
+  const [fr, setFr] = useState("all");
+  const [onlyDone, setOnlyDone] = useState(false);
+  const [rc, setRc] = useState("");
+  const [rm, setRm] = useState("");
+  const chars = sortedChars(data);
+  const allDungeons = [...data.dungeons].sort(dungeonOrder);
+  const groupKey = (d) => (d.kind === "mision" || d.kind === "evento" ? d.kind : String(franjaOf(d.level)));
+  const groupName = (k) => (k === "mision" ? "Mazmorras de misión" : k === "evento" ? "Mazmorras de evento" : franjaLabel(parseInt(k, 10)));
+  const withRuns = new Set(data.runs.map((r) => r.dungeonId));
+  const nq = norm(q);
+  const dungeons = allDungeons.filter((d) => (fr === "all" || groupKey(d) === fr) && (!onlyDone || withRuns.has(d.id))
+    && (!nq || [d.name, d.nameFr, ...(d.bosses || []), d.boss].some((x) => norm(x).includes(nq))));
+  const keys = [...new Set(allDungeons.map(groupKey))];
+  const farm = farmIndex(data.builds.filter((b) => b.status !== "Completa"), data.dungeons).byDungeon;
+  const missingAt = (id) => { const g = farm.get(id); return g ? g.entries.filter((e) => !e.it.have).length : 0; };
+  const runs = [...data.runs].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const runsWith = new Map(runs.map((r) => [r.id, runChars(r, data)]));
+  const best = (did, cid) => {
+    const rs = runs.filter((r) => r.dungeonId === did && runsWith.get(r.id).includes(cid) && r.result !== "derrota");
+    const mod = rs.filter((r) => r.mode === "modulado").reduce((m, r) => Math.max(m, r.stasis || 0), -1);
+    const nor = rs.filter((r) => r.mode !== "modulado").reduce((m, r) => Math.max(m, r.stasis || 0), -1);
+    return { mod, nor, n: rs.length, unknown: rs.length > 0 && rs.every((r) => !r.stasis) };
+  };
+  const totalMod = runs.filter((r) => r.mode === "modulado" && r.result !== "derrota").length;
+  const topSt = runs.filter((r) => r.mode === "modulado" && r.result !== "derrota").reduce((m, r) => Math.max(m, r.stasis || 0), 0);
+  const shown = runs.filter((r) => (!rc || runsWith.get(r.id).includes(rc)) && (!rm || (rm === "ninguna" ? runMissions(r).length === 0 : runMissions(r).some((m) => missionKey(m) === rm))));
+  const missionOpts = [...MISSION_TYPES, ...[...data.quests].sort(byOrder).map((x) => ["q:" + x.id, x.name])];
+  const ncol = chars.length + 2;
+  return html`<${Head} kicker="Registro" title="Mazmorras" sub="Cada pasada guarda qué personajes fueron, qué día, con qué estasis y, si tú lo marcas, para qué misión contó. La tabla muestra la estasis más alta de cada personaje en cada mazmorra."
+      action=${html`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onClick=${() => setForm({ type: "dungeon", v: {} })}><${Icon} d=${I.plus} />Mazmorra</button><button class="btn primary" onClick=${() => setForm({ type: "run", v: {} })} disabled=${allDungeons.length === 0}><${Icon} d=${I.plus} />Registrar pasada</button></div>`} />
+    <div class="tiles">
+      <div class="tile"><small>Mazmorras en el catálogo</small><b class="num">${allDungeons.length}</b></div>
+      <div class="tile"><small>Pasadas registradas</small><b class="num">${runs.length}</b></div>
+      <div class="tile"><small>Victorias moduladas</small><b class="num">${totalMod}</b></div>
+      <div class="tile"><small>Estasis más alta</small><b class="num" style=${"color:" + stasisColor(topSt)}>${topSt ? "S" + topSt : "—"}</b></div>
+    </div>
+    <div class="seg" role="tablist" style="align-self:flex-start">${[["progreso", "Progreso por personaje"], ["registro", "Registro de pasadas"], ["detectadas", "Detectadas del log"]].map(([k, l]) => html`<button role="tab" aria-pressed=${tab === k} onClick=${() => setTab(k)}>${l}</button>`)}</div>
+    ${tab === "detectadas" ? html`<${Detectadas} data=${data} openRun=${(v, p) => setForm({ type: "run", v, from: p })} />`
+    : tab === "progreso" ? html`
+      <div class="filters">
+        <input class="inline-input" type="search" aria-label="Buscar mazmorra" placeholder="Buscar por nombre, nombre en francés o jefe" value=${q} onInput=${(e) => setQ(e.target.value)} />
+        <select class="status-select" aria-label="Franja de nivel" value=${fr} onChange=${(e) => setFr(e.target.value)}><option value="all">Todas las franjas</option>${keys.map((k) => html`<option value=${k}>${groupName(k)}</option>`)}</select>
+        <label class="check" style="min-height:40px"><input type="checkbox" checked=${onlyDone} onChange=${(e) => setOnlyDone(e.target.checked)} />Solo las que he hecho</label>
+      </div>
+      <div class="legend">${Object.entries(TIER_COLOR).map(([t, c]) => html`<span key=${t}><i style=${"background:" + c + ";border-color:" + c}></i>${t}</span>`)}<span>N = modo normal · toca una casilla para registrar una pasada con ese personaje</span></div>
+      <div class="table-wrap"><table class="marks">
+        <thead><tr><th>Mazmorra</th>${chars.map((c) => html`<th key=${c.id}><div class="col-head"><${Emblem} cls=${c.cls} size=${26} /><span>${c.name}</span></div></th>`)}<th>Última vez</th></tr></thead>
+        <tbody>${dungeons.length === 0 && html`<tr><td colspan=${ncol} class="muted" style="padding:18px">Ninguna mazmorra coincide con esos filtros.</td></tr>`}
+        ${dungeons.map((d, i) => {
+          const last = runs.find((r) => r.dungeonId === d.id);
+          const br = d.level ? bracketOf(d.level) : -1;
+          const miss = missingAt(d.id);
+          const head = (i === 0 || groupKey(dungeons[i - 1]) !== groupKey(d)) && html`<tr class="tier-row" key=${"h" + d.id}><td colspan=${ncol}>${groupName(groupKey(d))}</td></tr>`;
+          const bosses = [...(d.bosses || []), ...(d.boss && !(d.bosses || []).includes(d.boss) ? [d.boss] : [])];
+          return html`${head}<tr key=${d.id}>
+            <td><div class="row-name"><span class="lvl-pill num">${d.level || "?"}</span><div style="flex:1;min-width:0"><b>${d.name}</b><small>${[bosses.length && "jefe " + bosses.join(", "), d.nameFr && d.nameFr !== d.name && d.nameFr, br >= 0 && "Modulox " + BRACKETS[br].join("–"), d.steles && "estelas"].filter(Boolean).join(" · ") || "—"}${miss > 0 && html` · <span class="drops">${miss} ${miss === 1 ? "pieza" : "piezas"} de tus builds</span>`}</small></div><button class="icon-btn" aria-label=${"Editar " + d.name} onClick=${() => setForm({ type: "dungeon", v: d })}><${Icon} d=${I.edit} /></button></div></td>
+            ${chars.map((c) => { const b = best(d.id, c.id); return html`<td key=${c.id}><button class="state cellbtn" onClick=${() => setForm({ type: "run", v: { dungeonId: d.id, chars: [c.id] } })} aria-label=${"Registrar " + d.name + " con " + c.name}>
+              ${b.n === 0 ? "—" : b.unknown ? html`<span class="muted">Hecha · S?</span>` : b.mod >= 0 ? html`<${StasisBadge} s=${b.mod} />${b.nor > b.mod ? html` <${StasisBadge} s=${b.nor} mode="normal" />` : ""}` : html`<${StasisBadge} s=${b.nor} mode="normal" />`}
+            </button></td>`; })}
+            <td class="muted" style="font-weight:700;white-space:nowrap">${last ? fmtDay(last.date) : "—"}</td></tr>`;
+        })}</tbody>
+      </table></div>`
+    : html`
+      <div class="filters">
+        <select class="status-select" aria-label="Filtrar por personaje" value=${rc} onChange=${(e) => setRc(e.target.value)}><option value="">Todos los personajes</option>${chars.map((c) => html`<option value=${c.id}>${c.name}</option>`)}</select>
+        <select class="status-select" aria-label="Filtrar por misión" value=${rm} onChange=${(e) => setRm(e.target.value)}><option value="">Cualquier misión</option>${missionOpts.map(([k, l]) => html`<option value=${k}>${l}</option>`)}<option value="ninguna">Sin misión</option></select>
+      </div>
+      ${runs.length === 0 ? html`<${Empty} title="Aún no hay pasadas" text="Cada vez que termines una mazmorra, regístrala con quién fue, el día y para qué misión contó." />`
+      : shown.length === 0 ? html`<p class="muted" style="margin:0">Ninguna pasada coincide con esos filtros.</p>`
+      : html`<div class="runs">${shown.map((r) => html`<${RunRow} key=${r.id} r=${r} data=${data} onOpen=${() => setForm({ type: "run", v: r })} />`)}</div>`}`}
+    ${form && form.type === "dungeon" && html`<${DungeonForm} initial=${form.v} onClose=${() => setForm(null)} />`}
+    ${form && form.type === "run" && html`<${RunForm} initial=${form.v} data=${data} onClose=${() => setForm(null)} onSaved=${form.from ? async (runId, saved) => {
+      const p = form.from;
+      await store.save("logseen", p.key, { status: "confirmada", runId, date: p.date });
+      // Aprende el jefe: la próxima vez esa mazmorra se reconoce sola.
+      const d = findDoc(data.dungeons, saved.dungeonId);
+      if (p.boss && d && !(d.bosses || []).some((b) => norm(b) === norm(p.boss))) await store.patch("dungeons", d.id, { bosses: [...(d.bosses || []), p.boss] });
+    } : null} />`}`;
+}
+
+/* ───────────────────────── MISIONES ───────────────────────── */
+function QuestForm({ initial, onClose }) {
+  const [f, setF] = useState({ name: "", freq: "diaria", notes: "", ...initial });
+  const save = async (e) => { e.preventDefault(); if (!f.name.trim()) return; const { id, ...rest } = f; await store.save("quests", id, { ...rest, name: f.name.trim(), done: f.done || {}, order: f.order ?? Date.now() }); onClose(); };
+  return html`<form onSubmit=${save}><${Modal} title=${f.id ? "Editar misión" : "Nueva misión"} onClose=${onClose}
+    foot=${html`${f.id && html`<${DeleteButton} onConfirm=${async () => { await store.remove("quests", f.id); onClose(); }} />`}<span class="spacer"></span><button type="button" class="btn ghost" onClick=${onClose}>Cancelar</button><button class="btn primary" type="submit">Guardar</button>`}>
+    <${Field} label="Nombre"><input id="q-name" required value=${f.name} onInput=${(e) => setF({ ...f, name: e.target.value })} placeholder="Ej.: Quête des Nations, cap. 3" /></${Field}>
+    <div class="field">Se repite
+      <div class="seg">${Object.entries(FREQ).map(([k, l]) => html`<button type="button" aria-pressed=${f.freq === k} onClick=${() => setF({ ...f, freq: k })}>${l}</button>`)}</div>
+      <span class="muted" style="font-weight:600">${f.freq === "diaria" ? "Las marcas se reinician cada día." : f.freq === "semanal" ? "Las marcas se reinician cada lunes." : "Queda marcada para siempre (misiones de historia, logros…)."}</span>
+    </div>
+    <${Field} label="Notas"><textarea id="q-notes" value=${f.notes} onInput=${(e) => setF({ ...f, notes: e.target.value })} placeholder="PNJ, requisitos, recompensa…"></textarea></${Field}>
+  </${Modal}></form>`;
+}
+function Misiones({ data }) {
+  const [form, setForm] = useState(null);
+  const today = dayKey(), wk = weekKey(today), month = today.slice(0, 7);
+  const daily = findDoc(data.daily, today) || {};
+  const weekly = findDoc(data.weekly, wk) || {};
+  const chars = sortedChars(data);
+  const quests = [...data.quests].sort(byOrder);
+  const mi = missionIndex(data);
+  const og = findDoc(data.ogrest, month) || {};
+  const day = (cid) => mi.get(today, cid);
+  const tokensToday = chars.reduce((a, c) => a + day(c.id).mod.size * 2, 0);
+  const tokensWeek = [...mi.dates.entries()].filter(([d]) => weekKey(d) === wk).reduce((a, [, m]) => a + [...m.values()].reduce((s, x) => s + x.mod.size * 2, 0), 0);
+  const target = (bi) => (daily.modTarget || {})["b" + bi] || "";
+  const setTarget = (bi, id) => store.merge("daily", today, { date: today, week: wk, modTarget: { ["b" + bi]: id } }, daily);
+  const run = (v) => setForm({ type: "run", v: { date: today, ...v } });
+  const [allBr, setAllBr] = useState(false);
+  // Franjas a la vista: las que alguien puede cazar, desde 30 niveles por debajo del personaje de menor nivel, o las que ya tienen algo hoy.
+  const lows = chars.map((c) => c.level || 0);
+  const minLv = lows.length ? Math.min(...lows) : 0, maxLv = lows.length ? Math.max(...lows) : 0;
+  const shownBrackets = BRACKETS.map((_, i) => i).filter((i) => BRACKETS[i][0] <= maxLv && (allBr || BRACKETS[i][1] >= minLv - 30 || target(i) || chars.some((c) => day(c.id).mod.has(i)))).reverse();
+  const newMod = (cids, bi) => run({ chars: cids, dungeonId: bi >= 0 ? target(bi) : "", missions: [{ type: "modulox", bracket: bi >= 0 ? bi : null }] });
+  const newTears = (cids) => run({ chars: cids, missions: [{ type: "lagrimas", tears: "" }] });
+  const tearsDone = chars.filter((c) => day(c.id).tears.length > 0).length;
+  // Misiones propias: cuentan las marcas a mano y las pasadas registradas para esa misión.
+  const qRun = (q, cid) => data.runs.find((r) => runMissions(r).some((m) => m.type === "quest" && m.questId === q.id && missionChars(m, r, data).includes(cid))
+    && (q.freq === "unica" || (q.freq === "semanal" ? weekKey(r.date) === wk : r.date === today)));
+  const qManual = (q, cid) => (q.freq === "unica" ? !!(q.done && q.done[cid]) : q.freq === "semanal" ? !!(weekly.custom && weekly.custom[q.id] && weekly.custom[q.id][cid]) : !!(daily.custom && daily.custom[q.id] && daily.custom[q.id][cid]));
+  const toggleQ = (q, cid) => {
+    const v = !qManual(q, cid);
+    if (q.freq === "unica") return store.patch("quests", q.id, { done: { ...(q.done || {}), [cid]: v } });
+    if (q.freq === "semanal") return store.merge("weekly", wk, { week: wk, custom: { [q.id]: { [cid]: v } } }, weekly);
+    return store.merge("daily", today, { date: today, week: wk, custom: { [q.id]: { [cid]: v } } }, daily);
+  };
+  return html`<${Head} kicker=${"Hoy · " + fmtDay(today)} title="Misiones" sub="Las dos misiones de Mod'Ule por separado: la caza Modulox de cada franja y la recuperación de lágrimas. Se marcan con las pasadas que registras, solo cuando tú indicas para qué misión contó."
+      action=${html`<button class="btn" onClick=${() => setForm({ type: "quest", v: {} })}><${Icon} d=${I.plus} />Misión propia</button>`} />
+    <div class="tiles">
+      <div class="tile"><small>Fichas Modulox hoy</small><b class="num" style="color:var(--wakfu)">${tokensToday}</b></div>
+      <div class="tile"><small>Fichas esta semana</small><b class="num">${tokensWeek}</b></div>
+      <div class="tile"><small>Lágrimas cobradas hoy</small><b class="num">${tearsDone} / ${chars.length}</b></div>
+    </div>
+
+    <section class="panel mission-panel">
+      <div class="section-title"><h2>Caza Modulox · por franjas</h2><span class="rule"></span><button class="btn sm primary" onClick=${() => newMod([], -1)}><${Icon} d=${I.plus} />Registrar caza</button></div>
+      <p class="muted" style="margin:0">Mod'Ule da una caza por franja de 15 niveles («Caza de los jefes, 96 a 110») con un jefe concreto cada día. Se puede cazar en cualquier franja desde su nivel mínimo y cada caza da 2 fichas. Anota el jefe de hoy en su franja y toca la casilla de quien la cace.</p>
+      ${chars.length === 0 ? html`<p class="muted">Añade personajes para ver sus franjas.</p>` : html`<div class="table-wrap"><table class="marks">
+        <thead><tr><th>Franja</th>${chars.map((c) => html`<th key=${c.id}><div class="col-head"><${Emblem} cls=${c.cls} size=${26} /><span>${c.name}</span><small class="muted">${c.level}</small></div></th>`)}</tr></thead>
+        <tbody>${shownBrackets.map((bi) => { const [a, b] = BRACKETS[bi]; return html`<tr key=${a}>
+          <td><div class="row-name"><span class="lvl-pill num">${a}</span><div style="flex:1;min-width:0"><b>Nv. ${a}–${b}</b>
+            <select class="mini-select" aria-label=${"Jefe de hoy, franja " + a + "–" + b} value=${target(bi)} onChange=${(e) => setTarget(bi, e.target.value)}><option value="">Jefe de hoy…</option>${[...data.dungeons].filter((d) => d.level && bracketOf(d.level) === bi).sort(dungeonOrder).map((d) => html`<option value=${d.id}>${d.name} (${d.level})</option>`)}</select></div></div></td>
+          ${chars.map((c) => {
+            const r = day(c.id).mod.get(bi);
+            if (r) { const d = findDoc(data.dungeons, r.dungeonId); return html`<td key=${c.id}><button class="mark on" title=${d ? d.name : ""} aria-label=${"Caza " + a + "–" + b + " de " + c.name + ": hecha. Abrir la pasada"} onClick=${() => setForm({ type: "run", v: r })}><${Icon} d=${I.check} w=${3} /></button></td>`; }
+            return html`<td key=${c.id}>${(c.level || 0) >= a ? html`<button class="mark" aria-label=${"Registrar caza " + a + "–" + b + " de " + c.name} onClick=${() => newMod([c.id], bi)}><${Icon} d=${I.plus} w=${2.6} /></button>` : html`<span class="locked" title=${"Desde nivel " + a}>—</span>`}</td>`;
+          })}</tr>`; })}</tbody>
+        <tfoot><tr><td>Fichas hoy</td>${chars.map((c) => html`<td key=${c.id} class="num">${day(c.id).mod.size * 2}</td>`)}</tr></tfoot>
+      </table></div>
+      <button class="btn sm ghost" style="align-self:flex-start" onClick=${() => setAllBr(!allBr)}>${allBr ? "Ver solo las franjas cercanas" : "Ver todas las franjas (" + BRACKETS.length + ")"}</button>`}
+    </section>
+
+    <section class=${"panel mission-panel" + (og.calm ? " calm" : "")}>
+      <div class="section-title"><h2>Recuperación de lágrimas</h2><span class="rule"></span><button class="btn sm primary" onClick=${() => newTears([])}><${Icon} d=${I.plus} />Registrar lágrimas</button></div>
+      <p class="muted" style="margin:0">${og.calm ? "Ogrest está calmado este mes" + (og.since ? " desde el " + fmtDay(og.since) : "") + ": Mod'Ule da la misión hasta fin de mes. Las lágrimas se cobran en el primer jefe que vences en modulado después de aceptarla." : "Este mes no está marcado que Ogrest esté calmado. La misión solo aparece cuando el servidor lo calma; márcalo en "}${!og.calm && html`<a href="#lagrimas">Lágrimas</a>`}${!og.calm && "."}</p>
+      ${chars.length > 0 && html`<div class="tear-chips">${chars.map((c) => { const t = day(c.id).tears; const n = t.reduce((a, x) => a + x.n, 0);
+        return t.length ? html`<button key=${c.id} class="tear-chip done" onClick=${() => setForm({ type: "run", v: t[0].r })}><${Emblem} cls=${c.cls} size=${24} round /><span>${c.name}</span><b class="num">${fmt(n)}</b><${Icon} d=${I.check} size=${13} w=${3} /></button>`
+          : html`<button key=${c.id} class="tear-chip" onClick=${() => newTears([c.id])}><${Emblem} cls=${c.cls} size=${24} round /><span>${c.name}</span><small>pendiente</small></button>`; })}</div>`}
+      <a href="#lagrimas" style="font-size:12.5px;font-weight:700">Ver el mes completo en Lágrimas</a>
+    </section>
+
+    <section class="panel mission-panel">
+      <div class="section-title"><h2>Tus misiones</h2><span class="rule"></span></div>
+      ${quests.length === 0 ? html`<p class="muted" style="margin:0">Añade misiones diarias, semanales o de una sola vez. Puedes marcarlas a mano o elegirlas al registrar una pasada.</p>`
+      : html`<div class="table-wrap"><table class="marks">
+        <thead><tr><th>Misión</th>${chars.map((c) => html`<th key=${c.id}><div class="col-head"><${Emblem} cls=${c.cls} size=${26} /><span>${c.name}</span></div></th>`)}</tr></thead>
+        <tbody>${quests.map((q) => html`<tr key=${q.id}>
+          <td><div class="row-name"><div style="flex:1;min-width:0"><b>${q.name}</b><small>${FREQ[q.freq] || "Diaria"}${q.notes ? " · " + q.notes : ""}</small></div><button class="icon-btn" aria-label=${"Editar " + q.name} onClick=${() => setForm({ type: "quest", v: q })}><${Icon} d=${I.edit} /></button></div></td>
+          ${chars.map((c) => { const r = qRun(q, c.id); const on = !!r || qManual(q, c.id);
+            return html`<td key=${c.id}><button class=${"mark" + (on ? " on" : "")} aria-pressed=${on} title=${r ? "Hecha en una pasada" : ""} aria-label=${q.name + " — " + c.name} onClick=${() => (r ? setForm({ type: "run", v: r }) : toggleQ(q, c.id))}><${Icon} d=${I.check} w=${3} /></button></td>`; })}
+        </tr>`)}</tbody></table></div>`}
+    </section>
+    ${form && form.type === "quest" && html`<${QuestForm} initial=${form.v} onClose=${() => setForm(null)} />`}
+    ${form && form.type === "run" && html`<${RunForm} initial=${form.v} data=${data} onClose=${() => setForm(null)} />`}`;
+}
+
+/* ───────────────────────── LÁGRIMAS DE OGREST ───────────────────────── */
+function Lagrimas({ data }) {
+  const today = dayKey();
+  const [month, setMonth] = useState(today.slice(0, 7));
+  const [form, setForm] = useState(null);
+  const chars = sortedChars(data);
+  const og = findDoc(data.ogrest, month) || {};
+  const setOg = (partial) => store.merge("ogrest", month, { month, ...partial }, og);
+  const mi = missionIndex(data);
+  const entries = (date, cid) => mi.get(date, cid).tears;
+  const amountOn = (date, cid) => entries(date, cid).reduce((a, t) => a + t.n, 0);
+  const nDays = daysInMonth(month);
+  const dates = Array.from({ length: nDays }, (_, i) => month + "-" + pad2(i + 1));
+  const perChar = (cid) => dates.reduce((a, d) => (entries(d, cid).length ? { n: a.n + 1, amount: a.amount + amountOn(d, cid) } : a), { n: 0, amount: 0 });
+  const monthTotal = chars.reduce((a, c) => a + perChar(c.id).amount, 0);
+  const goal = og.goal || 0;
+  const shift = (d) => { const [y, m] = month.split("-").map(Number); const dt = new Date(y, m - 1 + d, 15); setMonth(dt.getFullYear() + "-" + pad2(dt.getMonth() + 1)); };
+  const isCurrent = month === today.slice(0, 7);
+  const open = (date, c) => { const e = entries(date, c.id); setForm(e.length ? e[0].r : { date, chars: [c.id], missions: [{ type: "lagrimas", tears: "" }] }); };
+  const byDungeon = {};
+  for (const r of data.runs) if (String(r.date).slice(0, 7) === month) for (const m of runMissions(r)) if (m.type === "lagrimas") {
+    const n = missionChars(m, r, data).length; if (!n) continue;
+    const k = r.dungeonId; byDungeon[k] = byDungeon[k] || { sum: 0, n: 0 }; byDungeon[k].sum += (parseInt(m.tears, 10) || 0) * n; byDungeon[k].n += n;
+  }
+  const yields = Object.entries(byDungeon).map(([id, v]) => ({ d: findDoc(data.dungeons, id), avg: v.sum / v.n, n: v.n })).filter((x) => x.d).sort((a, b) => b.avg - a.avg);
+  return html`<${Head} kicker="Recolección" title="Lágrimas de Ogrest" sub="El mes completo de la misión «Recuperación de lágrimas». Cada día marcado sale de una pasada registrada para esa misión, con quién fue y cuántas lágrimas dio."
+      action=${html`<button class="btn primary" onClick=${() => setForm({ date: isCurrent ? today : month + "-01", chars: [], missions: [{ type: "lagrimas", tears: "" }] })}><${Icon} d=${I.plus} />Registrar lágrimas</button>`} />
+    <div class="month-bar">
+      <button class="icon-btn" aria-label="Mes anterior" onClick=${() => shift(-1)}><${Icon} d="M15 18l-6-6 6-6" /></button>
+      <h2 style="text-transform:capitalize;min-width:190px;text-align:center">${monthName(month)}</h2>
+      <button class="icon-btn" aria-label="Mes siguiente" onClick=${() => shift(1)}><${Icon} d=${I.chev} /></button>
+    </div>
+    <section class=${"ogrest " + (og.calm ? "calm" : "")}>
+      <div style="flex:1 1 260px;display:flex;flex-direction:column;gap:4px">
+        <b style="font-family:var(--font-display);font-size:19px">${og.calm ? "Ogrest está calmado" : "Ogrest no está calmado"}</b>
+        <span class="muted">${og.calm ? "Mod'Ule ofrece la misión desde " + (og.since ? fmtDay(og.since) : "el día siguiente a llenarse la barra") + " hasta fin de mes." : "Cada mes el servidor combate a Ogrest; cuando se llena la Progrest Barra, la misión aparece al día siguiente."}</span>
+      </div>
+      <label class="check"><input type="checkbox" checked=${!!og.calm} onChange=${(e) => setOg({ calm: e.target.checked, since: og.since || (e.target.checked ? today : null) })} />Calmado este mes</label>
+      ${og.calm && html`<label class="field" style="width:170px">Desde<input type="date" value=${og.since || ""} onInput=${(e) => setOg({ since: e.target.value })} /></label>`}
+      <label class="field" style="width:150px">Objetivo del mes<input type="number" min="0" value=${og.goal || ""} placeholder="0" onInput=${(e) => setOg({ goal: parseInt(e.target.value, 10) || 0 })} /></label>
+    </section>
+    <div class="tiles">
+      <div class="tile"><small>Lágrimas este mes</small><b class="num" style="color:var(--wakfu)">${fmt(monthTotal)}</b>${goal > 0 && html`<div class="bar" style="margin-top:6px"><span style=${"width:" + Math.min(100, (100 * monthTotal) / goal) + "%"}></span></div><small>${Math.round((100 * monthTotal) / goal)}% de ${fmt(goal)}</small>`}</div>
+      <div class="tile"><small>Cobradas hoy</small><b class="num">${chars.filter((c) => entries(today, c.id).length).length} / ${chars.length}</b></div>
+      <div class="tile"><small>Mejor mazmorra</small><b style="font-size:16px">${yields[0] ? yields[0].d.name : "—"}</b>${yields[0] && html`<small>${fmt(yields[0].avg)} por personaje de media</small>`}</div>
+    </div>
+    ${chars.length === 0 ? html`<${Empty} title="Primero añade personajes" text="Las lágrimas se cobran por personaje." action=${html`<a class="btn primary" href="#personajes">Ir a Personajes</a>`} />`
+    : html`<div class="table-wrap"><table class="marks tears">
+        <thead><tr><th>Personaje</th>${isCurrent && html`<th>Hoy</th>`}<th>Días</th><th>Lágrimas</th><th class="cal-h">Calendario</th></tr></thead>
+        <tbody>${chars.map((c) => { const pc = perChar(c.id); const t = entries(today, c.id); return html`<tr key=${c.id}>
+          <td><div class="row-name"><${Emblem} cls=${c.cls} size=${30} /><div><b>${c.name}</b><small>Nv. ${c.level}</small></div></div></td>
+          ${isCurrent && html`<td>${t.length ? html`<button class="state s1" onClick=${() => open(today, c)}><${Icon} d=${I.check} size=${14} w=${2.6} />${fmt(amountOn(today, c.id))}</button>` : html`<button class="state" onClick=${() => open(today, c)}>Registrar</button>`}</td>`}
+          <td class="num" style="font-weight:800">${pc.n}</td>
+          <td class="num" style="font-weight:800;color:var(--wakfu)">${fmt(pc.amount)}</td>
+          <td><div class="cal">${dates.map((date, i) => { const on = entries(date, c.id).length > 0; const n = amountOn(date, c.id); return html`<button key=${i} class=${"day" + (on ? " on" : "") + (date === today ? " today" : "")} title=${fmtDay(date) + (on ? ": " + n + " lágrimas" : "")} aria-label=${fmtDay(date) + (on ? ", " + n + " lágrimas" : ", sin registrar")} onClick=${() => open(date, c)}></button>`; })}</div></td>
+        </tr>`; })}</tbody>
+      </table></div>`}
+    ${yields.length > 0 && html`<section class="panel" style="padding:16px;display:flex;flex-direction:column;gap:10px"><div class="section-title"><h2>Rendimiento por mazmorra</h2><span class="rule"></span></div>
+      ${yields.map((y) => html`<div class="perf-row" key=${y.d.id}><div><span>${y.d.name}${y.d.level ? " · Nv. " + y.d.level : ""} <span class="muted">(${y.n} ${y.n === 1 ? "cobro" : "cobros"})</span></span><b class="num">${fmt(y.avg)}</b></div><div class="bar"><span style=${"background:var(--wakfu);width:" + (100 * y.avg) / yields[0].avg + "%"}></span></div></div>`)}</section>`}
+    ${form && html`<${RunForm} initial=${form} data=${data} onClose=${() => setForm(null)} />`}`;
+}
+
+/* ───────────────────────── app ───────────────────────── */
+function App() {
+  const { data, status } = useStore();
+  const valid = VIEWS.map((v) => v[0]);
+  const read = () => { const h = location.hash.slice(1); return valid.includes(h) ? h : "personajes"; };
+  const [view, setView] = useState(read);
+  const [toast, setToast] = useState(null);
+  useEffect(() => { const on = () => setView(read()); addEventListener("hashchange", on); return () => removeEventListener("hashchange", on); }, []);
+  useEffect(() => { toastFn = (text, err) => setToast({ text, err }); }, []);
+  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 4500); return () => clearTimeout(t); }, [toast]);
+  const counts = { combates: data.fights.length, personajes: data.chars.length + "/12", builds: data.builds.length, grupos: data.groups.length, mazmorras: data.runs.length || "", misiones: data.quests.length || "", lagrimas: "" };
+  const View = { combates: Combates, personajes: Personajes, builds: Builds, grupos: Grupos, mazmorras: Mazmorras, misiones: Misiones, lagrimas: Lagrimas }[view];
+  return html`<div class="app">
+    <nav class="side" aria-label="Secciones">
+      <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#03211F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${I.sword} /></svg></span><div><b>Wakfu Companion</b><small>2 cuentas · 12 huecos</small></div></div>
+      <span class="nav-label">Menú</span>
+      <div class="nav">${VIEWS.map(([k, l, d]) => html`<a key=${k} href=${"#" + k} aria-current=${view === k ? "page" : undefined}><${Icon} d=${d} size=${19} w=${2} />${l}<span class="count num">${counts[k] || ""}</span></a>`)}</div>
+      <div class="side-foot">
+        <strong><span class=${"dot" + (status === "ok" ? "" : " off")}></span>${status === "ok" ? "Guardado activo" : status === "connecting" ? "Conectando…" : "Sin guardado"}</strong>
+        <span>Al juego no se le escribe nada: los combates salen de leer wakfu.log y tus notas se guardan aquí.</span>
+      </div>
+    </nav>
+    <main class="main">
+      ${(status === "offline" || status === "error") && html`<div class="banner"><span class="dot off"></span>No hay conexión con el almacenamiento: puedes probar todo, pero los cambios se perderán al recargar.</div>`}
+      <${View} data=${data} />
+    </main>
+    ${toast && html`<div class=${"toast" + (toast.err ? " err" : "")} role="status">${toast.text}</div>`}
+  </div>`;
+}
+render(html`<${App} />`, document.getElementById("root"));
+</script>

@@ -1,0 +1,5 @@
+# Interfaz → ui/dist (Tauri la incrusta al compilar src-tauri)
+[build]
+target = "index.html"
+dist = "dist"
+public_url = "/"

@@ -1,0 +1,12 @@
+[package]
+name = "wakfu-wakfuli"
+version.workspace = true
+edition.workspace = true
+description = "Importar una build pública de Wakfuli por su enlace (una petición, a petición del usuario)."
+
+[dependencies]
+wakfu-modelo.workspace = true
+wakfu-catalogo.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ureq.workspace = true

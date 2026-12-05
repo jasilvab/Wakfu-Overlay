@@ -1,0 +1,14 @@
+[package]
+name = "wakfu-botin"
+version.workspace = true
+edition.workspace = true
+description = "Detecta «Has recogido Nx Objeto .» en wakfu.log y lo compara con las builds para dar avisos."
+
+[dependencies]
+wakfu-modelo.workspace = true
+wakfu-logs.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+chrono.workspace = true
+unicode-normalization.workspace = true

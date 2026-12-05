@@ -1,0 +1,17 @@
+[package]
+name = "wakfu-catalogo"
+version.workspace = true
+edition.workspace = true
+description = "Catálogo de objetos del juego (data/catalogo/), búsqueda y descarga de datos públicos."
+
+[features]
+# descarga de datos públicos e imágenes (solo la usa wakfu-tools descargar)
+descarga = ["dep:ureq", "dep:png"]
+
+[dependencies]
+wakfu-modelo.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+unicode-normalization.workspace = true
+ureq = { workspace = true, optional = true }
+png = { workspace = true, optional = true }

@@ -1,0 +1,16 @@
+[package]
+name = "wakfu-tools"
+version.workspace = true
+edition.workspace = true
+description = "Herramientas de línea de órdenes de Wakfu Companion."
+
+[[bin]]
+name = "wakfu-tools"
+path = "src/main.rs"
+
+[dependencies]
+wakfu-combate.workspace = true
+wakfu-logs.workspace = true
+wakfu-modelo.workspace = true
+serde_json.workspace = true
+wakfu-catalogo = { workspace = true, features = ["descarga"] }

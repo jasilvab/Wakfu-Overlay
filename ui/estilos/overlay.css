@@ -1,0 +1,156 @@
+/* Overlay de combate (ui/src/overlay/): módulos sueltos sobre el juego, sin panel de fondo y con
+   texto contorneado. Portado de overlay-rs/app/ui/app.css (diseño validado). Todo cuelga de
+   .ov-raiz y las clases llevan el prefijo ov- para no chocar con los estilos de la app. */
+
+/* solo en la vista overlay (clase que pone ui/src/overlay/mod.rs): ventana transparente */
+html.vista-overlay, html.vista-overlay body {
+  margin: 0; padding: 0; background: transparent !important; overflow: hidden; width: 100vw; height: 100vh;
+}
+
+.ov-raiz {
+  position: fixed; inset: 0; font-family: Fredoka, system-ui, sans-serif; font-size: 16px; line-height: normal;
+  color: #fff; user-select: none; -webkit-user-select: none; cursor: default; letter-spacing: normal; text-align: left;
+}
+/* que los estilos generales de la app no se cuelen */
+.ov-raiz *, .ov-raiz *::before, .ov-raiz *::after { box-sizing: revert; }
+.ov-raiz button { font-family: inherit; margin: 0; line-height: normal; text-transform: none; letter-spacing: normal; }
+.ov-raiz ul { margin: 0; padding: 0; list-style: none; }
+.ov-raiz img { max-width: none; }
+.ov-raiz .ov-ol { text-shadow: 0 0 2px #1a1030, 1px 1px 0 #1a1030, -1px 1px 0 #1a1030, 1px -1px 0 #1a1030, -1px -1px 0 #1a1030, 0 2px 4px rgba(0,0,0,.55); }
+
+.ov-raiz .ov-dim { position: absolute; inset: 0; background: rgba(14,10,30,.32); background-image: radial-gradient(rgba(255,255,255,.18) 1px, transparent 1px); background-size: 24px 24px; }
+
+.ov-raiz .ov-mod { position: absolute; transform-origin: top left; }
+.ov-raiz .ov-mod.ov-right { transform-origin: top right; }
+.ov-raiz .ov-mod-edit { outline: 2px dashed rgba(120,240,226,.85); outline-offset: 6px; border-radius: 6px; cursor: grab; background: rgba(14,10,30,.18); }
+.ov-raiz .ov-mod-drag { cursor: grabbing; outline-color: #fff; background: rgba(14,10,30,.3); }
+.ov-raiz .ov-edit-bar { position: absolute; left: -8px; top: -38px; display: flex; align-items: center; gap: 4px; background: #14102a; border: 1px solid rgba(120,240,226,.6); border-radius: 8px; padding: 2px 4px 2px 8px; font-size: 12px; font-weight: 600; white-space: nowrap; color: #bff7ef; }
+.ov-raiz .ov-mod.ov-right .ov-edit-bar { left: auto; right: -8px; }
+.ov-raiz .ov-eb-btn { font-size: 12px; font-weight: 700; color: #e8e4f7; background: transparent; border: 0; border-radius: 6px; min-width: 26px; height: 24px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.ov-raiz .ov-eb-btn:hover { background: rgba(255,255,255,.12); }
+
+.ov-raiz .ov-tag { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 7px; font-size: 13px; font-weight: 600; color: #fff; background: #6B3FD1; border: 1.5px solid rgba(255,255,255,.35); box-shadow: 0 2px 0 rgba(20,10,40,.55); }
+.ov-raiz .ov-grip { display: inline-flex; opacity: .9; }
+.ov-raiz .ov-tagrow { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.ov-raiz .ov-arrow { width: 24px; height: 24px; border-radius: 7px; border: 0; background: rgba(20,14,42,.72); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.ov-raiz .ov-arrow:hover { background: rgba(20,14,42,.92); }
+.ov-raiz .ov-tdots { display: flex; gap: 4px; }
+.ov-raiz .ov-tdot { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.75); background: rgba(20,14,42,.6); cursor: pointer; }
+.ov-raiz .ov-tdot-on { background: #fff; }
+
+/* medidor */
+.ov-raiz .ov-rows { display: flex; flex-direction: column; gap: 6px; width: 300px; }
+.ov-raiz .ov-row { display: flex; align-items: center; gap: 8px; background: transparent; border: 0; padding: 0; color: #fff; cursor: pointer; text-align: left; width: 100%; }
+.ov-raiz .ov-emb { overflow: hidden; width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: #fff; box-shadow: 0 0 0 2px #1a1030, inset 0 0 0 2px rgba(255,255,255,.35), 0 3px 6px rgba(0,0,0,.4); text-shadow: 0 1px 0 rgba(0,0,0,.45); flex: none; }
+.ov-raiz .ov-emb-img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+.ov-raiz .ov-emb-mob { width: 82%; height: 82%; object-fit: contain; }
+.ov-raiz .ov-medal { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #2a1a00; box-shadow: 0 0 0 1.5px #1a1030; flex: none; }
+.ov-raiz .ov-m1 { background: #f3c64a; }.ov-raiz .ov-m2 { background: #cfd6e2; }.ov-raiz .ov-m3 { background: #d98f52; }
+.ov-raiz .ov-rk { width: 20px; text-align: center; font-size: 14px; font-weight: 600; color: #efeaff; flex: none; }
+.ov-raiz .ov-val { font-size: 19px; font-weight: 700; letter-spacing: .2px; }
+.ov-raiz .ov-who { font-size: 12px; font-weight: 500; color: #f1ecff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.ov-raiz .ov-detail { margin: 4px 0 2px 48px; padding: 8px 10px; border-radius: 9px; background: rgba(18,13,38,.86); border: 1px solid rgba(255,255,255,.14); width: 230px; display: flex; flex-direction: column; gap: 5px; }
+.ov-raiz .ov-d-head { font-size: 11px; color: #7ef0e2; font-weight: 600; }
+.ov-raiz .ov-d-row { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 8px; font-size: 12.5px; align-items: baseline; }
+.ov-raiz .ov-d-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ov-raiz .ov-d-pct { color: #c9c1e8; font-size: 11px; width: 30px; text-align: right; }
+.ov-raiz .ov-empty { font-size: 13px; color: #f1ecff; padding: 4px 2px; }
+
+/* combate */
+.ov-raiz .ov-pill { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 6px 0 12px; border-radius: 10px; background: rgba(18,13,38,.84); border: 1.5px solid rgba(255,255,255,.16); box-shadow: 0 3px 8px rgba(0,0,0,.35); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.ov-raiz .ov-live { width: 8px; height: 8px; border-radius: 50%; background: #9a93b5; box-shadow: 0 0 0 2px rgba(255,255,255,.15); flex: none; }
+.ov-raiz .ov-live-on { background: #3DDC84; }
+.ov-raiz .ov-muted { color: #c9c1e8; font-weight: 500; font-size: 13px; }
+.ov-raiz .ov-team { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 7px; border: 1px solid rgba(126,240,226,.45); background: rgba(126,240,226,.1); color: #e9fffb; font-size: 12px; font-weight: 600; cursor: pointer; }
+.ov-raiz .ov-team:hover { background: rgba(126,240,226,.2); }
+.ov-raiz .ov-team-dot { width: 6px; height: 6px; border-radius: 50%; background: #3DDC84; }
+
+/* daño de monstruos */
+.ov-raiz .ov-chips { display: flex; align-items: center; gap: 10px; min-width: 190px; }
+.ov-raiz .ov-count { font-size: 26px; font-weight: 700; color: #d9ccff; min-width: 22px; }
+.ov-raiz .ov-chip { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.ov-raiz .ov-chip-mono { overflow: hidden; width: 38px; height: 38px; border-radius: 50%; background: #2b223f; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; box-shadow: 0 0 0 2px #1a1030, inset 0 0 0 2px rgba(255,255,255,.25); }
+.ov-raiz .ov-chip-img { width: 84%; height: 84%; object-fit: contain; }
+.ov-raiz .ov-chip-val { font-size: 12px; font-weight: 600; }
+
+/* enemigos */
+.ov-raiz .ov-foes { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.ov-raiz .ov-foe { position: relative; width: 62px; height: 62px; border-radius: 12px; background: #17213a; border: 2px solid rgba(255,255,255,.18); box-shadow: 0 3px 8px rgba(0,0,0,.4); cursor: pointer; padding: 0; color: #fff; overflow: hidden; flex: none; }
+.ov-raiz .ov-foe-on { border-color: #7ef0e2; box-shadow: 0 0 0 2px rgba(126,240,226,.35), 0 3px 8px rgba(0,0,0,.4); }
+.ov-raiz .ov-foe-img { position: absolute; inset: 6px 6px 10px 6px; width: calc(100% - 12px); height: calc(100% - 16px); object-fit: contain; }
+.ov-raiz .ov-mono { font-size: 20px; font-weight: 700; color: #e9f1ff; }
+.ov-raiz .ov-hp { position: absolute; left: 2px; bottom: 2px; height: 4px; border-radius: 2px; background: #ef7a4f; }
+.ov-raiz .ov-foe-val { position: absolute; right: 5px; top: 3px; font-size: 10px; font-weight: 600; color: #c9d6f2; }
+.ov-raiz .ov-boss { display: flex; align-items: center; gap: 12px; height: 62px; padding: 0 8px 0 16px; border-radius: 12px; background: #121a30; border: 2px solid #7ef0e2; box-shadow: 0 0 0 2px rgba(126,240,226,.25), 0 3px 8px rgba(0,0,0,.4); flex: none; }
+.ov-raiz .ov-boss-name { font-size: 19px; font-weight: 700; white-space: nowrap; }
+.ov-raiz .ov-boss-sub { font-size: 12px; color: #b9c6e4; font-weight: 500; white-space: nowrap; }
+.ov-raiz .ov-boss-mono { width: 46px; height: 46px; border-radius: 10px; background: #22304f; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex: none; }
+.ov-raiz .ov-boss-img { width: 90%; height: 90%; object-fit: contain; }
+
+/* caza */
+.ov-raiz .ov-caza { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.ov-raiz .ov-caza-k { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #e5dcff; }
+.ov-raiz .ov-caza-v { font-size: 22px; font-weight: 700; }
+.ov-raiz .ov-caza-s { font-size: 13px; font-weight: 500; color: #f1ecff; }
+
+/* barra de edición */
+.ov-raiz .ov-toolbar { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; border-radius: 14px; background: #14102a; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 10px 30px rgba(0,0,0,.45); font-size: 13px; white-space: nowrap; }
+.ov-raiz .ov-tb-title { font-weight: 700; color: #bff7ef; }
+.ov-raiz .ov-tb-sep { width: 1px; height: 24px; background: rgba(255,255,255,.14); }
+.ov-raiz .ov-tb-chip { font-size: 13px; font-weight: 600; height: 32px; padding: 0 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,.18); background: transparent; color: #cfc8ea; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.ov-raiz .ov-tb-chip-on { background: rgba(126,240,226,.14); border-color: rgba(126,240,226,.6); color: #e9fffb; }
+.ov-raiz .ov-tb-btn { font-size: 13px; font-weight: 600; height: 32px; padding: 0 12px; border-radius: 9px; border: 0; background: rgba(255,255,255,.08); color: #efeaff; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.ov-raiz .ov-tb-btn:hover { background: rgba(255,255,255,.14); }
+.ov-raiz .ov-tb-main { background: #7ef0e2; color: #0d1f1d; }
+.ov-raiz .ov-tb-main:hover { background: #a3f6ec; }
+.ov-raiz .ov-hint { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); font-size: 12px; font-weight: 500; padding: 6px 10px; border-radius: 8px; background: rgba(18,13,38,.78); color: #e5e0f7; white-space: nowrap; }
+
+/* menú (clic derecho / elegir cuenta) */
+.ov-raiz .ov-menu { position: absolute; min-width: 220px; padding: 6px; border-radius: 12px; background: #14102a; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 12px 30px rgba(0,0,0,.5); font-size: 13px; z-index: 10; }
+.ov-raiz .ov-mi { display: flex; align-items: center; gap: 8px; width: 100%; height: 30px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: #efeaff; font-size: 13px; font-weight: 500; text-align: left; cursor: pointer; white-space: nowrap; }
+.ov-raiz .ov-mi:hover { background: rgba(255,255,255,.1); }
+.ov-raiz .ov-mi-check { width: 14px; display: inline-flex; color: #7ef0e2; flex: none; }
+.ov-raiz .ov-mi-sub { margin-left: auto; color: #c9c1e8; font-size: 12px; }
+.ov-raiz .ov-mh { padding: 6px 10px 2px; font-size: 11px; font-weight: 600; color: #8f86b3; letter-spacing: .5px; text-transform: uppercase; }
+.ov-raiz .ov-ms { height: 1px; margin: 5px 4px; background: rgba(255,255,255,.1); }
+.ov-raiz .ov-check { display: inline-flex; }
+
+/* módulo centrado (avisos): x es el centro */
+.ov-raiz .ov-mod.ov-centro { transform-origin: top center; z-index: 5; }
+.ov-raiz .ov-mod.ov-centro .ov-edit-bar { left: 50%; transform: translateX(-50%); }
+
+/* avisos de botín */
+.ov-raiz .ov-avisos { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ov-raiz .ov-aviso {
+  --ov-acento: #7ef0e2;
+  position: relative; overflow: hidden; min-width: 300px; max-width: 460px; padding: 10px 16px 14px;
+  border-radius: 14px; background: rgba(18,13,38,.92); border: 2px solid var(--ov-acento);
+  box-shadow: 0 0 0 3px rgba(20,10,40,.55), 0 0 22px -4px var(--ov-acento), 0 8px 22px rgba(0,0,0,.5);
+  cursor: pointer; animation: ov-entra .35s cubic-bezier(.2,1.4,.4,1) both;
+}
+.ov-raiz .ov-aviso-repetido { background: rgba(18,13,38,.86); }
+.ov-raiz .ov-mod-edit .ov-aviso { cursor: inherit; }
+.ov-raiz .ov-av-kicker { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 2px; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--ov-acento); }
+.ov-raiz .ov-av-hora { font-weight: 500; letter-spacing: 0; color: #a59dc8; }
+.ov-raiz .ov-av-head { display: flex; align-items: baseline; gap: 8px; }
+.ov-raiz .ov-av-title { font-size: 22px; font-weight: 700; color: #fff; }
+.ov-raiz .ov-av-title-rep { font-size: 19px; color: #e5dcff; }
+.ov-raiz .ov-av-cant { font-size: 15px; font-weight: 700; color: var(--ov-acento); }
+.ov-raiz .ov-av-text { margin-top: 3px; font-size: 15px; font-weight: 600; color: #f1ecff; }
+.ov-raiz .ov-av-ul { margin-top: 3px; display: flex; flex-direction: column; gap: 2px; }
+.ov-raiz .ov-av-li { font-size: 14.5px; font-weight: 600; color: #f1ecff; }
+.ov-raiz .ov-av-li::before { content: "•"; margin-right: 7px; color: var(--ov-acento); }
+.ov-raiz .ov-av-dot { color: #a59dc8; }
+.ov-raiz .ov-av-rar { font-weight: 700; }
+.ov-raiz .ov-av-mas { margin-top: 2px; font-size: 12.5px; font-weight: 500; color: #c9c1e8; }
+.ov-raiz .ov-av-hint { margin-top: 2px; font-size: 13px; font-weight: 500; color: #c9c1e8; }
+.ov-raiz .ov-av-time { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--ov-acento); opacity: .8; transform-origin: left; animation: ov-tiempo 12s linear both; }
+@keyframes ov-entra { from { opacity: 0; transform: translateY(-14px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes ov-tiempo { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+/* pista al pasar el ratón (data-tip): dentro de la página, nunca acepta el ratón */
+.ov-raiz .ov-tip {
+  position: fixed; z-index: 20; pointer-events: none; white-space: nowrap;
+  padding: 4px 9px; border-radius: 7px; background: rgba(14,10,32,.94); border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 6px 16px rgba(0,0,0,.45); color: #f1ecff; font-size: 12px; font-weight: 600;
+}

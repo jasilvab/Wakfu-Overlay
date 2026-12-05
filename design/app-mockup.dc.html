@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Wakfu Companion — app</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A1521}
+a{color:#35D0C6}a:hover{color:#6FE3DB}
+button{font:inherit}
+</style>
+</helmet>
+<div style="min-height: 940px; display: flex; flex-wrap: wrap; background-color: #0A1521; background-image: radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 22px 22px; color: #EEF3F7; font-family: Inter, system-ui, sans-serif">
+
+  <nav aria-label="Secciones" style="flex: 1 1 230px; max-width: 100%; box-sizing: border-box; padding: 22px 14px; background: #0D1A28; border-right: 1px solid #19304A; display: flex; flex-direction: column; gap: 4px">
+    <div style="display: flex; align-items: center; gap: 11px; padding: 2px 8px 22px">
+      <span style="width: 38px; height: 38px; border-radius: 12px; background: {{accent}}; display: flex; align-items: center; justify-content: center; color: #04211F; box-shadow: 0 6px 18px {{accentGlow}}">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"></path><path d="M13 19l6-6"></path><path d="M16 16l4 4"></path><path d="M19 21l2-2"></path></svg>
+      </span>
+      <div style="display: flex; flex-direction: column">
+        <span style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.1">Wakfu Companion</span>
+        <span style="font-size: 11.5px; color: #8FA6BB">2 cuentas · 12 huecos</span>
+      </div>
+    </div>
+    <span style="font-size: 10.5px; letter-spacing: 0.1em; color: #7590A6; padding: 0 12px 6px; text-transform: uppercase">Menú</span>
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+      <button onClick="{{n.pick}}" style="{{n.style}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"></path></svg>
+        <span style="flex-grow: 1">{{n.label}}</span>
+        <span style="{{n.badgeStyle}}">{{n.badge}}</span>
+      </button>
+    </sc-for>
+    <div style="flex-grow: 1; min-height: 28px"></div>
+    <div style="border: 1px solid #1D354E; background: #102033; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 12px">
+      <div style="display: flex; align-items: center; gap: 8px; color: #E3EBF1; font-weight: 600">
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: #3DDC84; box-shadow: 0 0 0 4px rgba(61,220,132,0.15)"></span>Leyendo wakfu.log
+      </div>
+      <div style="color: #8FA6BB; line-height: 1.5">Solo lectura: al juego no se le escribe nada. Tus notas viven en la base de datos de la app.</div>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 30px 34px 44px; display: flex; flex-direction: column; gap: 22px">
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px">
+      <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 6px">
+        <span style="display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.12em; color: {{accent}}; font-weight: 600; text-transform: uppercase"><span style="width: 8px; height: 8px; transform: rotate(45deg); border-radius: 1px; background: {{accent}}"></span>{{kicker}}</span>
+        <h1 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 34px; font-weight: 600; line-height: 1.05">{{title}}</h1>
+        <p style="margin: 0; color: #A0B4C6; font-size: 14px; max-width: 640px">{{subtitle}}</p>
+      </div>
+      <sc-if value="{{hasAction}}" hint-placeholder-val="{{true}}">
+        <button style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: none; border-radius: 12px; background: {{accent}}; color: #04211F; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: 0 6px 18px {{accentGlow}}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          {{action}}
+        </button>
+      </sc-if>
+    </header>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+      <sc-for list="{{stats}}" as="st" hint-placeholder-count="4">
+        <div style="background: #102033; border: 1px solid #1D354E; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px">
+          <span style="{{st.iconBox}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{st.icon}}"></path></svg>
+          </span>
+          <div style="display: flex; flex-direction: column; gap: 1px; min-width: 0">
+            <span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.1">{{st.v}}</span>
+            <span style="font-size: 12px; color: #8FA6BB">{{st.k}}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- ── PERSONAJES ─────────────────────────────── -->
+    <sc-if value="{{is.personajes}}" hint-placeholder-val="{{true}}">
+      <div style="display: flex; flex-direction: column; gap: 28px">
+        <sc-for list="{{accounts}}" as="acc" hint-placeholder-count="2">
+          <section style="display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; align-items: center; gap: 10px">
+              <span style="position: relative; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center"><span style="position: absolute; width: 18px; height: 18px; transform: rotate(45deg); border-radius: 3px; background: #19304A; border: 1px solid #35D0C6"></span><span style="position: relative; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 12px">{{acc.n}}</span></span>
+              <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 19px; font-weight: 600">{{acc.name}}</h2>
+              <span style="flex-grow: 1; height: 1px; background: #19304A"></span>
+              <span style="font-size: 12px; color: #8FA6BB">{{acc.count}}</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px">
+              <sc-for list="{{acc.chars}}" as="c" hint-placeholder-count="6">
+                <sc-if value="{{c.filled}}" hint-placeholder-val="{{true}}">
+                  <article style="{{c.card}}">
+                    <div style="{{c.band}}">
+                      <span style="{{c.emblem}}">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B1724" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg>
+                      </span>
+                      <div style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1; min-width: 0">
+                        <span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.1">{{c.name}}</span>
+                        <span style="font-size: 12px; color: {{c.color}}; font-weight: 600; letter-spacing: 0.04em">{{c.clsUp}}</span>
+                      </div>
+                      <div style="{{c.levelBox}}">
+                        <span style="font-size: 9.5px; letter-spacing: 0.08em; color: #C6D3DE">NV</span>
+                        <span style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 18px; line-height: 1">{{c.level}}</span>
+                      </div>
+                    </div>
+                    <div style="padding: 14px; display: flex; flex-direction: column; gap: 12px">
+                      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                        <span style="display: flex; align-items: center; gap: 5px; font-size: 11.5px; padding: 4px 9px; border-radius: 99px; background: #19304A; color: #E3EBF1">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.roleIcon}}"></path></svg>
+                          {{c.role}}
+                        </span>
+                        <span style="font-size: 11.5px; padding: 4px 9px; border-radius: 99px; border: 1px dashed #2F5070; color: #A0B4C6">Sin build objetivo</span>
+                      </div>
+                      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+                        <div style="background: #0B1724; border-radius: 10px; padding: 9px 11px; display: flex; flex-direction: column; gap: 2px">
+                          <span style="font-size: 11px; color: #8FA6BB">Último combate</span>
+                          <span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px">{{c.last}}</span>
+                          <span style="font-size: 11px; color: #8FA6BB">{{c.lastKind}}</span>
+                        </div>
+                        <div style="background: #0B1724; border-radius: 10px; padding: 9px 11px; display: flex; flex-direction: column; gap: 6px">
+                          <span style="font-size: 11px; color: #8FA6BB">Lágrimas</span>
+                          <span style="font-size: 13px; color: #E3EBF1">{{c.tears}}</span>
+                          <span style="height: 4px; border-radius: 2px; background: #19304A"><span style="{{c.tearsBar}}"></span></span>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </sc-if>
+                <sc-if value="{{c.empty}}" hint-placeholder-val="{{false}}">
+                  <button style="min-height: 196px; border: 1.5px dashed #264563; border-radius: 16px; background: rgba(255,255,255,0.015); color: #8FA6BB; font-size: 13px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+                    <span style="width: 44px; height: 44px; border-radius: 14px; border: 1.5px dashed #2F5070; display: flex; align-items: center; justify-content: center">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                    </span>
+                    Hueco libre · añadir personaje
+                  </button>
+                </sc-if>
+              </sc-for>
+            </div>
+          </section>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ── MAZMORRAS ──────────────────────────────── -->
+    <sc-if value="{{is.mazmorras}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 12px; color: #A0B4C6; align-items: center">
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 5px; border: 1px solid #2F5070"></span>Pendiente</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 5px; background: #3B6FD8"></span>Hecha</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 5px; background: {{accent}}"></span>Hecha modulada</span>
+          <span style="color: #7590A6">Clic en una casilla para cambiarla</span>
+        </div>
+        <div style="overflow-x: auto; border: 1px solid #1D354E; border-radius: 16px; background: #0E1C2C">
+          <table style="width: 100%; min-width: 820px; border-collapse: collapse; font-size: 13px">
+            <thead>
+              <tr style="color: #8FA6BB; text-align: left">
+                <th style="padding: 14px 18px; font-weight: 500">Mazmorra (jefe)</th>
+                <sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+                  <th style="padding: 14px 10px; font-weight: 500; text-align: center">{{g}}</th>
+                </sc-for>
+                <th style="padding: 14px 18px; font-weight: 500">Última vez (logs)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{dungeons}}" as="d" hint-placeholder-count="4">
+                <tr style="border-top: 1px solid #19304A">
+                  <td style="padding: 12px 18px">
+                    <span style="display: flex; align-items: center; gap: 10px">
+                      <span style="width: 34px; height: 34px; border-radius: 10px; background: #19304A; color: {{accent}}; display: flex; align-items: center; justify-content: center">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l3 2V6l5-3 5 3v5l3-2v12zM10 21v-5h4v5"></path></svg>
+                      </span>
+                      <span style="font-weight: 600">{{d.name}}</span>
+                    </span>
+                  </td>
+                  <sc-for list="{{d.cells}}" as="cell" hint-placeholder-count="4">
+                    <td style="padding: 8px 10px; text-align: center">
+                      <button onClick="{{cell.cycle}}" aria-label="{{cell.aria}}" style="{{cell.style}}">
+                        <sc-if value="{{cell.hasIcon}}" hint-placeholder-val="{{false}}">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{cell.icon}}"></path></svg>
+                        </sc-if>
+                        {{cell.text}}
+                      </button>
+                    </td>
+                  </sc-for>
+                  <td style="padding: 12px 18px; color: #A0B4C6">{{d.last}}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ── MISIONES ───────────────────────────────── -->
+    <sc-if value="{{is.misiones}}" hint-placeholder-val="{{false}}">
+      <div style="overflow-x: auto; border: 1px solid #1D354E; border-radius: 16px; background: #0E1C2C">
+        <table style="width: 100%; min-width: 820px; border-collapse: collapse; font-size: 13px">
+          <thead>
+            <tr style="color: #8FA6BB; text-align: left">
+              <th style="padding: 14px 18px; font-weight: 500">Misión / cadena</th>
+              <sc-for list="{{questChars}}" as="qc" hint-placeholder-count="6">
+                <th style="padding: 12px 6px; font-weight: 500; text-align: center">
+                  <span style="display: flex; flex-direction: column; align-items: center; gap: 5px">
+                    <span style="{{qc.emblem}}">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B1724" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{qc.icon}}"></path></svg>
+                    </span>
+                    <span style="font-size: 11px">{{qc.name}}</span>
+                  </span>
+                </th>
+              </sc-for>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{quests}}" as="q" hint-placeholder-count="4">
+              <tr style="border-top: 1px solid #19304A">
+                <td style="padding: 12px 18px; font-weight: 600">{{q.name}}</td>
+                <sc-for list="{{q.cells}}" as="qcell" hint-placeholder-count="6">
+                  <td style="padding: 8px; text-align: center">
+                    <button onClick="{{qcell.toggle}}" aria-label="{{qcell.aria}}" style="{{qcell.style}}">
+                      <sc-if value="{{qcell.done}}" hint-placeholder-val="{{false}}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>
+                      </sc-if>
+                    </button>
+                  </td>
+                </sc-for>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </sc-if>
+
+    <!-- ── BUILDS Y COMBOS ────────────────────────── -->
+    <sc-if value="{{is.builds}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{buildChars}}" as="bc" hint-placeholder-count="6">
+            <button onClick="{{bc.pick}}" style="{{bc.style}}">
+              <span style="{{bc.emblem}}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0B1724" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{bc.icon}}"></path></svg>
+              </span>
+              {{bc.name}}
+            </button>
+          </sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px">
+          <section style="background: #102033; border: 1px solid #1D354E; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+            <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 18px; font-weight: 600">Build objetivo</h2>
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #A0B4C6">Enlace a la build (de otra página)
+              <input type="url" placeholder="[URL de la build objetivo]" style="height: 44px; box-sizing: border-box; border-radius: 10px; border: 1px solid #2A4B6A; background: #0A1521; color: #EEF3F7; padding: 0 12px; font: inherit; font-size: 14px">
+            </label>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+              <sc-for list="{{targetStats}}" as="ts" hint-placeholder-count="4">
+                <div style="background: #0B1724; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px">
+                  <span style="font-size: 11px; color: #8FA6BB">{{ts.k}}</span>
+                  <span style="font-size: 14px; color: #E3EBF1">{{ts.v}}</span>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+          <section style="background: #102033; border: 1px solid #1D354E; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+            <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 18px; font-weight: 600">Rendimiento real</h2>
+            <div style="display: flex; gap: 26px; flex-wrap: wrap">
+              <div style="display: flex; flex-direction: column; gap: 2px">
+                <span style="font-family: Fredoka, sans-serif; font-size: 34px; font-weight: 600; color: {{accent}}">{{perf.avg}}</span>
+                <span style="font-size: 12px; color: #8FA6BB">daño medio por combate</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 2px">
+                <span style="font-family: Fredoka, sans-serif; font-size: 34px; font-weight: 600">{{perf.fights}}</span>
+                <span style="font-size: 12px; color: #8FA6BB">combates registrados</span>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 9px">
+              <sc-for list="{{perf.spells}}" as="sp" hint-placeholder-count="4">
+                <div style="display: flex; flex-direction: column; gap: 5px">
+                  <div style="display: flex; font-size: 13px"><span style="flex-grow: 1; color: #E3EBF1">{{sp.name}}</span><span style="font-family: Fredoka, sans-serif; font-weight: 500">{{sp.value}}</span></div>
+                  <div style="height: 6px; border-radius: 3px; background: #19304A"><div style="{{sp.bar}}"></div></div>
+                </div>
+              </sc-for>
+            </div>
+            <span style="font-size: 12px; color: #8FA6BB">{{perf.note}}</span>
+          </section>
+          <section style="background: #102033; border: 1px solid #1D354E; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+            <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 18px; font-weight: 600">Combos</h2>
+            <sc-for list="{{combos}}" as="cb" hint-placeholder-count="2">
+              <div style="display: flex; flex-direction: column; gap: 9px; padding: 12px; border-radius: 12px; background: #0B1724">
+                <span style="font-size: 12px; color: #8FA6BB">{{cb.title}}</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+                  <sc-for list="{{cb.steps}}" as="stp" hint-placeholder-count="4">
+                    <span style="display: flex; align-items: center; gap: 6px">
+                      <span style="font-size: 12px; padding: 5px 10px; border-radius: 8px; background: #19304A; color: #EEF3F7">{{stp.name}}</span>
+                      <sc-if value="{{stp.more}}" hint-placeholder-val="{{true}}">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5E7890" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+                      </sc-if>
+                    </span>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+            <button style="min-height: 44px; border: 1.5px dashed #2A4B6A; border-radius: 12px; background: transparent; color: #C6D3DE; cursor: pointer; font-size: 13px">Guardar un combo nuevo</button>
+          </section>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ── COMBATES ───────────────────────────────── -->
+    <sc-if value="{{is.combates}}" hint-placeholder-val="{{false}}">
+      <div style="overflow-x: auto; border: 1px solid #1D354E; border-radius: 16px; background: #0E1C2C">
+        <table style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 13px">
+          <thead>
+            <tr style="color: #8FA6BB; text-align: left">
+              <th style="padding: 14px 18px; font-weight: 500">#</th>
+              <th style="padding: 14px 10px; font-weight: 500">Hora</th>
+              <th style="padding: 14px 10px; font-weight: 500">Duración</th>
+              <th style="padding: 14px 10px; font-weight: 500">Grupo</th>
+              <th style="padding: 14px 10px; font-weight: 500; text-align: right">Daño total</th>
+              <th style="padding: 14px 18px; font-weight: 500">Más daño</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{fights}}" as="f" hint-placeholder-count="8">
+              <tr style="border-top: 1px solid #19304A">
+                <td style="padding: 12px 18px; color: #8FA6BB; font-family: Fredoka, sans-serif">{{f.n}}</td>
+                <td style="padding: 12px 10px">{{f.time}}</td>
+                <td style="padding: 12px 10px">{{f.dur}}</td>
+                <td style="padding: 12px 10px"><span style="font-size: 12px; padding: 4px 9px; border-radius: 99px; background: #19304A">{{f.group}}</span></td>
+                <td style="padding: 12px 10px; text-align: right; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px">{{f.total}}</td>
+                <td style="padding: 10px 18px">
+                  <span style="display: flex; align-items: center; gap: 8px">
+                    <span style="{{f.emblem}}">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0B1724" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{f.icon}}"></path></svg>
+                    </span>
+                    {{f.top}} <span style="color: #8FA6BB">· {{f.topV}}</span>
+                  </span>
+                </td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </sc-if>
+
+    <!-- ── GRUPOS Y AMIGOS ────────────────────────── -->
+    <sc-if value="{{is.grupos}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 24px">
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px">
+          <sc-for list="{{teams}}" as="tm" hint-placeholder-count="3">
+            <article style="background: #102033; border: 1px solid #1D354E; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 18px; font-weight: 600; flex-grow: 1">{{tm.name}}</h2><span style="font-size: 12px; color: #8FA6BB">{{tm.size}}</span></div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                <sc-for list="{{tm.members}}" as="mb" hint-placeholder-count="3">
+                  <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; padding: 4px 10px 4px 4px; border-radius: 99px; background: #19304A">
+                    <span style="{{mb.emblem}}">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0B1724" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{mb.icon}}"></path></svg>
+                    </span>
+                    {{mb.name}}
+                  </span>
+                </sc-for>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+        <section style="display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 600">Jugadores que aparecen en tus logs</h2>
+          <p style="margin: 0; font-size: 13px; color: #A0B4C6">Detectados al subir de nivel en tus combates. Márcalos como amigos para usarlos en grupos y mazmorras.</p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px">
+            <sc-for list="{{friends}}" as="fr" hint-placeholder-count="4">
+              <div style="display: flex; align-items: center; gap: 12px; background: #102033; border: 1px solid #1D354E; border-radius: 14px; padding: 12px 14px">
+                <span style="width: 38px; height: 38px; border-radius: 50%; background: #19304A; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 16px; color: #E3EBF1">{{fr.initial}}</span>
+                <div style="display: flex; flex-direction: column; flex-grow: 1"><span style="font-weight: 600; font-size: 14px">{{fr.name}}</span><span style="font-size: 12px; color: #8FA6BB">Nv. {{fr.level}}</span></div>
+                <button onClick="{{fr.toggle}}" style="{{fr.style}}">{{fr.label}}</button>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#35D0C6","options":["#35D0C6","#F2B544","#7C9CF5"]},"$preview":{"width":1360,"height":940}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      view: 'personajes',
+      dungeon: { 'Eskualo Real|Cuenta 1': 1, 'Don Kangwejus|Con amigos': 1 },
+      quest: {},
+      buildChar: 'Logolidas',
+      friends: { Popeye: true },
+    };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#35D0C6';
+    const s = this.state;
+    const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; };
+    const fmt = (n) => n.toLocaleString('es-ES').replace(/,/g, '.');
+
+    // Emblemas originales por clase (trazos SVG 24×24)
+    const CLS = {
+      Ocra: { c: '#6CC27A', d: 'M6 3c6 3 6 15 0 18M6 3v18M6 12h14M16 8.5l4 3.5-4 3.5' },
+      Sram: { c: '#A48FE0', d: 'M12 3a7 7 0 0 0-7 7c0 2.6 1.4 4.2 3 5.2V19h8v-3.8c1.6-1 3-2.6 3-5.2a7 7 0 0 0-7-7zM9.5 10.5h.01M14.5 10.5h.01M10.5 19v2M13.5 19v2' },
+      Tymador: { c: '#D39A62', d: 'M10 21a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM14.5 8.5l3-3M17.5 3.5v2M20.5 5.5h-2M19.8 3.2l-1.3 1.3' },
+      Feca: { c: '#E3BE45', d: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8v8M8 12h8' },
+      Aniripsa: { c: '#F07FB5', d: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10zM12 10v5M9.5 12.5h5' },
+      'Zurcarák': { c: '#F0974A', d: 'M5 5h14v14H5zM9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01' },
+    };
+    const ROLE = {
+      'DPS distancia': 'M6 3c6 3 6 15 0 18M6 12h14', 'DPS melé': 'M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6',
+      Tanque: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', Curas: 'M12 5v14M5 12h14', Apoyo: 'M12 3l2.6 5.6 6 .7-4.5 4 1.3 6L12 16.2 6.6 19.3l1.3-6-4.5-4 6-.7z',
+    };
+    const emblemStyle = (cls, size, radius) => 'width: ' + size + 'px; height: ' + size + 'px; border-radius: ' + radius + 'px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: ' + CLS[cls].c;
+
+    const chars = [
+      { acc: 0, name: 'Logolidas', cls: 'Ocra', level: 131, role: 'DPS distancia', last: '21.144', lastKind: 'daño · hoy 03:19' },
+      { acc: 0, name: 'Slumrike-Tyma', cls: 'Tymador', level: 120, role: 'DPS melé', last: '1.320', lastKind: 'daño · hoy 03:19' },
+      { acc: 0, name: 'Whereiswally', cls: 'Sram', level: 118, role: 'DPS melé', last: '2.125', lastKind: 'recibido · hoy 03:19' },
+      { acc: 1, name: 'Slumtank', cls: 'Feca', level: 108, role: 'Tanque', last: '1.310', lastKind: 'recibido · hoy 01:13' },
+      { acc: 1, name: 'Silvass', cls: 'Aniripsa', level: 111, role: 'Curas', last: '669', lastKind: 'curas · hoy 01:13' },
+      { acc: 1, name: 'Slumaddict', cls: 'Zurcarák', level: 111, role: 'Apoyo', last: '845', lastKind: 'daño · hoy 01:13' },
+    ];
+
+    const NAV_ICONS = {
+      combates: 'M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M9.5 17.5L21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4',
+      personajes: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
+      builds: 'M12 2l9 5-9 5-9-5zM3 12l9 5 9-5M3 17l9 5 9-5',
+      mazmorras: 'M4 21V9l3 2V6l5-3 5 3v5l3-2v12zM10 21v-5h4v5',
+      misiones: 'M8 3h11v15a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2h11v2a3 3 0 0 0 3 3M8 3a3 3 0 0 0-3 3v10M11 8h5M11 12h5',
+      grupos: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM20 8v6M23 11h-6',
+    };
+    const views = [
+      ['combates', 'Combates', '9'], ['personajes', 'Personajes', '6/12'], ['builds', 'Builds y combos', ''],
+      ['mazmorras', 'Mazmorras', ''], ['misiones', 'Misiones', ''], ['grupos', 'Grupos y amigos', ''],
+    ];
+    const nav = views.map(([k, l, b]) => {
+      const on = s.view === k;
+      return {
+        label: l, badge: b, icon: NAV_ICONS[k],
+        pick: () => this.setState({ view: k }),
+        style: 'display: flex; align-items: center; gap: 11px; min-height: 44px; padding: 0 12px; border: none; border-radius: 12px; cursor: pointer; text-align: left; font-size: 14px; ' +
+          (on ? 'background: ' + rgba(accent, 0.14) + '; color: #FFFFFF; font-weight: 600; box-shadow: inset 0 0 0 1px ' + rgba(accent, 0.35) : 'background: transparent; color: #A9BCCD'),
+        badgeStyle: b ? 'font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 99px; ' + (on ? 'background: ' + accent + '; color: #04211F' : 'background: #19304A; color: #A9BCCD') : 'display: none',
+      };
+    });
+    const is = {}; views.forEach(([k]) => { is[k] = s.view === k; });
+
+    const doneQuest = (name) => s.quest['0|' + name] ? 1 : 0;
+    const accounts = [0, 1].map((a) => {
+      const own = chars.filter((c) => c.acc === a).map((c) => {
+        const k = CLS[c.cls];
+        const t = doneQuest(c.name);
+        return {
+          ...c, filled: true, empty: false, icon: k.d, color: k.c, clsUp: c.cls.toUpperCase(), roleIcon: ROLE[c.role],
+          tears: t ? 'Completada' : 'Pendiente',
+          tearsBar: 'display: block; height: 100%; border-radius: 2px; width: ' + (t ? 100 : 0) + '%; background: #3DDC84',
+          card: 'background: #102033; border: 1px solid ' + rgba(k.c, 0.22) + '; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 26px rgba(0,0,0,0.25)',
+          band: 'display: flex; align-items: center; gap: 12px; padding: 14px; background: ' + rgba(k.c, 0.12) + '; border-bottom: 1px solid ' + rgba(k.c, 0.2),
+          emblem: emblemStyle(c.cls, 50, 15) + '; box-shadow: 0 0 0 4px ' + rgba(k.c, 0.2) + ', 0 8px 18px ' + rgba(k.c, 0.25),
+          levelBox: 'display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 9px; border-radius: 10px; background: rgba(0,0,0,0.3); border: 1px solid ' + rgba(k.c, 0.3),
+        };
+      });
+      while (own.length < 6) own.push({ filled: false, empty: true });
+      return { n: a + 1, name: 'Cuenta ' + (a + 1), count: '3 de 6 personajes registrados', chars: own };
+    });
+
+    const groups = ['Cuenta 1', 'Cuenta 2', 'Las 2 cuentas', 'Con amigos'];
+    const dungeonRows = [['Eskualo Real', 'hoy 03:20 · Cuenta 1'], ['Don Kangwejus', 'hoy 00:48 · con Popeye'], ['Bilby Queen', 'ayer 21:38'], ['[Mazmorra]', '—']];
+    const ICON_CHECK = 'M5 12l5 5L20 7';
+    const ICON_STAR = 'M12 3l2.6 5.6 6 .7-4.5 4 1.3 6L12 16.2 6.6 19.3l1.3-6-4.5-4 6-.7z';
+    let moduladas = 0, hechas = 0;
+    const dungeons = dungeonRows.map(([name, last]) => ({
+      name, last,
+      cells: groups.map((g) => {
+        const key = name + '|' + g;
+        const v = s.dungeon[key] || 0;
+        if (v === 2) moduladas++; if (v >= 1) hechas++;
+        return {
+          text: v === 2 ? 'Modulada' : v === 1 ? 'Hecha' : '—', hasIcon: v > 0, icon: v === 2 ? ICON_STAR : ICON_CHECK,
+          aria: name + ', ' + g + ': ' + (v === 2 ? 'hecha modulada' : v === 1 ? 'hecha' : 'pendiente'),
+          cycle: () => this.setState({ dungeon: { ...s.dungeon, [key]: (v + 1) % 3 } }),
+          style: 'display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 104px; min-height: 38px; border-radius: 10px; cursor: pointer; font-size: 12px; font-weight: 600; ' +
+            (v === 2 ? 'border: none; background: ' + accent + '; color: #04211F; box-shadow: 0 4px 12px ' + rgba(accent, 0.3) : v === 1 ? 'border: none; background: #3B6FD8; color: #FFFFFF' : 'border: 1px solid #2A4B6A; background: transparent; color: #5E7890'),
+        };
+      }),
+    }));
+
+    const questChars = chars.map((c) => ({ name: c.name, icon: CLS[c.cls].d, emblem: emblemStyle(c.cls, 26, 8) }));
+    let questsDone = 0;
+    const quests = ['Lágrimas', '[Misión]', '[Misión]', '[Misión]'].map((q, qi) => ({
+      name: q,
+      cells: chars.map((c) => {
+        const key = qi + '|' + c.name;
+        const done = !!s.quest[key];
+        if (done) questsDone++;
+        return {
+          done, aria: q + ' — ' + c.name + (done ? ': completada' : ': pendiente'),
+          toggle: () => this.setState({ quest: { ...s.quest, [key]: !done } }),
+          style: 'width: 38px; height: 38px; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; ' + (done ? 'border: none; background: #3DDC84; color: #0E1A12; box-shadow: 0 4px 12px rgba(61,220,132,0.3)' : 'border: 1px solid #2A4B6A; background: transparent; color: transparent'),
+        };
+      }),
+    }));
+
+    const buildChars = chars.map((c) => {
+      const on = s.buildChar === c.name;
+      return {
+        name: c.name, icon: CLS[c.cls].d, emblem: emblemStyle(c.cls, 24, 7),
+        pick: () => this.setState({ buildChar: c.name }),
+        style: 'display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 8px; border-radius: 12px; cursor: pointer; font-size: 13px; ' + (on ? 'border: 1px solid ' + CLS[c.cls].c + '; background: ' + rgba(CLS[c.cls].c, 0.14) + '; color: #FFFFFF; font-weight: 600' : 'border: 1px solid #22405C; background: #102033; color: #C6D3DE'),
+      };
+    });
+    const perfData = {
+      Logolidas: { avg: '11.948', fights: '8', spells: [['Flecha Explosiva', 4458], ['Flecha Estática', 4383], ['Tiro Preciso', 2743], ['Segundo rebote', 2426]], note: 'Hechizos con más daño en el último combate (hoy 03:19).' },
+      'Slumrike-Tyma': { avg: '1.975', fights: '8', spells: [['Primer rebote', 991], ['Ejecución', 329]], note: 'Hechizos con más daño en el último combate (hoy 03:19).' },
+    };
+    const pd = perfData[s.buildChar] || { avg: '—', fights: '—', spells: [], note: 'Se calculará a medida que se registren combates de este personaje.' };
+    const ch = chars.find((c) => c.name === s.buildChar) || chars[0];
+    const maxSp = pd.spells.length ? pd.spells[0][1] : 1;
+    const perf = {
+      avg: pd.avg, fights: pd.fights, note: pd.note,
+      spells: pd.spells.map(([n, v]) => ({ name: n, value: fmt(v), bar: 'height: 6px; border-radius: 3px; background: ' + CLS[ch.cls].c + '; width: ' + (100 * v / maxSp) + '%' })),
+    };
+    const targetStats = [
+      { k: 'Nivel', v: String(ch.level) }, { k: 'Rol', v: ch.role },
+      { k: 'Dominio objetivo', v: '[valor de la build]' }, { k: 'Crítico objetivo', v: '[valor de la build]' },
+    ];
+    const steps = (arr) => arr.map((n, i) => ({ name: n, more: i < arr.length - 1 }));
+    const combos = s.buildChar === 'Logolidas'
+      ? [
+          { title: 'Turno 1 del último combate (detectado en el log)', steps: steps(['Flecha Atravesadora', 'Voltereta', 'Baliza de Destrucción', 'Flecha Explosiva', 'Voltereta', 'Flecha Luminosa']) },
+          { title: 'Turno 2 del último combate (detectado en el log)', steps: steps(['Tiro Preciso', 'Flecha Estática', 'Baliza de Contacto', 'Flecha Explosiva']) },
+        ]
+      : [{ title: 'Sin combos guardados todavía', steps: steps(['[hechizo]', '[hechizo]', '[hechizo]']) }];
+
+    const fights = [
+      [9, '03:19', '1:48', 'Cuenta 1', 23853, 'Logolidas', 21144], [8, '03:16', '1:36', 'Cuenta 1', 20010, 'Logolidas', 16134],
+      [7, '03:14', '1:07', 'Cuenta 1', 11401, 'Logolidas', 8615], [6, '01:23', '2:22', 'Las 2 cuentas', 16648, 'Logolidas', 11234],
+      [5, '01:13', '2:47', 'Las 2 cuentas', 10604, 'Logolidas', 8155], [4, '01:07', '1:08', 'Las 2 cuentas', 8086, 'Logolidas', 6342],
+      [3, '00:59', '1:30', 'Las 2 cuentas', 13008, 'Logolidas', 10831], [2, '00:55', '2:48', 'Las 2 cuentas', 15389, 'Logolidas', 13127],
+    ].map(([n, time, dur, group, total, top, topV]) => ({ n, time, dur, group, total: fmt(total), top, topV: fmt(topV), icon: CLS.Ocra.d, emblem: emblemStyle('Ocra', 22, 7) }));
+
+    const member = (name) => { const c = chars.find((x) => x.name === name); return { name, icon: CLS[c.cls].d, emblem: emblemStyle(c.cls, 20, 99) }; };
+    const teams = [
+      { name: 'Cuenta 1', size: '3 personajes', members: ['Logolidas', 'Slumrike-Tyma', 'Whereiswally'].map(member) },
+      { name: 'Cuenta 2', size: '3 personajes', members: ['Slumtank', 'Silvass', 'Slumaddict'].map(member) },
+      { name: 'Las 2 cuentas', size: '6 personajes', members: chars.map((c) => member(c.name)) },
+    ];
+    const friendRows = [['Popeye', 52], ['Gomezs', 124], ['Franklinbello', 124], ['Phaeles', 80]];
+    let nFriends = 0;
+    const friends = friendRows.map(([name, level]) => {
+      const on = !!s.friends[name];
+      if (on) nFriends++;
+      return {
+        name, level, initial: name[0], label: on ? 'Amigo' : 'Añadir',
+        toggle: () => this.setState({ friends: { ...s.friends, [name]: !on } }),
+        style: 'min-height: 36px; padding: 0 14px; border-radius: 10px; cursor: pointer; font-size: 12px; font-weight: 600; ' + (on ? 'border: none; background: rgba(61,220,132,0.14); color: #3DDC84' : 'border: 1px solid #2A4B6A; background: transparent; color: #EEF3F7'),
+      };
+    });
+
+    const I = {
+      users: NAV_ICONS.personajes, level: 'M12 3l2.6 5.6 6 .7-4.5 4 1.3 6L12 16.2 6.6 19.3l1.3-6-4.5-4 6-.7z', swords: NAV_ICONS.combates,
+      castle: NAV_ICONS.mazmorras, scroll: NAV_ICONS.misiones, layers: NAV_ICONS.builds, clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 3', heart: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
+    };
+    const tile = (icon, color, k, v) => ({ icon, k, v, iconBox: 'width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: ' + rgba(color, 0.14) + '; color: ' + color });
+    const statsByView = {
+      personajes: [tile(I.users, accent, 'personajes registrados', '6 / 12'), tile(I.level, '#6CC27A', 'nivel más alto · Logolidas', '131'), tile(I.swords, '#7C9CF5', 'combates leídos hoy', '9'), tile(I.scroll, '#3DDC84', 'Lágrimas completadas', questsDone + ' / 6')],
+      mazmorras: [tile(I.castle, accent, 'casillas hechas', String(hechas)), tile(I.level, accent, 'moduladas', String(moduladas)), tile(I.users, '#7C9CF5', 'grupos', '4'), tile(I.clock, '#8FA6BB', 'última mazmorra', 'hoy 03:20')],
+      misiones: [tile(I.scroll, '#3DDC84', 'marcas completadas', questsDone + ' / 24'), tile(I.users, accent, 'personajes', '6'), tile(I.level, '#F07FB5', 'cadena principal', 'Lágrimas')],
+      builds: [tile(I.layers, accent, 'builds enlazadas', '0 / 6'), tile(I.swords, '#6CC27A', 'mejor daño medio', '11.948'), tile(I.level, '#7C9CF5', 'combos detectados', '2')],
+      combates: [tile(I.swords, accent, 'combates hoy', '9'), tile(I.level, '#6CC27A', 'mayor daño total', '23.853'), tile(I.clock, '#7C9CF5', 'duración media', '1:52'), tile(I.users, '#A48FE0', 'MVP más frecuente', 'Logolidas')],
+      grupos: [tile(I.users, accent, 'grupos', '3'), tile(I.heart, '#F07FB5', 'amigos', String(nFriends)), tile(I.swords, '#7C9CF5', 'jugadores en tus logs', '4')],
+    };
+    const meta = {
+      combates: ['Historial', 'Combates', 'Leídos de wakfu.log. Abre uno para ver el medidor completo, igual que en el overlay.', ''],
+      personajes: ['Tu roster', 'Personajes', '2 cuentas, 6 personajes cada una. Nivel y combates salen de los logs; rol, build y misiones los pones tú.', 'Añadir personaje'],
+      builds: ['Comparar', 'Builds y combos', 'La build objetivo de otra página frente a lo que de verdad haces en combate.', 'Nueva build'],
+      mazmorras: ['Registro', 'Mazmorras', 'Qué mazmorra hiciste con qué grupo, y si fue modulada.', 'Añadir mazmorra'],
+      misiones: ['Progreso', 'Misiones', 'Seguimiento por personaje de cadenas como Lágrimas.', 'Añadir misión'],
+      grupos: ['Social', 'Grupos y amigos', 'Equipos con los que juegas y amigos frecuentes.', 'Nuevo grupo'],
+    };
+    const m = meta[s.view];
+    return {
+      accent, accentGlow: rgba(accent, 0.3), nav, is, kicker: m[0], title: m[1], subtitle: m[2], action: m[3], hasAction: !!m[3],
+      stats: statsByView[s.view], accounts, groups, dungeons, questChars, quests, buildChars, perf, targetStats, combos, fights, teams, friends,
+    };
+  }
+}
+</script>
+</body>
+</html>

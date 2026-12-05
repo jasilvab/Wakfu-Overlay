@@ -1,0 +1,9 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Wakfu Companion",
+  "version": "0.3.0",
+  "identifier": "com.slumrike.wakfu-companion",
+  "build": { "frontendDist": "../ui/dist" },
+  "app": { "withGlobalTauri": true, "windows": [], "security": { "csp": null } },
+  "bundle": { "active": false, "icon": ["icons/icon.png"] }
+}

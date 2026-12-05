@@ -1,0 +1,9 @@
+/* Letras locales (assets/fonts, servidas por el back en wo://localhost/fonts/; en Windows sería
+   http://wo.localhost/fonts/). La app no carga nada de internet. */
+@font-face { font-family: "Fredoka"; font-weight: 500; src: url("wo://localhost/fonts/Fredoka-500.ttf") format("truetype"); }
+@font-face { font-family: "Fredoka"; font-weight: 600; src: url("wo://localhost/fonts/Fredoka-600.ttf") format("truetype"); }
+@font-face { font-family: "Fredoka"; font-weight: 700; src: url("wo://localhost/fonts/Fredoka-700.ttf") format("truetype"); }
+@font-face { font-family: "Nunito Sans"; font-weight: 400; src: url("wo://localhost/fonts/NunitoSans-400.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-weight: 600; src: url("wo://localhost/fonts/NunitoSans-600.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-weight: 700; src: url("wo://localhost/fonts/NunitoSans-700.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-weight: 800; src: url("wo://localhost/fonts/NunitoSans-800.woff2") format("woff2"); }

@@ -1,0 +1,3 @@
+{"r-vieja": {"groupId": "g-1", "date": "2026-10-01", "dungeonId": "d-x", "mode": "normal", "stasis": 3, "steles": 1, "result": "derrota", "notes": ""},
+ "r-nueva": {"chars": ["c-logo"], "friends": ["fr-a"], "date": "2026-11-11", "dungeonId": "", "mode": "modulado", "stasis": null, "steles": 0, "result": "victoria",
+             "missions": [{"type": "modulox", "bracket": 3, "chars": ["c-logo"]}, {"type": "lagrimas", "tears": 22}, {"type": "quest", "questId": "q-1"}, {"type": "farmeo"}], "notes": ""}}

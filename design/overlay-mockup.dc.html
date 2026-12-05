@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Overlay de combate</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#35D0C6}a:hover{color:#6FE3DB}
+button{font:inherit}
+</style>
+</helmet>
+<div style="width: 400px; height: 520px; box-sizing: border-box; padding: 22px 20px; background-color: #1D2A26; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 16px); font-family: Inter, system-ui, sans-serif; color: #F1F5F8; display: flex; flex-direction: column; gap: 8px">
+  <span style="font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #B9C8C2">Sobre la ventana del juego</span>
+
+  <div style="position: relative; width: 340px; background: rgba(9,19,30,0.95); border: 1px solid #2B4B63; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,0.5), 0 14px 34px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(53,208,198,0.07); overflow: hidden">
+
+    <div style="display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 8px 0 12px; background: #10223A; border-bottom: 1px solid #23415A">
+      <span style="width: 15px; height: 15px; transform: rotate(45deg); border-radius: 3px; background: {{accent}}; box-shadow: 0 0 10px {{accentGlow}}"></span>
+      <span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 0.01em">{{modeTitle}}</span>
+      <span style="font-size: 12px; color: #8FA6BB; flex-grow: 1">Combate 9 · Eskualos</span>
+      <button aria-label="Combate anterior" style="width: 26px; height: 26px; border: none; border-radius: 6px; background: transparent; color: #9DB3C6; cursor: pointer; display: flex; align-items: center; justify-content: center">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+      </button>
+      <button aria-label="Combate siguiente" style="width: 26px; height: 26px; border: none; border-radius: 6px; background: transparent; color: #4E6880; cursor: pointer; display: flex; align-items: center; justify-content: center">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+      </button>
+    </div>
+
+    <div role="tablist" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #0C1B2C; border-bottom: 1px solid #1B3348">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <button role="tab" onClick="{{t.pick}}" aria-label="{{t.label}}" style="{{t.style}}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+          <span style="font-size: 11.5px">{{t.label}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 3px; padding: 6px">
+      <sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+        <div style="padding: 30px 8px; text-align: center; color: #8FA6BB; font-size: 12.5px">Nadie curó en este combate</div>
+      </sc-if>
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column">
+          <button onClick="{{r.toggle}}" style="position: relative; height: 30px; padding: 0; border: none; border-radius: 5px; background: #13263B; cursor: pointer; overflow: hidden; color: #FFFFFF; text-align: left">
+            <span style="{{r.bar}}"></span>
+            <span style="position: relative; display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 9px 0 6px; text-shadow: 0 1px 2px rgba(0,0,0,0.7)">
+              <span style="width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+                <span style="position: absolute; width: 14px; height: 14px; transform: rotate(45deg); border-radius: 2px; background: rgba(4,12,22,0.6); border: 1px solid rgba(255,255,255,0.35)"></span>
+                <span style="position: relative; font-size: 10px; font-weight: 700">{{r.rank}}</span>
+              </span>
+              <span style="{{r.emblem}}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg>
+              </span>
+              <span style="font-weight: 600; font-size: 13px; flex-grow: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span>
+              <span style="font-weight: 700; font-size: 13px">{{r.value}}</span>
+              <span style="font-size: 11.5px; color: rgba(255,255,255,0.8); width: 50px; text-align: right">({{r.pct}})</span>
+            </span>
+          </button>
+          <sc-if value="{{r.open}}" hint-placeholder-val="{{false}}">
+            <div style="{{r.panel}}">
+              <div style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #CFE0EC; padding-bottom: 6px; margin-bottom: 4px; border-bottom: 1px solid #1B3348">
+                <span style="color: {{accent}}; font-weight: 700; font-size: 13px">{{r.perTurn}}</span>
+                <span style="color: #8FA6BB">por turno · {{r.turns}}</span>
+              </div>
+              <sc-for list="{{r.spells}}" as="s" hint-placeholder-count="5">
+                <div style="display: flex; align-items: center; gap: 7px; height: 21px; font-size: 11.5px">
+                  <span style="{{s.dot}}"></span>
+                  <span style="color: #D5E1EA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-grow: 1">{{s.name}}</span>
+                  <sc-if value="{{s.crit}}" hint-placeholder-val="{{false}}">
+                    <span style="font-size: 9px; font-weight: 700; letter-spacing: 0.04em; padding: 1px 5px; border-radius: 3px; background: rgba(242,181,68,0.16); color: #F2B544">CRÍT</span>
+                  </sc-if>
+                  <span style="color: #6F889E; width: 44px; text-align: right">{{s.hits}}</span>
+                  <span style="font-weight: 600; color: #F1F5F8; width: 44px; text-align: right">{{s.value}}</span>
+                  <span style="color: #8FA6BB; width: 32px; text-align: right">{{s.pct}}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 12px; background: #0C1B2C; border-top: 1px solid #1B3348; font-size: 10.5px; color: #6F889E">
+      <span style="width: 6px; height: 6px; transform: rotate(45deg); background: #3DDC84"></span>
+      <span style="flex-grow: 1">Solo lectura · wakfu.log</span>
+      <span>Clic en un nombre para el detalle</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#35D0C6","options":["#35D0C6","#F2B544","#7C9CF5"]},"$preview":{"width":400,"height":520}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'dano', open: { Logolidas: true } };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#35D0C6';
+    const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; };
+    const EL = { fuego: '#F06A3C', agua: '#4AA8F0', tierra: '#8BB94A', aire: '#B28CF0', luz: '#F2D24C', neutral: '#A0A4AB' };
+    const CLS = {
+      Ocra: { c: '#4FA85E', d: 'M6 3c6 3 6 15 0 18M6 3v18M6 12h14M16 8.5l4 3.5-4 3.5' },
+      Sram: { c: '#7E68C9', d: 'M12 3a7 7 0 0 0-7 7c0 2.6 1.4 4.2 3 5.2V19h8v-3.8c1.6-1 3-2.6 3-5.2a7 7 0 0 0-7-7zM9.5 10.5h.01M14.5 10.5h.01' },
+      Tymador: { c: '#B5793F', d: 'M10 21a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM14.5 8.5l3-3M17.5 3.5v2M20.5 5.5h-2' },
+    };
+    const data = {
+      dano: { title: 'Daño', rows: [
+        { name: 'Logolidas', cls: 'Ocra', v: 21144, turns: 2, spells: [
+          ['Flecha Explosiva', 4458, 'fuego', 3, true], ['Flecha Estática', 4383, 'aire', 2, true],
+          ['Tiro Preciso', 2743, 'fuego', 1, false], ['Segundo rebote', 2426, 'tierra', 1, false],
+          ['Baliza de Destrucción', 2384, 'fuego', 3, false], ['Primer rebote', 2107, 'tierra', 1, false],
+          ['Flecha Atravesadora', 1340, 'tierra', 1, true] ] },
+        { name: 'Whereiswally', cls: 'Sram', v: 1389, turns: 1, spells: [['Ataque Mortal', 920, 'aire', 1, false], ['Estratagema', 469, 'aire', 1, false]] },
+        { name: 'Slumrike-Tyma', cls: 'Tymador', v: 1320, turns: 1, spells: [['Primer rebote', 991, 'tierra', 1, false], ['Ejecución', 329, 'aire', 1, false]] } ] },
+      curas: { title: 'Curas', rows: [] },
+      armadura: { title: 'Armadura', rows: [
+        { name: 'Slumrike-Tyma', cls: 'Tymador', v: 403, turns: 1, spells: [['Maestro Tymador', 403, 'neutral', 1, false]] } ] },
+      tanqueo: { title: 'Tanqueo', rows: [
+        { name: 'Whereiswally', cls: 'Sram', v: 2125, turns: 1, spells: [['PdV perdidos', 2125, 'aire', 4, false]] } ] },
+    };
+    const tabsDef = [
+      ['dano', 'Daño', 'M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4'],
+      ['curas', 'Curas', 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z'],
+      ['armadura', 'Armadura', 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'],
+      ['tanqueo', 'Tanqueo', 'M4 21V8l8-5 8 5v13M9 21v-6h6v6'],
+    ];
+    const fmt = (n) => n.toLocaleString('es-ES').replace(/,/g, '.');
+    const cur = data[this.state.tab];
+    const top = cur.rows.length ? cur.rows[0].v : 1;
+    const sum = cur.rows.reduce((a, r) => a + r.v, 0) || 1;
+    const tabs = tabsDef.map(([k, l, icon]) => {
+      const on = this.state.tab === k;
+      return {
+        label: l, icon, pick: () => this.setState({ tab: k }),
+        style: 'display: flex; align-items: center; justify-content: center; gap: 5px; height: 34px; border: none; cursor: pointer; background: ' + (on ? rgba(accent, 0.1) : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#7F98AE') + '; font-weight: ' + (on ? '600' : '500') + '; box-shadow: inset 0 -2px 0 ' + (on ? accent : 'transparent'),
+      };
+    });
+    const rows = cur.rows.map((r, i) => {
+      const k = CLS[r.cls];
+      const open = !!this.state.open[r.name];
+      return {
+        rank: i + 1, name: r.name, icon: k.d, value: fmt(r.v),
+        pct: (100 * r.v / sum).toFixed(1).replace('.', ',') + '%', open,
+        perTurn: fmt(Math.round(r.v / r.turns)), turns: r.turns + (r.turns === 1 ? ' turno' : ' turnos'),
+        toggle: () => this.setState({ open: { ...this.state.open, [r.name]: !open } }),
+        bar: 'position: absolute; left: 0; top: 0; bottom: 0; width: ' + Math.max(3, 100 * r.v / top) + '%; background: ' + k.c + '; box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -2px 0 rgba(0,0,0,0.18)',
+        emblem: 'width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: rgba(4,12,22,0.55); color: #FFFFFF',
+        panel: 'margin: 2px 0 4px 10px; padding: 7px 9px 6px; border-left: 2px solid ' + k.c + '; background: #0D1D2F; border-radius: 0 6px 6px 0',
+        spells: r.spells.map(([n, v, e, hits, crit]) => ({
+          name: n, crit, value: fmt(v), pct: Math.round(100 * v / (r.v || 1)) + '%', hits: hits + (hits === 1 ? ' golpe' : ' golpes'),
+          dot: 'width: 7px; height: 7px; transform: rotate(45deg); border-radius: 1px; flex-shrink: 0; margin: 0 2px; background: ' + EL[e],
+        })),
+      };
+    });
+    return { accent, accentGlow: rgba(accent, 0.6), modeTitle: cur.title, tabs, rows, empty: rows.length === 0 };
+  }
+}
+</script>
+</body>
+</html>
