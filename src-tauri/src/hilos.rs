@@ -16,6 +16,7 @@ use wakfu_botin::Detector;
 use wakfu_modelo::builds::Build;
 
 use crate::estado::Estado;
+use crate::primer_plano::Vigia;
 use crate::ventanas::juego;
 use crate::ventanas::overlay::OVERLAY;
 
@@ -25,6 +26,14 @@ pub fn ahora_ms() -> u64 {
 
 /// Margen tras tocar el overlay en el que una pérdida de foco de Wakfu se atribuye al overlay.
 const MARGEN_TOQUE_MS: u64 = 1500;
+
+/// Cada cuántas lecturas (× 250 ms) se vuelve a subir el overlay mientras se juega, por si al hacer
+/// clic en el juego este se puso por encima.
+const SUBIR_CADA: u32 = 4;
+
+/// Con el ratón quieto encima del overlay se sigue en el juego hasta este tiempo sin eventos (por si
+/// se perdiera el aviso de que el ratón salió: nunca deja el overlay visible para siempre fuera del juego).
+const MAX_RATON_QUIETO_MS: u64 = 20_000;
 
 fn depurando() -> bool {
     std::env::var_os("WAKFU_DEBUG").is_some()
@@ -37,13 +46,10 @@ pub fn builds_y_personajes(estado: &Estado) -> (Vec<Build>, Vec<(String, String)
         eprintln!("[botín] no pude leer las builds: {e}");
         Vec::new()
     });
-    let personajes = almacen
-        .personajes()
-        .map(|v| v.into_iter().map(|p| (p.id, p.nombre)).collect())
-        .unwrap_or_else(|e| {
-            eprintln!("[botín] no pude leer los personajes: {e}");
-            Vec::new()
-        });
+    let personajes = almacen.personajes().map(|v| v.into_iter().map(|p| (p.id, p.nombre)).collect()).unwrap_or_else(|e| {
+        eprintln!("[botín] no pude leer los personajes: {e}");
+        Vec::new()
+    });
     (builds, personajes)
 }
 
@@ -124,6 +130,7 @@ pub fn paso_de_clics(app: AppHandle) {
             if quiero {
                 app.state::<Estado>().toque_overlay.store(ahora_ms(), Ordering::Relaxed);
             }
+            app.state::<Estado>().raton_overlay.store(quiero, Ordering::Relaxed);
             if capturando != Some(quiero) && win.set_ignore_cursor_events(!quiero).is_ok() {
                 capturando = Some(quiero);
             }
@@ -142,30 +149,21 @@ pub fn vigilar_juego(app: AppHandle, seguir: bool) {
     app.state::<Estado>().en_juego.store(false, Ordering::Relaxed);
     thread::spawn(move || {
         let mut ultima: Option<juego::Activa> = None;
-        let mut visto: Option<bool> = None;
-        // ventana que se activó al tocar el overlay: mientras siga activa, se sigue «en el juego»
-        let mut por_overlay: Option<u32> = None;
+        let mut vigia = Vigia::new();
         // monitor (o posición) de Wakfu al que ya se llevó el overlay
         let mut llevado: Option<juego::Lugar> = None;
+        let mut vueltas: u32 = 0;
         loop {
-            if let Some(mut a) = det.activa() {
-                // En KWin (Wayland) tocar el overlay puede quitarle la activación a Wakfu aunque el
-                // overlay no coja el foco: si pasa justo al tocarlo, no cuenta como salir del juego.
-                if a.juego {
-                    por_overlay = None;
-                } else if por_overlay == Some(a.ventana) {
-                    a.juego = true;
-                } else {
-                    let toque = app.state::<Estado>().toque_overlay.load(Ordering::Relaxed);
-                    if visto == Some(true) && ahora_ms().saturating_sub(toque) <= MARGEN_TOQUE_MS {
-                        if depurando() {
-                            eprintln!("[juego] la ventana activa cambió al tocar el overlay: se sigue en el juego");
-                        }
-                        por_overlay = Some(a.ventana);
-                        a.juego = true;
-                    } else {
-                        por_overlay = None;
-                    }
+            if let Some(a) = det.activa() {
+                let estado = app.state::<Estado>();
+                // ratón encima del overlay, o lo estuvo hace poco: si Wakfu pierde la activación
+                // justo ahora, ha sido por tocar el overlay
+                let desde_toque = ahora_ms().saturating_sub(estado.toque_overlay.load(Ordering::Relaxed));
+                let tocando =
+                    desde_toque <= MARGEN_TOQUE_MS || (estado.raton_overlay.load(Ordering::Relaxed) && desde_toque <= MAX_RATON_QUIETO_MS);
+                let l = vigia.leer(a.juego, a.ventana, tocando);
+                if l.por_toque && depurando() {
+                    eprintln!("[juego] la ventana activa cambió al tocar el overlay: se sigue en el juego");
                 }
                 if ultima.as_ref() != Some(&a) {
                     if depurando() {
@@ -179,52 +177,54 @@ pub fn vigilar_juego(app: AppHandle, seguir: bool) {
                     }
                     ultima = Some(a.clone());
                 }
-                if visto != Some(a.juego) {
-                    if a.juego {
+                if let Some(ahora) = l.cambio {
+                    if ahora {
                         eprintln!("[juego] Wakfu en primer plano (clase «{}»): se muestra el overlay", a.clase);
-                    } else if visto.is_some() {
+                    } else if vueltas > 0 {
                         // para saber qué le quitó el primer plano si el overlay desaparece sin motivo
                         eprintln!(
                             "[juego] Wakfu deja el primer plano: ahora está activa la ventana {} (clase «{}», título «{}»): se oculta el overlay",
                             a.ventana, a.clase, a.titulo
                         );
                     }
-                    app.state::<Estado>().en_juego.store(a.juego, Ordering::Relaxed);
+                    estado.en_juego.store(ahora, Ordering::Relaxed);
                     let h = app.clone();
                     let _ = app.run_on_main_thread(move || crate::ventanas::overlay::aplicar_zonas(&h));
-                    if a.juego {
-                        // por si el juego se puso delante: el overlay vuelve arriba (solo su ventana)
-                        let h = app.clone();
-                        let _ = app.run_on_main_thread(move || {
-                            if let Some(w) = h.get_webview_window(OVERLAY) {
-                                crate::ventanas::overlay::subir(&w);
-                            }
-                        });
-                    }
-                    let _ = app.emit("juego", a.juego);
-                    visto = Some(a.juego);
+                    let _ = app.emit("juego", ahora);
                 }
-                // el overlay va a la pantalla de la ventana de Wakfu activa (no si la activa es otra
-                // ventana que se activó al tocar el overlay)
-                if seguir && a.juego && por_overlay.is_none() {
-                    if let Some(l) = det.lugar(a.ventana) {
-                        let cambio = match (&llevado, &l.monitor) {
-                            (Some(prev), Some(_)) => prev.monitor != l.monitor,
-                            (Some(prev), None) => prev.cx != l.cx || prev.cy != l.cy,
+                // por si el juego se puso delante (al volver a él o al hacer clic en él mientras
+                // juegas): el overlay vuelve arriba. Solo su propia ventana; en la capa de Wayland
+                // no hace falta.
+                if l.juego && (l.cambio.is_some() || vueltas.is_multiple_of(SUBIR_CADA)) && !crate::ventanas::overlay::en_capa() {
+                    let h = app.clone();
+                    let _ = app.run_on_main_thread(move || {
+                        if let Some(w) = h.get_webview_window(OVERLAY) {
+                            crate::ventanas::overlay::subir(&w);
+                        }
+                    });
+                }
+                // el overlay va a la pantalla de la ventana de Wakfu activa (solo si de verdad es
+                // Wakfu: no la ventana que se activó al tocar el overlay)
+                if seguir && a.juego {
+                    if let Some(lugar) = det.lugar(a.ventana) {
+                        let cambio = match (&llevado, &lugar.monitor) {
+                            (Some(prev), Some(_)) => prev.monitor != lugar.monitor,
+                            (Some(prev), None) => prev.cx != lugar.cx || prev.cy != lugar.cy,
                             (None, _) => true,
                         };
                         if cambio {
                             let h = app.clone();
-                            let destino = l.clone();
+                            let destino = lugar.clone();
                             let _ = app.run_on_main_thread(move || crate::ventanas::overlay::ir_al_juego(&h, &destino));
-                            llevado = Some(l);
+                            llevado = Some(lugar);
                         }
                     }
-                } else if !a.juego {
+                } else if !l.juego {
                     // al volver al juego se comprueba otra vez (por si se movió el overlay a mano)
                     llevado = None;
                 }
             }
+            vueltas = vueltas.wrapping_add(1);
             thread::sleep(Duration::from_millis(250));
         }
     });

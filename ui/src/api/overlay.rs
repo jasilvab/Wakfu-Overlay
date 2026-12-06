@@ -34,6 +34,21 @@ pub async fn en_juego() -> Result<bool, String> {
     llamar0("overlay_en_juego").await
 }
 
+/// `overlay_menu`: lo mismo que la bandeja: `"editar"` (editar el diseño) o `"paso"` (dejar pasar los clics).
+pub async fn menu(id: &str) -> Result<(), String> {
+    llamar("overlay_menu", &serde_json::json!({ "id": id })).await
+}
+
+/// `overlay_paso`: el overlay deja pasar todos los clics al juego.
+pub async fn paso() -> Result<bool, String> {
+    llamar0("overlay_paso").await
+}
+
+/// Evento `paso`: cambió «dejar pasar los clics» (desde el overlay, la bandeja o la app).
+pub fn al_cambiar_paso(f: impl FnMut(bool) + 'static) {
+    super::escuchar("paso", f);
+}
+
 /// `app_salir`: cierra todo el programa.
 pub async fn salir() -> Result<(), String> {
     llamar0("app_salir").await

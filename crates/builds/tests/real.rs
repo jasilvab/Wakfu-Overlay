@@ -13,7 +13,7 @@ fn build_real_de_wakfuli() {
         eprintln!("sin catálogo real descargado: me salto esta prueba");
         return;
     };
-    let texto = std::fs::read_to_string(raiz.join("crates/wakfuli/tests/build_real.json")).expect("fixture");
+    let texto = std::fs::read_to_string(raiz.join("crates/wakfuli/tests/fixtures/build_real.json")).expect("fixture");
     let raw: serde_json::Value = serde_json::from_str(&texto).expect("json");
     let b = wakfu_wakfuli::normalizar(&raw, None).expect("build");
     let t = calcular(&b, &cat);

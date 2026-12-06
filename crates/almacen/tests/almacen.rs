@@ -14,7 +14,7 @@ use wakfu_modelo::botin::{Aviso, AvisoBuild, TipoAviso};
 use wakfu_modelo::builds::{Build, Pieza, Sublimacion};
 
 fn antiguo() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/antiguo")
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/antiguo")
 }
 
 fn aviso(id: &str, ts: i64) -> Aviso {

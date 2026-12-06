@@ -38,6 +38,8 @@ pub struct Estado {
     pub en_juego: AtomicBool,
     /// última vez (ms unix) que el ratón estaba sobre un módulo del overlay (aceptando clics)
     pub toque_overlay: std::sync::atomic::AtomicU64,
+    /// el ratón está ahora mismo sobre el overlay (aceptando clics)
+    pub raton_overlay: AtomicBool,
     /// carpeta del proyecto (assets/, data/)
     pub raiz: PathBuf,
     /// imágenes ya recortadas por `wo://…?trim` (ruta relativa → PNG)

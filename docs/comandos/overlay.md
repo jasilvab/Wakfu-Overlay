@@ -67,6 +67,23 @@ await invoke("overlay_guardar_ajustes", { json: JSON.stringify({ pantalla: "HDMI
 - **Argumentos**: ninguno.
 - **Respuesta**: `bool`: Wakfu está en primer plano. Es `true` siempre si no se puede saber (sin X11, Windows/macOS por ahora).
 
+El overlay no se oculta por un parpadeo: hacen falta 3 lecturas seguidas (~750 ms) fuera de Wakfu. Tampoco se
+oculta si la activación cambia al tocar el overlay o con el ratón encima, ni por ventanas del propio programa
+que no sean la app (menús, desplegables). Mientras se juega se vuelve a subir cada segundo por si el juego
+se puso delante. La lógica está en `src-tauri/src/primer_plano.rs`.
+
+### `overlay_menu`
+
+Lo mismo que elegir en la bandeja «Editar diseño del overlay» o «Dejar pasar los clics al juego», desde la app.
+
+- **Argumentos**: `{ id: "editar" | "paso" }`.
+- **Respuesta**: `Result<(), String>`. Emite `menu` (carga: el id) solo al overlay.
+
+### `overlay_paso`
+
+- **Argumentos**: ninguno.
+- **Respuesta**: `bool`: el overlay deja pasar todos los clics al juego. El evento `paso` (carga: bool) avisa cuando cambia.
+
 ### `app_registro`
 
 - **Argumentos**: `{ msg: String }`. Lo escribe en la terminal como `[interfaz] …` (errores, comprobaciones).

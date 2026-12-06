@@ -22,7 +22,7 @@ fn emblema(r: &Row) -> AnyView {
         }
         .into_any(),
         (Some(img), None) => view! {
-            <span class="ov-emb" style="background:#2b223f">
+            <span class="ov-emb" style="background:#1B3F49">
                 <img class="ov-emb-mob" src=imagen(img, true) alt="" />
             </span>
         }

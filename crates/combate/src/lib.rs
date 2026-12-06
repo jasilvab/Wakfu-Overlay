@@ -218,7 +218,7 @@ impl Core {
         self.sources.values().filter(|s| s.last_line.is_some_and(|t| t.elapsed().as_secs() <= secs)).count()
     }
 
-    /// Texto igual al de `python3 -m wakfu_overlay --resumen` (y al del overlay anterior en Rust).
+    /// Mismo formato de texto que el resumen de las versiones anteriores.
     pub fn summary(&self, allies_only: bool) -> String {
         let fights = self.history.visible();
         if fights.is_empty() {

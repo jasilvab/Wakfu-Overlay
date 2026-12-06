@@ -12,7 +12,7 @@ pub fn Caza() -> impl IntoView {
         match caza {
             None => view! {
                 <div class="ov-caza">
-                    <span class="ov-caza-s ov-ol" style="color:#c9c1e8">
+                    <span class="ov-caza-s ov-ol" style="color:#BFD3CF">
                         "Sin caza Modulox hoy"
                     </span>
                 </div>

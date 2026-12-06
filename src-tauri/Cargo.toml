@@ -27,7 +27,8 @@ wakfu-wakfuli.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 chrono.workspace = true
-tauri = { version = "2.12", features = ["tray-icon", "image-png"] }
+# macos-private-api: ventana transparente del overlay en macOS (en Linux y Windows no hace nada)
+tauri = { version = "2.12", features = ["tray-icon", "image-png", "macos-private-api"] }
 tauri-plugin-single-instance = "2"
 image = { version = "0.25", default-features = false, features = ["png"] }
 

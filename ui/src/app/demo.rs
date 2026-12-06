@@ -78,7 +78,16 @@ fn mision(tipo: TipoMision, franja: Option<u32>, lagrimas: Option<u32>, mision_i
 }
 
 #[allow(clippy::too_many_arguments)]
-fn pasada(id: &str, fecha: String, maz: Option<&str>, pjs: &[&str], misiones: Vec<MisionPasada>, modo: &str, estasis: Option<u32>, notas: &str) -> Pasada {
+fn pasada(
+    id: &str,
+    fecha: String,
+    maz: Option<&str>,
+    pjs: &[&str],
+    misiones: Vec<MisionPasada>,
+    modo: &str,
+    estasis: Option<u32>,
+    notas: &str,
+) -> Pasada {
     Pasada {
         id: id.into(),
         fecha,
@@ -175,9 +184,30 @@ pub fn cargar(d: &Datos) {
     ]);
 
     d.amigos.set(vec![
-        Amigo { id: "fr-popeye".into(), nombre: "Popeye".into(), clase: None, nivel: Some(52), notas: "Visto en tus logs".into(), orden: 1.0 },
-        Amigo { id: "fr-gomezs".into(), nombre: "Gomezs".into(), clase: Some("Yopuka".into()), nivel: Some(124), notas: String::new(), orden: 2.0 },
-        Amigo { id: "fr-franklinbello".into(), nombre: "Franklinbello".into(), clase: Some("Pandawa".into()), nivel: Some(124), notas: String::new(), orden: 3.0 },
+        Amigo {
+            id: "fr-popeye".into(),
+            nombre: "Popeye".into(),
+            clase: None,
+            nivel: Some(52),
+            notas: "Visto en tus logs".into(),
+            orden: 1.0,
+        },
+        Amigo {
+            id: "fr-gomezs".into(),
+            nombre: "Gomezs".into(),
+            clase: Some("Yopuka".into()),
+            nivel: Some(124),
+            notas: String::new(),
+            orden: 2.0,
+        },
+        Amigo {
+            id: "fr-franklinbello".into(),
+            nombre: "Franklinbello".into(),
+            clase: Some("Pandawa".into()),
+            nivel: Some(124),
+            notas: String::new(),
+            orden: 3.0,
+        },
     ]);
 
     d.mazmorras.set(vec![
@@ -202,7 +232,14 @@ pub fn cargar(d: &Datos) {
             hecha: BTreeMap::new(),
             orden: 1.0,
         },
-        Mision { id: "q-kolosso".into(), nombre: "Kolossium 3 victorias".into(), frecuencia: "semanal".into(), notas: String::new(), hecha: BTreeMap::new(), orden: 2.0 },
+        Mision {
+            id: "q-kolosso".into(),
+            nombre: "Kolossium 3 victorias".into(),
+            frecuencia: "semanal".into(),
+            notas: String::new(),
+            hecha: BTreeMap::new(),
+            orden: 2.0,
+        },
         Mision {
             id: "q-naciones".into(),
             nombre: "Quête des Nations, cap. 3".into(),
@@ -226,20 +263,44 @@ pub fn cargar(d: &Datos) {
             Some(5),
             "",
         ),
-        pasada("r-2", h.clone(), Some("d-bilby"), &c2, vec![mision(TipoMision::Modulox, Some(6), None, None, None)], "modulado", Some(4), "Reina con 2 estelas"),
-        pasada("r-3", dia(1), Some("d-kanniboul"), &c1, vec![mision(TipoMision::Lagrimas, None, Some(22), None, None)], "modulado", Some(3), ""),
+        pasada(
+            "r-2",
+            h.clone(),
+            Some("d-bilby"),
+            &c2,
+            vec![mision(TipoMision::Modulox, Some(6), None, None, None)],
+            "modulado",
+            Some(4),
+            "Reina con 2 estelas",
+        ),
+        pasada(
+            "r-3",
+            dia(1),
+            Some("d-kanniboul"),
+            &c1,
+            vec![mision(TipoMision::Lagrimas, None, Some(22), None, None)],
+            "modulado",
+            Some(3),
+            "",
+        ),
         pasada("r-4", dia(2), Some("d-torre-xelor"), &c1, vec![], "modulado", Some(6), ""),
         pasada(
             "r-5",
             dia(3),
             Some("d-mansot"),
             &["c-slumtank", "c-silvass"],
-            vec![mision(TipoMision::Lagrimas, None, Some(18), None, None), mision(TipoMision::Propia, None, None, Some("q-kolosso"), Some(&["c-silvass"]))],
+            vec![
+                mision(TipoMision::Lagrimas, None, Some(18), None, None),
+                mision(TipoMision::Propia, None, None, Some("q-kolosso"), Some(&["c-silvass"])),
+            ],
             "modulado",
             Some(2),
             "",
         ),
-        Pasada { resultado: "derrota".into(), ..pasada("r-6", dia(4), Some("d-kanniboul"), &c2, vec![], "modulado", Some(7), "Nos faltó daño") },
+        Pasada {
+            resultado: "derrota".into(),
+            ..pasada("r-6", dia(4), Some("d-kanniboul"), &c2, vec![], "modulado", Some(7), "Nos faltó daño")
+        },
         pasada("r-7", dia(6), Some("d-eskualo-real"), &c1, vec![mision(TipoMision::Farmeo, None, None, None, None)], "normal", Some(1), ""),
         pasada("r-eskualo", dia(9), Some("d-eskualo-real"), &c1, vec![], "modulado", None, "Detectado en el log. Completa la estasis."),
     ]);
@@ -304,14 +365,23 @@ pub fn cargar(d: &Datos) {
             "Ocra",
             8615,
             2,
-            &[("Flecha Explosiva", 5957, "fuego", 4, 2), ("Flecha de Inmolación", 2171, "fuego", 4, 3), ("Baliza de Destrucción", 487, "fuego", 2, 0)],
+            &[
+                ("Flecha Explosiva", 5957, "fuego", 4, 2),
+                ("Flecha de Inmolación", 2171, "fuego", 4, 3),
+                ("Baliza de Destrucción", 487, "fuego", 2, 0),
+            ],
         ),
         fila(
             "Slumrike-Tyma",
             "Tymador",
             2786,
             1,
-            &[("Púlsar II", 1122, "tierra", 1, 1), ("Golpe Rápido", 428, "aire", 3, 1), ("Ejecución", 428, "fuego", 1, 0), ("Vuelta de Daga", 395, "tierra", 1, 0)],
+            &[
+                ("Púlsar II", 1122, "tierra", 1, 1),
+                ("Golpe Rápido", 428, "aire", 3, 1),
+                ("Ejecución", 428, "fuego", 1, 0),
+                ("Vuelta de Daga", 395, "tierra", 1, 0),
+            ],
         ),
         fila("Whereiswally", "Sram", 1940, 2, &[("Engaño", 1210, "aire", 2, 1), ("Veneno paralizante", 730, "agua", 3, 0)]),
     ];
@@ -356,7 +426,13 @@ pub fn cargar(d: &Datos) {
             "Cuenta 1",
             PestanasCombate {
                 dano: vec![
-                    fila("Logolidas", "Ocra", 14230, 4, &[("Flecha Explosiva", 9020, "fuego", 7, 3), ("Flecha de Inmolación", 5210, "fuego", 6, 2)]),
+                    fila(
+                        "Logolidas",
+                        "Ocra",
+                        14230,
+                        4,
+                        &[("Flecha Explosiva", 9020, "fuego", 7, 3), ("Flecha de Inmolación", 5210, "fuego", 6, 2)],
+                    ),
                     fila("Whereiswally", "Sram", 6120, 3, &[("Engaño", 4100, "aire", 4, 2), ("Veneno paralizante", 2020, "agua", 5, 0)]),
                     fila("Slumrike-Tyma", "Tymador", 5880, 3, &[("Púlsar II", 3300, "tierra", 3, 2), ("Golpe Rápido", 2580, "aire", 6, 1)]),
                 ],
@@ -366,12 +442,7 @@ pub fn cargar(d: &Datos) {
         ),
     ]);
 
-    d.logs_vistos.set(vec![LogVisto {
-        id: "f:1568070001".into(),
-        estado: EstadoVisto::Descartada,
-        pasada_id: None,
-        fecha: dia(2),
-    }]);
+    d.logs_vistos.set(vec![LogVisto { id: "f:1568070001".into(), estado: EstadoVisto::Descartada, pasada_id: None, fecha: dia(2) }]);
 
     let ahora = (js_sys::Date::now() / 1000.0) as i64;
     let aviso_build = |build_id: &str, build: &str, personaje: &str, ranura: &str, rareza: &str, tengo: bool, indice: usize| AvisoBuild {
@@ -458,7 +529,12 @@ pub fn deteccion() -> Deteccion {
         leido: format!("{h} 01:07"),
         combates_leidos: 11,
         sin_proponer: 5,
-        subidas_nivel: vec![SubidaNivel { personaje_id: "c-logolidas".into(), nombre: "Logolidas".into(), nivel_actual: 131, nivel_nuevo: 132 }],
+        subidas_nivel: vec![SubidaNivel {
+            personaje_id: "c-logolidas".into(),
+            nombre: "Logolidas".into(),
+            nivel_actual: 131,
+            nivel_nuevo: 132,
+        }],
         propuestas: vec![
             PropuestaPasada {
                 clave: "f:1568073301".into(),
@@ -468,7 +544,10 @@ pub fn deteccion() -> Deteccion {
                 fin: "00:44".into(),
                 personajes: c1.clone(),
                 otros: vec!["Kirikou".into()],
-                combates: vec![combate("1568073297", "00:31", "00:35", &["Mansot guerrero"]), combate("1568073301", "00:40", "00:44", &["Mansot Real"])],
+                combates: vec![
+                    combate("1568073297", "00:31", "00:35", &["Mansot guerrero"]),
+                    combate("1568073301", "00:40", "00:44", &["Mansot Real"]),
+                ],
                 mazmorra_id: Some("d-mansot".into()),
                 mazmorra: Some("Mansión de Mansot".into()),
                 nivel_mazmorra: Some(111),
@@ -476,7 +555,10 @@ pub fn deteccion() -> Deteccion {
                 lagrimas: 72,
                 fichas: vec![BotinDetectado { objeto: "Ficha antigua".into(), cantidad: 2 }],
                 motivos: vec!["Jefe Mansot Real".into(), "72 lágrimas de botín".into(), "2× Ficha antigua".into()],
-                misiones: vec![mision(TipoMision::Modulox, Some(7), None, None, None), mision(TipoMision::Lagrimas, None, Some(24), None, None)],
+                misiones: vec![
+                    mision(TipoMision::Modulox, Some(7), None, None, None),
+                    mision(TipoMision::Lagrimas, None, Some(24), None, None),
+                ],
                 notas: vec![
                     "Cayeron 72 lágrimas en total entre el grupo; el log no dice a quién, así que se reparten por igual.".into(),
                     "También estaban: Kirikou (no están en tus personajes ni amigos).".into(),
@@ -512,10 +594,19 @@ pub fn deteccion() -> Deteccion {
                 fecha: ayer.clone(),
                 inicio: "21:49".into(),
                 fin: "21:49".into(),
-                motivos: vec!["Misión «Recolección de lágrimas» completada por 3 personajes".into(), "Entregaron 22, 22, 22 lágrimas".into()],
+                motivos: vec![
+                    "Misión «Recolección de lágrimas» completada por 3 personajes".into(),
+                    "Entregaron 22, 22, 22 lágrimas".into(),
+                ],
                 misiones: vec![mision(TipoMision::Lagrimas, None, Some(22), None, None)],
                 notas: vec!["El log no dice qué personajes la completaron: elige los 3.".into()],
-                borrador: borrador(&ayer, None, &[], vec![mision(TipoMision::Lagrimas, None, Some(22), None, None)], "Detectada en el log (21:49)"),
+                borrador: borrador(
+                    &ayer,
+                    None,
+                    &[],
+                    vec![mision(TipoMision::Lagrimas, None, Some(22), None, None)],
+                    "Detectada en el log (21:49)",
+                ),
                 ..Default::default()
             },
             PropuestaPasada {

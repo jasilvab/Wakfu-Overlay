@@ -52,10 +52,12 @@ pone en `Estado.catalogo`. Devuelve el `EstadoCatalogo` nuevo o un error en espa
 | `texto` | string | todas las palabras deben estar en el nombre, sin distinguir tildes ni mayúsculas («mimut» encuentra «Botas de mimut» y «Mimutas») |
 | `ranura` | string \| null | solo los que van en esa ranura (`"LEGS"`, `"LEFT_HAND"`…) |
 | `tipo` | u32 \| null | solo ese tipo de objeto (ver `catalogo_tipos`) |
+| `tipos` | u32[] | solo esos tipos (cualquiera de ellos); vacío = todos. Si va con `tipo`, se cumplen los dos |
 | `nivel_min`, `nivel_max` | u32 \| null | rango de nivel, ambos incluidos |
 | `rarezas` | string[] | `COMMON`, `UNCOMMON`, `RARE`, `MYTHIC`, `LEGENDARY`, `RELIC`, `SOUVENIR`, `EPIC` (acepta también `MYTHICAL` y `MEMORY` de Wakfuli); vacío = todas |
 | `con_stat` | string[] | deben tener todas esas características con valor > 0 (claves de `catalogo_stats`) |
-| `estricto` | bool | con `estricto: false` (por defecto), `"dom_fuego"` cuenta también el Dominio elemental y el «en N elementos» (y lo mismo con `res_<elemento>`); con `true`, solo el dominio de fuego propio |
+| `minimos` | `{ stat, min }[]` | valor mínimo de cada característica (`[{ "stat": "dom_fuego", "min": 300 }]`); cuenta igual que `con_stat` (ver `estricto`) |
+| `estricto` | bool | vale para `con_stat` y `minimos`: con `estricto: false` (por defecto), `"dom_fuego"` cuenta también el Dominio elemental y el «en N elementos» (y lo mismo con `res_<elemento>`); con `true`, solo el dominio de fuego propio |
 | `orden` | `"nivel"` \| `"nombre"` \| `{ "stat": "<clave>" }` | por defecto `"nivel"`; por característica usa el mismo valor amplio de arriba |
 | `descendente` | bool | de mayor a menor |
 | `limite` | usize \| null | máximo de resultados (por defecto 200) |

@@ -5,6 +5,8 @@ use tauri::webview::NewWindowResponse;
 use tauri::{AppHandle, Manager, Url, WebviewUrl, WebviewWindowBuilder};
 
 pub const APP: &str = "app";
+/// Título de la ventana: la detección de «Wakfu activo» la reconoce por él (juego.rs).
+pub const TITULO: &str = "Wakfu Companion";
 
 /// Enlaces de la app (Wakfuli, etc.): se abren en el navegador, no dentro de la app.
 pub fn abrir_fuera(url: &Url) {
@@ -40,7 +42,7 @@ pub fn mostrar(app: &AppHandle) {
 
 pub fn construir(app: &AppHandle) -> tauri::Result<()> {
     WebviewWindowBuilder::new(app, APP, WebviewUrl::App("index.html".into()))
-        .title("Wakfu Companion")
+        .title(TITULO)
         .inner_size(1440.0, 920.0)
         .min_inner_size(900.0, 600.0)
         .center()

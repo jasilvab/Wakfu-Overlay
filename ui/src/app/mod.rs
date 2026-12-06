@@ -3,12 +3,14 @@
 
 pub mod datos;
 pub mod demo;
+mod franja;
 
 use leptos::prelude::*;
 
 use crate::comun::{ico, Icon, ZonaAvisos};
 use crate::features;
 use datos::{Datos, Estado};
+use franja::FranjaOverlay;
 
 /// Pantallas de la app, en el orden de la barra lateral.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -33,6 +35,13 @@ impl Pantalla {
         Pantalla::Misiones,
         Pantalla::Lagrimas,
         Pantalla::Avisos,
+    ];
+
+    /// La barra lateral agrupada por intención: lo que pasa ahora, tu roster y tu progreso.
+    pub const GRUPOS: [(&'static str, &'static [Pantalla]); 3] = [
+        ("En vivo", &[Pantalla::Combates, Pantalla::Avisos]),
+        ("Roster", &[Pantalla::Personajes, Pantalla::Builds, Pantalla::Equipos]),
+        ("Progreso", &[Pantalla::Mazmorras, Pantalla::Misiones, Pantalla::Lagrimas]),
     ];
 
     pub fn titulo(self) -> &'static str {
@@ -106,18 +115,26 @@ pub fn App() -> impl IntoView {
     let _escucha = window_event_listener_untyped("hashchange", move |_| pantalla.set(Pantalla::de_la_url()));
     let estado = d.estado;
 
-    let enlaces = Pantalla::TODAS
+    let enlace = move |p: Pantalla| {
+        let avisos = p == Pantalla::Avisos;
+        view! {
+            <a href=format!("#{}", p.clave()) aria-current=move || (pantalla.get() == p).then_some("page")>
+                <Icon d=p.icono() size=19 w=2.0 />
+                {p.titulo()}
+                <span class="count num" class:alerta=avisos>
+                    {move || p.contador(&d)}
+                </span>
+            </a>
+        }
+    };
+    let grupos = Pantalla::GRUPOS
         .into_iter()
-        .map(|p| {
-            let avisos = p == Pantalla::Avisos;
+        .map(|(nombre, pantallas)| {
             view! {
-                <a href=format!("#{}", p.clave()) aria-current=move || (pantalla.get() == p).then_some("page")>
-                    <Icon d=p.icono() size=19 w=2.0 />
-                    {p.titulo()}
-                    <span class="count num" class:alerta=avisos>
-                        {move || p.contador(&d)}
-                    </span>
-                </a>
+                <div class="nav-grupo">
+                    <span class="nav-label">{nombre}</span>
+                    <div class="nav">{pantallas.iter().copied().map(enlace).collect_view()}</div>
+                </div>
             }
         })
         .collect_view();
@@ -132,7 +149,7 @@ pub fn App() -> impl IntoView {
                             width="17"
                             height="17"
                             fill="none"
-                            stroke="#03211F"
+                            stroke="#032A26"
                             stroke-width="2.6"
                             stroke-linecap="round"
                             stroke-linejoin="round"
@@ -143,11 +160,10 @@ pub fn App() -> impl IntoView {
                     </span>
                     <div>
                         <b>"Wakfu Companion"</b>
-                        <small>"2 cuentas · 12 huecos"</small>
+                        <small>"Tu capa sobre Wakfu"</small>
                     </div>
                 </div>
-                <span class="nav-label">"Menú"</span>
-                <div class="nav">{enlaces}</div>
+                {grupos}
                 <div class="side-foot">
                     <strong>
                         <span class="dot" class:off=move || estado.get() != Estado::Activo></span>
@@ -162,6 +178,7 @@ pub fn App() -> impl IntoView {
                 </div>
             </nav>
             <main class="main">
+                <FranjaOverlay />
                 {move || {
                     let texto = match estado.get() {
                         Estado::Demo => "Modo demostración: son datos de ejemplo y los cambios se pierden al recargar.",

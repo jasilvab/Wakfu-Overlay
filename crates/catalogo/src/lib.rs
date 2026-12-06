@@ -369,7 +369,7 @@ impl Catalogo {
                 if !palabras.iter().all(|p| self.nombres[*i].contains(p.as_str())) {
                     return false;
                 }
-                if f.tipo.is_some_and(|t| t != o.tipo) {
+                if f.tipo.is_some_and(|t| t != o.tipo) || (!f.tipos.is_empty() && !f.tipos.contains(&o.tipo)) {
                     return false;
                 }
                 if let Some(r) = &f.ranura {
@@ -383,7 +383,8 @@ impl Catalogo {
                 if !rarezas.is_empty() && !rarezas.contains(&o.rareza.as_str()) {
                     return false;
                 }
-                f.con_stat.iter().all(|s| if f.estricto { valor_directo(o, s) > 0 } else { valor_stat(o, s) > 0 })
+                let valor = |s: &str| if f.estricto { valor_directo(o, s) } else { valor_stat(o, s) };
+                f.con_stat.iter().all(|s| valor(s) > 0) && f.minimos.iter().all(|m| valor(&m.stat) >= m.min)
             })
             .map(|(_, o)| {
                 let v = match &f.orden {

@@ -91,6 +91,17 @@ scripts/compilar.sh                       # interfaz + app → target/release/wa
 cargo test                                # pruebas del back
 ```
 
+### macOS
+
+```bash
+scripts/lanzador-mac.sh          # compila y crea «Wakfu Companion.app» en ~/Applications (Launchpad, Spotlight)
+```
+
+El lanzador lee las imágenes y los datos de la carpeta del proyecto: si la mueves, vuelve a ejecutarlo. Lo que
+escribe el programa va a `~/Library/Logs/wakfu-companion.log`. Los logs del juego se buscan en
+`~/Library/Application Support/zaap/gamesLogs/wakfu/logs`; si no están, la app abre igual, sin combates.
+En macOS aún no se detecta si Wakfu está en primer plano, así que el overlay se ve siempre.
+
 ### Opciones
 
 ```bash

@@ -150,7 +150,8 @@ pub fn ir_al_juego(app: &AppHandle, lugar: &super::juego::Lugar) {
 
 /// En la capa de Wayland el overlay solo recibe el ratón encima de los módulos, así que cualquier
 /// evento del ratón en el webview es «tocar el overlay». Se apunta la hora en `toque_overlay` para
-/// que, si KWin le quita la activación a Wakfu justo entonces, no se oculte el overlay (hilos.rs).
+/// que, si KWin le quita la activación a Wakfu justo entonces, no se oculte el overlay (hilos.rs), y
+/// `raton_overlay` mientras el ratón siga encima.
 /// En X11 lo apunta el hilo de paso de clics.
 #[cfg(all(target_os = "linux", feature = "capa"))]
 fn marcar_toques(app: &AppHandle, win: &WebviewWindow) {
@@ -159,26 +160,29 @@ fn marcar_toques(app: &AppHandle, win: &WebviewWindow) {
         use gtk::prelude::*;
         use std::sync::atomic::Ordering;
         let v = wv.inner();
-        let marcar = move || {
-            app.state::<crate::estado::Estado>().toque_overlay.store(crate::hilos::ahora_ms(), Ordering::Relaxed);
+        // `dentro`: el ratón sigue encima del overlay (mientras, nunca se sale del juego por tocarlo)
+        let marcar = move |dentro: bool| {
+            let estado = app.state::<crate::estado::Estado>();
+            estado.toque_overlay.store(crate::hilos::ahora_ms(), Ordering::Relaxed);
+            estado.raton_overlay.store(dentro, Ordering::Relaxed);
         };
         let m = marcar.clone();
         v.connect_enter_notify_event(move |_, _| {
-            m();
+            m(true);
             gtk::glib::Propagation::Proceed
         });
         let m = marcar.clone();
         v.connect_motion_notify_event(move |_, _| {
-            m();
+            m(true);
             gtk::glib::Propagation::Proceed
         });
         let m = marcar.clone();
         v.connect_button_press_event(move |_, _| {
-            m();
+            m(true);
             gtk::glib::Propagation::Proceed
         });
         v.connect_leave_notify_event(move |_, _| {
-            marcar();
+            marcar(false);
             gtk::glib::Propagation::Proceed
         });
     });

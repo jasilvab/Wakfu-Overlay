@@ -4,7 +4,7 @@
 use std::path::PathBuf;
 
 use wakfu_catalogo::{nivel_max_runa, normalizar, valor_stat, Catalogo};
-use wakfu_modelo::catalogo::{Filtro, Orden};
+use wakfu_modelo::catalogo::{Filtro, MinimoStat, Orden};
 
 const PEQUENO: &str = r#"{
   "version": "1.0", "generado": "2026-11-12",
@@ -109,6 +109,38 @@ fn ordena_por_stat_y_limite() {
 }
 
 #[test]
+fn varias_categorias_a_la_vez() {
+    let c = pequeno();
+    let ids = |f: &Filtro| c.buscar(f).iter().map(|o| o.id).collect::<Vec<_>>();
+    let mut f = Filtro { tipos: vec![119, 103], orden: Orden::Nombre, ..Default::default() };
+    assert_eq!(ids(&f), vec![4, 1, 2, 3], "botas y anillos, sin el hacha");
+    f.tipos = vec![103];
+    assert_eq!(ids(&f), vec![4]);
+    // `tipo` y `tipos` se suman (los dos tienen que cumplirse)
+    f.tipo = Some(119);
+    assert!(ids(&f).is_empty());
+}
+
+#[test]
+fn minimos_de_caracteristicas() {
+    let c = pequeno();
+    let ids = |f: &Filtro| c.buscar(f).iter().map(|o| o.id).collect::<Vec<_>>();
+    let min = |stat: &str, min: i32| MinimoStat { stat: stat.into(), min };
+    // PdV ≥ 81: las dos botas de mimut (81 y 100); no las sandalias (40)
+    let f = Filtro { minimos: vec![min("pv", 81)], ..Default::default() };
+    assert_eq!(ids(&f), vec![1, 2]);
+    // dominio de fuego ≥ 25: cuenta el elemental y el «en N elementos» (23, 32, 30, 20)
+    let mut f = Filtro { minimos: vec![min("dom_fuego", 25)], ..Default::default() };
+    assert_eq!(ids(&f), vec![3, 2]);
+    // estricto: solo el dominio de fuego propio
+    f.estricto = true;
+    assert_eq!(ids(&f), vec![3]);
+    // varios mínimos a la vez
+    let f = Filtro { minimos: vec![min("pv", 50), min("dom_fuego", 25)], ..Default::default() };
+    assert_eq!(ids(&f), vec![2]);
+}
+
+#[test]
 fn nivel_maximo_de_runa() {
     let n = [0, 36, 51, 66, 81, 96, 126, 141, 171, 186, 216];
     assert_eq!(nivel_max_runa(&n, 1), 1);
@@ -164,4 +196,32 @@ fn catalogo_real() {
     assert_eq!(mele.valores, vec![1, 3, 4, 6, 7, 10, 15, 19, 24, 30, 33]);
     let vida = c.runas().iter().find(|r| r.stat == "pv").expect("runa de vida");
     assert_eq!(vida.valores, vec![4, 8, 12, 16, 20, 28, 40, 52, 64, 80, 88]);
+}
+
+#[test]
+fn ampliar_limite_conserva_el_prefijo_y_el_desempate_por_id() {
+    let c = pequeno();
+    let mut filtro = Filtro { orden: Orden::Nombre, descendente: true, limite: Some(3), ..Default::default() };
+    let ids = |f: &Filtro| c.buscar(f).iter().map(|o| o.id).collect::<Vec<_>>();
+
+    assert_eq!(ids(&filtro), vec![3, 1, 2]);
+    filtro.limite = Some(5);
+    assert_eq!(ids(&filtro), vec![3, 1, 2, 4]);
+}
+
+#[test]
+fn combina_ranura_categorias_presencia_y_minimos() {
+    let c = pequeno();
+    let mut filtro = Filtro {
+        ranura: Some("LEGS".into()),
+        tipos: vec![103, 119, 119],
+        con_stat: vec!["dom_fuego".into()],
+        minimos: vec![MinimoStat { stat: "pv".into(), min: 81 }],
+        ..Default::default()
+    };
+    let ids = |f: &Filtro| c.buscar(f).iter().map(|o| o.id).collect::<Vec<_>>();
+
+    assert_eq!(ids(&filtro), vec![1, 2]);
+    filtro.estricto = true;
+    assert!(ids(&filtro).is_empty());
 }

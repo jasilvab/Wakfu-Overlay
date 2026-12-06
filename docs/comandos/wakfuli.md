@@ -50,7 +50,7 @@ Respuesta (recortada; build real «kana v2»):
 }
 ```
 
-Qué hace la conversión (porta `wakfu_overlay/wakfuli.py` y `parseWakfuli` de la app antigua):
+Qué hace la conversión (porta el importador de la versión Python anterior y `parseWakfuli` de la app HTML antigua):
 
 - `clase`: la de Wakfuli en español (`enutrof` → `Anutrof`, `ecaflip` → `Zurcarák`, `iop` → `Yopuka`, `cra` → `Ocra`,
   `sacrier` → `Sacrógrito`, `rogue` → `Tymador`, `masqueraider` → `Zobal`, `ouginak` → `Uginak`,

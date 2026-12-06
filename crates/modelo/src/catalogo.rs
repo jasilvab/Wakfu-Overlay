@@ -287,6 +287,15 @@ pub enum Orden {
     Stat(String),
 }
 
+/// Valor mínimo de una característica en un filtro.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct MinimoStat {
+    /// clave de [`Stat`] ("dom_fuego")
+    pub stat: String,
+    pub min: i32,
+}
+
 /// Filtro de búsqueda en el catálogo. Todo es opcional: el filtro vacío lo devuelve todo (hasta `limite`).
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
 #[serde(default)]
@@ -297,14 +306,18 @@ pub struct Filtro {
     pub ranura: Option<String>,
     /// solo este tipo de objeto
     pub tipo: Option<u32>,
+    /// solo estos tipos (cualquiera de ellos: «espada o daga»); vacío = todos. Se suma a `tipo`.
+    pub tipos: Vec<u32>,
     pub nivel_min: Option<u32>,
     pub nivel_max: Option<u32>,
     /// solo estas rarezas (COMMON…EPIC); vacío = todas
     pub rarezas: Vec<String>,
     /// deben tener todas estas características (con valor > 0)
     pub con_stat: Vec<String>,
-    /// `con_stat` estricto: para "dom_fuego" exige dominio de fuego propio (sin contar el elemental
-    /// ni el «en N elementos»)
+    /// valor mínimo de algunas características («dominio de fuego ≥ 300»)
+    pub minimos: Vec<MinimoStat>,
+    /// `con_stat` y `minimos` estrictos: para "dom_fuego" cuenta solo el dominio de fuego propio (sin
+    /// el elemental ni el «en N elementos»)
     pub estricto: bool,
     pub orden: Orden,
     /// de mayor a menor

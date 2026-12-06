@@ -59,17 +59,21 @@ impl Default for Opciones {
     }
 }
 
-/// Disposición por defecto para una ventana de `ancho` px.
+/// Disposición por defecto para una ventana de `ancho` px, agrupada por zonas:
+/// - izquierda, **combate**: estado del combate y el medidor (que crece hacia abajo sin tope de filas);
+/// - arriba al centro, **misiones**: caza Modulox;
+/// - derecha, **enemigos**: contra quién luchas y, debajo, quién te pega;
+/// - centro, **avisos de botín** (por debajo de la zona de misiones).
 pub fn por_defecto(ancho: f64) -> [Modulo; 6] {
     let y0 = 56.0;
     let m = |x: f64, y: f64| Modulo { x, y, scale: 1.0, show: true };
     Id::TODOS.map(|id| match id {
         Id::Combate => m(24.0, y0),
-        Id::Monstruos => m(24.0, y0 + 92.0),
-        Id::Medidor => m(24.0, y0 + 236.0),
-        Id::Caza => m(24.0, y0 + 600.0),
-        Id::Enemigos => m(ancho - 24.0, y0), // x = borde derecho
-        Id::Avisos => m((ancho / 2.0).round(), 140.0), // x = centro
+        Id::Medidor => m(24.0, y0 + 64.0),
+        Id::Monstruos => m((ancho - 324.0).max(24.0), y0 + 100.0), // bajo las fichas de enemigos
+        Id::Caza => m((ancho / 2.0 - 150.0).max(24.0).round(), y0),
+        Id::Enemigos => m(ancho - 24.0, y0),                // x = borde derecho
+        Id::Avisos => m((ancho / 2.0).round(), y0 + 170.0), // x = centro
     })
 }
 

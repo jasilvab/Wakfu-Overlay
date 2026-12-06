@@ -26,7 +26,7 @@ const COLORES: [&str; 8] = ["#B9C3CC", "#8FD18F", "#5FCF6B", "#F0974A", "#F2D24C
 fn rareza(clave: &str) -> (String, &'static str) {
     match rareza_numero(clave).map(usize::from) {
         Some(n) if n < RAREZAS.len() => (RAREZAS[n].1.to_string(), COLORES[n]),
-        _ => (clave.to_string(), "#efeaff"),
+        _ => (clave.to_string(), "#F4EBD4"),
     }
 }
 
@@ -96,7 +96,7 @@ fn tarjeta(e: Estado, a: Aviso, ejemplo: bool) -> impl IntoView {
         TipoAviso::Necesitas => {
             let buscan = sin_repetir(a.builds.iter().filter(|b| !b.tengo));
             let buscan = if buscan.is_empty() { sin_repetir(a.builds.iter()) } else { buscan };
-            let acento = buscan.first().map_or("#7ef0e2", |b| rareza(&b.rareza).1);
+            let acento = buscan.first().map_or("#3FE0CF", |b| rareza(&b.rareza).1);
             let cuerpo = if buscan.len() == 1 {
                 view! {
                     <div class="ov-av-head">
@@ -142,7 +142,7 @@ fn tarjeta(e: Estado, a: Aviso, ejemplo: bool) -> impl IntoView {
                 <div class="ov-av-hint ov-ol">"Puedes destruirla para engarces."</div>
             }
             .into_any();
-            ("ov-aviso ov-aviso-repetido", "#9a93b5", cuerpo)
+            ("ov-aviso ov-aviso-repetido", "#8FA9A6", cuerpo)
         }
     };
     let kicker = match a.tipo {

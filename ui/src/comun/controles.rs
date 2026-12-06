@@ -28,6 +28,9 @@ pub fn Modal(
     #[prop(into)] al_cerrar: Callback<()>,
     #[prop(optional, into)] al_enviar: Option<Callback<()>>,
     #[prop(optional, into)] pie: Option<ViewFnOnce>,
+    /// diálogo ancho (para buscadores con filtros y resultados lado a lado)
+    #[prop(optional)]
+    ancho: bool,
     children: Children,
 ) -> impl IntoView {
     let caja = NodeRef::<html::Div>::new();
@@ -79,7 +82,7 @@ pub fn Modal(
                 }
             }
         >
-            <div class="dialog" role="dialog" aria-modal="true" aria-label=move || titulo.get() node_ref=caja>
+            <div class="dialog" class:ancho=ancho role="dialog" aria-modal="true" aria-label=move || titulo.get() node_ref=caja>
                 {contenido}
             </div>
         </div>

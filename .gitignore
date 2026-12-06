@@ -1,15 +1,9 @@
-__pycache__/
-*.pyc
-*.egg-info/
-build/
-dist/
-.venv/
-# exportaciones locales de combates
-combates*.json
-
-# compilación de Rust
-overlay-rs/target/
-
 # compilación
 /target/
 /ui/dist/
+
+# exportaciones locales de combates
+combates*.json
+
+# sistema
+.DS_Store

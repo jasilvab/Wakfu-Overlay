@@ -10,7 +10,7 @@
 //! - [`normalizar`]: respuesta de la API (o el JSON que ya imprimía el importador antiguo) → [`Build`].
 //! - [`completar_con_catalogo`]: rellena `id`/`gfx` de las piezas y sublimaciones que no los traigan.
 //!
-//! Porta `wakfu_overlay/wakfuli.py` y `parseWakfuli` de `app/wakfu-companion.html`, con estas
+//! Porta el importador de la versión Python anterior y `parseWakfuli` de la app HTML antigua, con estas
 //! mejoras: las rarezas de Wakfuli `MYTHICAL`/`MEMORY` se pasan a las del juego (`MYTHIC`/`SOUVENIR`);
 //! el arma de dos manos que Wakfuli repite en la segunda mano se guarda una sola vez; se guardan el
 //! id y la imagen de cada pieza (Wakfuli los trae), los elementos elegidos para los «en N elementos»

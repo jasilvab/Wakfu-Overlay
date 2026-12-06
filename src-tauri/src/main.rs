@@ -26,6 +26,7 @@ mod bandeja;
 mod comandos;
 mod estado;
 mod hilos;
+mod primer_plano;
 mod protocolo;
 mod ventanas;
 
@@ -111,8 +112,12 @@ fn abrir_almacen(dir_propio: &std::path::Path) -> Result<wakfu_almacen::Almacen,
 fn main() {
     let args = leer_args();
     if !args.log.exists() {
-        eprintln!("No encuentro los logs en: {}\nUsa --log para indicar la carpeta.", args.log.display());
-        std::process::exit(1);
+        // la app sigue sirviendo sin el juego (builds, mazmorras, misiones…); los combates salen
+        // en cuanto aparezca la carpeta
+        eprintln!(
+            "[logs] no encuentro los logs de Wakfu en {} (usa --log para indicar la carpeta): la app abre igual, sin combates",
+            args.log.display()
+        );
     }
     let raiz = raiz_proyecto();
     let dir_propio = config_dir();
@@ -168,6 +173,7 @@ fn main() {
             zonas: Mutex::new(Zonas::default()),
             en_juego: AtomicBool::new(true),
             toque_overlay: std::sync::atomic::AtomicU64::new(0),
+            raton_overlay: std::sync::atomic::AtomicBool::new(false),
             raiz,
             recortes: Mutex::new(HashMap::new()),
             item_paso: Mutex::new(None),
@@ -181,6 +187,8 @@ fn main() {
             comandos::overlay::overlay_pantallas,
             comandos::overlay::overlay_usar_pantalla,
             comandos::overlay::overlay_en_juego,
+            comandos::overlay::overlay_menu,
+            comandos::overlay::overlay_paso,
             comandos::overlay::app_registro,
             comandos::overlay::app_salir,
             comandos::overlay::app_mostrar,

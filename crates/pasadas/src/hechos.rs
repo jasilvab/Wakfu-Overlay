@@ -1,4 +1,4 @@
-//! Los hechos que el juego deja escritos en sus logs (port de `wakfu_overlay/pasadas.py`).
+//! Los hechos que el juego deja escritos en sus logs (port de la versión Python anterior).
 //!
 //! - `wakfu.log`: cada combate con su fightId, hora de inicio y fin, los personajes
 //!   (`isControlledByAI=false`) y los monstruos (`isControlledByAI=true`, sin obstáculo).

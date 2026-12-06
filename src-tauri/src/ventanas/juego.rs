@@ -51,7 +51,8 @@ mod imp {
             let (conn, screen) = x11rb::connect(None).ok()?;
             let root = conn.setup().roots.get(screen)?.root;
             let atom = |n: &str| conn.intern_atom(false, n.as_bytes()).ok()?.reply().ok().map(|r| r.atom);
-            let (active, pid, name, utf8) = (atom("_NET_ACTIVE_WINDOW")?, atom("_NET_WM_PID")?, atom("_NET_WM_NAME")?, atom("UTF8_STRING")?);
+            let (active, pid, name, utf8) =
+                (atom("_NET_ACTIVE_WINDOW")?, atom("_NET_WM_PID")?, atom("_NET_WM_NAME")?, atom("UTF8_STRING")?);
             Some(Detector { conn, root, active, pid, name, utf8, me: std::process::id() })
         }
 
@@ -74,8 +75,10 @@ mod imp {
                 .unwrap_or_default();
             let titulo = self.prop(w, self.name, self.utf8).map(|r| String::from_utf8_lossy(&r.value).into_owned()).unwrap_or_default();
             let pid = self.card(w, self.pid, AtomEnum::CARDINAL.into()).unwrap_or(0);
-            // el propio overlay no cuenta: si alguna vez se queda con el foco, se sigue como estaba
-            if pid == self.me && titulo == "Wakfu Overlay" {
+            // las ventanas de este programa no cuentan (el overlay, sus menús y desplegables, la
+            // pista…): si alguna se queda con el foco, se sigue como estaba. Solo la ventana de la
+            // app cuenta como salir del juego.
+            if pid == self.me && titulo != crate::ventanas::app::TITULO {
                 return None;
             }
             let juego = pid != self.me && es_wakfu(&clase, pid);

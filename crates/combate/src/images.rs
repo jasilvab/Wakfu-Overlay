@@ -2,7 +2,7 @@
 //!
 //! Solo lee archivos del propio proyecto. Si una imagen no está, devuelve None y la
 //! interfaz dibuja un círculo con iniciales. Las imágenes se bajan con
-//! tools/descargar_imagenes.py.
+//! `wakfu-tools descargar`.
 
 use std::collections::HashMap;
 use std::fs;

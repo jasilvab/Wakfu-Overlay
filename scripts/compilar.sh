@@ -19,10 +19,10 @@ elif [[ "$(uname)" == "Linux" ]]; then
 fi
 if [[ "${1:-}" == "--debug" ]]; then
   (cd ui && "$TRUNK" build)
-  cargo build -p wakfu-companion -p wakfu-tools "${FUNCIONES[@]}"
+  cargo build -p wakfu-companion -p wakfu-tools ${FUNCIONES[@]+"${FUNCIONES[@]}"}
   echo "Listo: target/debug/wakfu-companion"
 else
   (cd ui && "$TRUNK" build --release)
-  cargo build --release -p wakfu-companion -p wakfu-tools "${FUNCIONES[@]}"
+  cargo build --release -p wakfu-companion -p wakfu-tools ${FUNCIONES[@]+"${FUNCIONES[@]}"}
   echo "Listo: target/release/wakfu-companion"
 fi

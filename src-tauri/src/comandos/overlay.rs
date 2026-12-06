@@ -6,7 +6,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::Ordering;
 
-use tauri::{AppHandle, Manager, State};
+use tauri::{AppHandle, Emitter, Manager, State};
 use wakfu_logs::config_dir;
 use wakfu_modelo::combate::Pantalla;
 
@@ -53,6 +53,8 @@ pub fn overlay_zonas(app: AppHandle, estado: State<Estado>, rects: Vec<[f64; 4]>
     overlay::aplicar_zonas(&app);
     // la casilla del menú se toca ya sin el candado de las zonas
     if cambio_paso {
+        // la franja de la app enseña el estado real
+        let _ = app.emit("paso", paso);
         let item = estado.item_paso.lock().ok().and_then(|i| i.clone());
         if let Some(item) = item {
             let _ = item.set_checked(paso);
@@ -108,6 +110,22 @@ pub fn overlay_usar_pantalla(app: AppHandle, nombre: String) -> Result<(), Strin
 #[tauri::command(rename_all = "snake_case")]
 pub fn overlay_en_juego(estado: State<Estado>) -> bool {
     estado.en_juego.load(Ordering::Relaxed)
+}
+
+/// ¿El overlay deja pasar todos los clics al juego? (lo último que mandó con `overlay_zonas`)
+#[tauri::command(rename_all = "snake_case")]
+pub fn overlay_paso(estado: State<Estado>) -> bool {
+    estado.zonas.lock().map(|z| z.paso).unwrap_or(false)
+}
+
+/// Lo mismo que elegir «Editar diseño del overlay» (`editar`) o «Dejar pasar los clics al juego»
+/// (`paso`) en la bandeja, desde la app: se reenvía al overlay con el evento `menu`.
+#[tauri::command(rename_all = "snake_case")]
+pub fn overlay_menu(app: AppHandle, id: String) -> Result<(), String> {
+    if !matches!(id.as_str(), "editar" | "paso") {
+        return Err(format!("Opción del overlay desconocida: «{id}»."));
+    }
+    app.emit_to(overlay::OVERLAY, "menu", id).map_err(|e| format!("No pude avisar al overlay: {e}"))
 }
 
 /// Mensajes de la interfaz (errores, comprobaciones) a la terminal.

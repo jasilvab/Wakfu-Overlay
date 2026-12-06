@@ -307,7 +307,11 @@ impl Datos {
                 .builds
                 .with_untracked(|l| l.iter().find(|b| b.id == build_id).cloned())
                 .ok_or_else(|| format!("No encuentro «{build_id}» en builds"))?;
-            let hueco = if sublimacion { b.sublimaciones.get_mut(indice).map(|s| &mut s.tengo) } else { b.piezas.get_mut(indice).map(|p| &mut p.tengo) };
+            let hueco = if sublimacion {
+                b.sublimaciones.get_mut(indice).map(|s| &mut s.tengo)
+            } else {
+                b.piezas.get_mut(indice).map(|p| &mut p.tengo)
+            };
             match hueco {
                 Some(t) => *t = tengo,
                 None => return Err(format!("La build «{}» no tiene la pieza número {indice}", b.nombre)),

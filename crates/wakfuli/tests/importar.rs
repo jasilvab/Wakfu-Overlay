@@ -1,5 +1,5 @@
 //! Pruebas del importador de Wakfuli sin red: con una respuesta reducida (la misma de
-//! tests/test_wakfuli.py) y con una build pública real guardada en `build_real.json`
+//! la versión Python anterior) y con una build pública real guardada en `fixtures/build_real.json`
 //! («kana v2», d7d273b2-86d2-44d8-a00b-ba93d48407a4, bajada una vez para estas pruebas).
 
 use std::path::PathBuf;
@@ -41,7 +41,7 @@ fn reducida() -> Value {
 }
 
 fn real() -> Value {
-    let ruta = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests").join("build_real.json");
+    let ruta = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/build_real.json");
     serde_json::from_str(&std::fs::read_to_string(ruta).expect("fixture")).expect("json")
 }
 
