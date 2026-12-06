@@ -1,0 +1,63 @@
+{
+  // «Run and Debug» (⇧⌘D): elige una opción y pulsa ▶ (o F5). Compila lo que haga falta antes de abrir.
+  // Depurador: CodeLLDB (vadimcn.vscode-lldb). Puntos de interrupción en el código Rust del back y del puente.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Wakfu Companion (app + overlay)",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/target/debug/wakfu-companion",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "env": { "WAKFU_OVERLAY_ROOT": "${workspaceFolder}" },
+      "preLaunchTask": "Compilar app (debug)",
+      "terminal": "console"
+    },
+    {
+      "name": "Wakfu Companion · editar diseño del overlay",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/target/debug/wakfu-companion",
+      "args": ["--editar"],
+      "cwd": "${workspaceFolder}",
+      "env": { "WAKFU_OVERLAY_ROOT": "${workspaceFolder}" },
+      "preLaunchTask": "Compilar app (debug)",
+      "terminal": "console"
+    },
+    {
+      "name": "Wakfu Companion · solo overlay",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/target/debug/wakfu-companion",
+      "args": ["--solo-overlay"],
+      "cwd": "${workspaceFolder}",
+      "env": { "WAKFU_OVERLAY_ROOT": "${workspaceFolder}" },
+      "preLaunchTask": "Compilar app (debug)",
+      "terminal": "console"
+    },
+    {
+      "name": "Wakfu Companion · registro detallado (WAKFU_DEBUG)",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/target/debug/wakfu-companion",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "env": { "WAKFU_OVERLAY_ROOT": "${workspaceFolder}", "WAKFU_DEBUG": "1" },
+      "preLaunchTask": "Compilar app (debug)",
+      "terminal": "console"
+    },
+    {
+      "name": "Pruebas del puente (src-tauri)",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--no-run", "-p", "wakfu-companion"],
+        "env": { "PATH": "${env:HOME}/.cargo/bin:${env:PATH}" }
+      },
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Compilar interfaz"
+    }
+  ]
+}

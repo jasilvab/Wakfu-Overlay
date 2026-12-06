@@ -1,0 +1,56 @@
+{
+  // Tareas que usa «Run and Debug» (launch.json). También se lanzan con ⇧⌘B o «Tasks: Run Task».
+  "version": "2.0.0",
+  "options": {
+    // rustup instala cargo y trunk aquí; VS Code no siempre carga el PATH de la terminal
+    "env": { "PATH": "${env:HOME}/.cargo/bin:${env:PATH}" }
+  },
+  "tasks": [
+    {
+      "label": "Compilar interfaz",
+      "detail": "Leptos → WebAssembly (ui/dist), que la app incrusta al compilar",
+      "type": "shell",
+      "command": "trunk build",
+      "options": { "cwd": "${workspaceFolder}/ui", "env": { "PATH": "${env:HOME}/.cargo/bin:${env:PATH}" } },
+      "problemMatcher": ["$rustc"],
+      "presentation": { "reveal": "silent", "panel": "shared", "clear": true }
+    },
+    {
+      "label": "Compilar app (debug)",
+      "detail": "interfaz + app → target/debug/wakfu-companion",
+      "type": "shell",
+      "command": "cargo build -p wakfu-companion",
+      "dependsOn": ["Compilar interfaz"],
+      "dependsOrder": "sequence",
+      "problemMatcher": ["$rustc"],
+      "presentation": { "reveal": "silent", "panel": "shared" },
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Pruebas",
+      "detail": "cargo test (necesita la interfaz compilada)",
+      "type": "shell",
+      "command": "cargo test",
+      "dependsOn": ["Compilar interfaz"],
+      "dependsOrder": "sequence",
+      "problemMatcher": ["$rustc"],
+      "group": { "kind": "test", "isDefault": true }
+    },
+    {
+      "label": "Interfaz en el navegador (demo)",
+      "detail": "trunk serve con datos de ejemplo: abre http://localhost:8080/?demo=1",
+      "type": "shell",
+      "command": "open 'http://localhost:8080/?demo=1' & trunk serve",
+      "options": { "cwd": "${workspaceFolder}/ui", "env": { "PATH": "${env:HOME}/.cargo/bin:${env:PATH}" } },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Crear lanzador de macOS",
+      "detail": "scripts/lanzador-mac.sh: compila en modo optimizado y crea ~/Applications/Wakfu Companion.app",
+      "type": "shell",
+      "command": "scripts/lanzador-mac.sh",
+      "problemMatcher": ["$rustc"]
+    }
+  ]
+}

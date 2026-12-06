@@ -45,6 +45,7 @@ cargo test                        # pruebas del back (default-members)
 cargo test -p wakfu-almacen       # pruebas de un crate
 scripts/lanzador-mac.sh [--debug] # macOS: compila y crea ~/Applications/Wakfu Companion.app
 ```
+VS Code: «Run and Debug» (`.vscode/launch.json`, CodeLLDB) compila interfaz + app y abre `target/debug/wakfu-companion`; tareas en `.vscode/tasks.json`.
 macOS: sin detección de «Wakfu activo» (overlay siempre visible); transparencia vía feature `macos-private-api`.
 Linux necesita `webkit2gtk-4.1`, `libayatana-appindicator`; opcional `gtk-layer-shell` (feature `capa`).
 
