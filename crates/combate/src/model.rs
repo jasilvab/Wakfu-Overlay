@@ -161,12 +161,18 @@ impl Fight {
         }
     }
 
-    /// [(actor, total, fuentes)] ordenado de mayor a menor.
+    /// [(actor, total, fuentes)] ordenado de mayor a menor. Con `allies_only`, solo tu equipo (y sus
+    /// invocaciones); si aún no se sabe quién es tu equipo (el programa se abrió a mitad del combate),
+    /// al menos fuera los que el juego marca como IA.
     pub fn rows(&self, tab: usize, allies_only: bool) -> Vec<(&str, i64, &Sources)> {
-        let filt = allies_only && !self.allies.is_empty();
+        let conocidos = !self.allies.is_empty();
         let mut out: Vec<(&str, i64, &Sources)> = self.stats[tab]
             .iter()
-            .filter(|(actor, _)| !filt || self.team(actor) == Some('A'))
+            .filter(|(actor, _)| match (allies_only, conocidos) {
+                (false, _) => true,
+                (true, true) => self.team(actor) == Some('A'),
+                (true, false) => self.team(actor) != Some('E'),
+            })
             .map(|(actor, s)| (actor.as_str(), s.values().map(|e| e.value).sum::<i64>(), s))
             .filter(|r| r.1 > 0)
             .collect();

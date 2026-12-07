@@ -116,18 +116,12 @@ fn principal(e: Estado) -> impl IntoView {
         <div class="ov-ms"></div>
         {opciones_equipos(e)}
         <div class="ov-ms"></div>
-        {opcion("Solo aliados".into(), Some(o.solo_aliados), None, None, move || {
-            e.opciones.update(|o| o.solo_aliados = !o.solo_aliados);
-            e.menu.set(None);
-            e.guardar();
-            e.refrescar();
-        })}
         {opcion("Mostrar nombres".into(), Some(o.nombres), None, None, move || {
             e.opciones.update(|o| o.nombres = !o.nombres);
             e.menu.set(None);
             e.guardar();
         })}
-        {opcion("Dejar pasar los clics al juego".into(), Some(o.paso), None, None, move || {
+        {opcion("Solo para ver (el ratón va al juego)".into(), Some(o.paso), None, None, move || {
             e.opciones.update(|o| o.paso = !o.paso);
             e.menu.set(None);
             e.guardar();

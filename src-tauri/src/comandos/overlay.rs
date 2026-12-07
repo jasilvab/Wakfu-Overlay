@@ -36,7 +36,7 @@ pub fn pantalla_guardada() -> Option<String> {
 }
 
 /// Zonas donde el overlay acepta el ratón: rectángulos [x, y, ancho, alto] en px CSS.
-/// `todo`: editando, toda la pantalla acepta el ratón. `paso`: «dejar pasar los clics».
+/// `todo`: editando, toda la pantalla acepta el ratón. `paso`: «solo para ver» (nunca acepta el ratón).
 #[tauri::command(rename_all = "snake_case")]
 pub fn overlay_zonas(app: AppHandle, estado: State<Estado>, rects: Vec<[f64; 4]>, todo: bool, paso: bool) {
     let cambio_paso = match estado.zonas.lock() {
@@ -115,10 +115,10 @@ pub fn overlay_en_juego(estado: State<Estado>) -> bool {
 /// ¿El overlay deja pasar todos los clics al juego? (lo último que mandó con `overlay_zonas`)
 #[tauri::command(rename_all = "snake_case")]
 pub fn overlay_paso(estado: State<Estado>) -> bool {
-    estado.zonas.lock().map(|z| z.paso).unwrap_or(false)
+    estado.zonas.lock().map(|z| z.paso).unwrap_or(true)
 }
 
-/// Lo mismo que elegir «Editar diseño del overlay» (`editar`) o «Dejar pasar los clics al juego»
+/// Lo mismo que elegir «Editar diseño del overlay» (`editar`) o «Overlay solo para ver»
 /// (`paso`) en la bandeja, desde la app: se reenvía al overlay con el evento `menu`.
 #[tauri::command(rename_all = "snake_case")]
 pub fn overlay_menu(app: AppHandle, id: String) -> Result<(), String> {

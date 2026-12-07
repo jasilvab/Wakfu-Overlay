@@ -50,6 +50,7 @@ macOS: sin detección de «Wakfu activo» (overlay siempre visible); transparenc
 Linux necesita `webkit2gtk-4.1`, `libayatana-appindicator`; opcional `gtk-layer-shell` (feature `capa`).
 
 ## Estado
+- 2026-12-07: overlay «solo para ver» por defecto (`Opciones.paso=true`, `overlay.json` con `v: 2` migra los viejos y oculta «Daño de monstruos»); en Linux `WEBKIT_DISABLE_COMPOSITING_MODE=1` contra trozos que se borran al pasar el ratón (sin verificar en Linux). Daño solo de tu equipo (`Fight::rows` + filtro por catálogo en `view.rs`).
 - 2026-12-06: buscador de equipables en `ui/src/features/builds/editor/buscador/` (filtros por nivel mín./máx. y franjas, rareza, categoría, características con mínimo, orden; `Filtro.tipos` y `Filtro.minimos` en el back).
 - 2026-12-06: estilo inspirado en Wakfu (petróleo + oro, versión propia) en app y overlay; navegación en 3 grupos y franja del overlay (`ui/src/app/franja.rs`). Visibilidad del overlay robusta en `src-tauri/src/primer_plano.rs` (histéresis, toques, ventanas propias). Diseños en el lienzo https://claude.ai/artifact/HUkuLJKMY6VHuxugeXciFC (incluye el buscador de equipo por características, aún sin implementar).
 - 2026-12-05: se eliminó el código legado (versión Python/PyQt, app HTML y `overlay-rs/`); sigue en el historial (commit b879a67).

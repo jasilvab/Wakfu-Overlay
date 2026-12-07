@@ -244,7 +244,8 @@ impl Estado {
                 equipo: opciones.equipo.clone(),
                 combate: self.fijado.get_untracked(),
                 actual: self.vista.with_untracked(|v| v.as_ref().and_then(|v| v.fight.as_ref()).map(|f| f.id)),
-                solo_aliados: opciones.solo_aliados,
+                // solo tu equipo: el daño de los monstruos no se enseña
+                solo_aliados: true,
             };
             let res = if demo::activo() { Ok(demo::vista()) } else { api::combate::vista(&req).await };
             match res {

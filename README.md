@@ -72,7 +72,9 @@ En el escritorio y en el menú de aplicaciones está el lanzador **Wakfu Compani
 - **Visibilidad:** el overlay solo se ve mientras Wakfu es la ventana activa; mientras editas su diseño se ve siempre.
 - **Cerrar:** al cerrar la ventana de la app se cierra también el overlay.
 - **Una sola copia:** si lo abres otra vez, solo vuelve al frente la app.
-- **Bandeja:** desde el icono puedes abrir la app, editar el diseño del overlay, dejar pasar los clics al juego, cambiar de pantalla y salir. Lo mismo está en el clic derecho sobre cualquier módulo del overlay.
+- **Solo para ver (por defecto):** el overlay no acepta el ratón: los clics y el paso del ratón van siempre al juego. Para moverlo o tocarlo, «Editar overlay» en la app o en la bandeja; «Overlay: interactivo» lo vuelve clicable (pestañas del medidor, detalle, clic derecho).
+- **Bandeja:** desde el icono puedes abrir la app, editar el diseño del overlay, cambiar entre «solo para ver» e interactivo, cambiar de pantalla y salir.
+- **Solo tu equipo:** el medidor y la pantalla de combates enseñan solo a tus personajes y sus invocaciones; el módulo «Daño de monstruos» empieza oculto (se activa al editar el diseño).
 - **Primera vez:** copia tus datos de la versión anterior (`datos/*.json`) a `companion.db`.
 
 ### Compilar

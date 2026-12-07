@@ -18,7 +18,7 @@ pub struct ViewReq {
     pub equipo: Option<String>,   // clave de View.teams[].key; None = automático
     pub combate: Option<u64>,     // FightView.id fijado; None = seguir el último
     pub actual: Option<u64>,      // combate que se está viendo (para no saltar de cliente)
-    pub solo_aliados: bool,       // por defecto true (si falta en el JSON)
+    pub solo_aliados: bool,       // por defecto true; la app y el overlay mandan siempre true (sin equipo conocido, fuera la IA y los nombres de monstruo)
 }
 
 pub struct View {

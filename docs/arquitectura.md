@@ -76,7 +76,7 @@ docs/             esta documentación; docs/comandos/<función>.md describe los 
 | `datos` | nombre de la colección | algo cambió en la base de datos |
 | `menu` | id | elección en la bandeja |
 | `pantalla` | nombre del monitor | el overlay cambió de monitor |
-| `paso` | bool | cambió «dejar pasar los clics» del overlay |
+| `paso` | bool | cambió «solo para ver» del overlay (el ratón va al juego) |
 
 - **Tipos**: siempre los de `crates/modelo`. La interfaz no define sus propias copias.
 - **Ventanas**: `app` (normal, al cerrarla se cierra todo) y `overlay` (transparente, siempre encima, solo visible con Wakfu activo o editando).

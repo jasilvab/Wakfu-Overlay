@@ -1,5 +1,5 @@
 //! Franja del overlay, arriba de cada pantalla de la app: si se ve sobre el juego ahora mismo y
-//! atajos a lo mismo que ofrece la bandeja («Editar diseño», «Dejar pasar los clics»).
+//! atajos a lo mismo que ofrece la bandeja («Editar diseño», «solo para ver» o interactivo).
 //!
 //! Deja claro que la app y el overlay son una capa tuya sobre Wakfu, que solo lee sus logs.
 
@@ -42,7 +42,7 @@ fn enviar(id: &'static str, error: RwSignal<Option<String>>) {
 pub fn FranjaOverlay() -> impl IntoView {
     let visto = RwSignal::new(if api::hay_back() { Visto::Esperando } else { Visto::Demo });
     let error = RwSignal::new(None::<String>);
-    let paso = RwSignal::new(false);
+    let paso = RwSignal::new(true);
     if api::hay_back() {
         // si llega un evento antes que la respuesta inicial, manda el evento (es más reciente)
         let con_evento = StoredValue::new(false);
@@ -51,7 +51,7 @@ pub fn FranjaOverlay() -> impl IntoView {
             paso.set(p);
         });
         spawn_local(async move {
-            let inicial = api::overlay::paso().await.unwrap_or(false);
+            let inicial = api::overlay::paso().await.unwrap_or(true);
             if !con_evento.get_value() {
                 paso.set(inicial);
             }
@@ -74,14 +74,15 @@ pub fn FranjaOverlay() -> impl IntoView {
             <span class="franja-nota muted">"Solo lee los logs: nunca toca el juego."</span>
             {move || error.get().map(|e| view! { <span class="franja-error" role="alert">{e}</span> })}
             <span class="franja-acciones">
+                // «solo para ver» (lo normal): el ratón siempre va al juego y el overlay nunca se toca
                 <button
                     class="btn sm"
-                    class:activo=move || paso.get()
-                    aria-pressed=move || paso.get().to_string()
+                    class:activo=move || !paso.get()
+                    aria-pressed=move || (!paso.get()).to_string()
                     disabled=sin_back
                     on:click=move |_| enviar("paso", error)
                 >
-                    {move || if paso.get() { "Clics al juego: sí" } else { "Dejar pasar los clics" }}
+                    {move || if paso.get() { "Overlay: solo para ver" } else { "Overlay: interactivo" }}
                 </button>
                 <button class="btn sm oro" disabled=sin_back on:click=move |_| enviar("editar", error)>
                     <Icon d=ico::EDIT size=15 w=2.0 />

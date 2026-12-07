@@ -16,7 +16,7 @@ use crate::ventanas::{app as ventana_app, overlay};
 pub fn construir(app: &AppHandle) -> tauri::Result<()> {
     let abrir = MenuItem::with_id(app, "app", "Abrir la app", true, None::<&str>)?;
     let editar = MenuItem::with_id(app, "editar", "Editar diseño del overlay", true, None::<&str>)?;
-    let paso = CheckMenuItem::with_id(app, "paso", "Dejar pasar los clics al juego", true, false, None::<&str>)?;
+    let paso = CheckMenuItem::with_id(app, "paso", "Overlay solo para ver (el ratón va al juego)", true, true, None::<&str>)?;
     let pantalla = MenuItem::with_id(app, "pantalla", "Pasar a la otra pantalla", true, None::<&str>)?;
     let salir = MenuItem::with_id(app, "salir", "Salir", true, None::<&str>)?;
     let sep0 = PredefinedMenuItem::separator(app)?;

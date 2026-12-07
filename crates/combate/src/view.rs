@@ -134,6 +134,8 @@ impl Core {
             .map(|t| {
                 f.rows(t, allies_only)
                     .into_iter()
+                    // sin equipo conocido: fuera los monstruos y sus invocaciones (cuenta quién es el dueño)
+                    .filter(|(actor, _, _)| !allies_only || !f.allies.is_empty() || !self.images.is_monster(f.owner_of(actor)))
                     .map(|(actor, total, sources)| {
                         let breed = f.breed.get(actor).copied();
                         let class = f.class_of(actor);

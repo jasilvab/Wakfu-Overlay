@@ -13,14 +13,21 @@ use tauri::menu::CheckMenuItem;
 use tauri::Wry;
 
 /// Zonas donde la ventana del overlay acepta el ratón (en px CSS, relativas a la ventana).
-#[derive(Default, Debug)]
+#[derive(Debug)]
 pub struct Zonas {
     /// rectángulos [x, y, ancho, alto] de los módulos
     pub rects: Vec<[f64; 4]>,
     /// editando el diseño: toda la pantalla acepta el ratón
     pub todo: bool,
-    /// «dejar pasar los clics»: nunca acepta el ratón (salvo editando)
+    /// «solo para ver» (lo normal): nunca acepta el ratón (salvo editando)
     pub paso: bool,
+}
+
+impl Default for Zonas {
+    /// Hasta que el overlay mande las suyas: «solo para ver», como la casilla de la bandeja al arrancar.
+    fn default() -> Self {
+        Zonas { rects: Vec::new(), todo: false, paso: true }
+    }
 }
 
 pub struct Estado {
@@ -44,7 +51,7 @@ pub struct Estado {
     pub raiz: PathBuf,
     /// imágenes ya recortadas por `wo://…?trim` (ruta relativa → PNG)
     pub recortes: Mutex<HashMap<String, Vec<u8>>>,
-    /// casilla «Dejar pasar los clics» del menú de la bandeja (para marcarla desde el overlay)
+    /// casilla «Overlay solo para ver» del menú de la bandeja (para marcarla desde el overlay)
     pub item_paso: Mutex<Option<CheckMenuItem<Wry>>>,
 }
 

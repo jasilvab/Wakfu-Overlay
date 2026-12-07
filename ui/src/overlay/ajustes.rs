@@ -3,16 +3,21 @@
 //!
 //! ```json
 //! { "modules": { "combate": { "x": 24, "y": 56, "scale": 1, "show": true }, … },
-//!   "solo_aliados": true, "nombres": true, "paso": false, "opacidad": 1, "equipo": null, "pantalla": null }
+//!   "nombres": true, "paso": true, "opacidad": 1, "equipo": null, "pantalla": null, "v": 2 }
 //! ```
 //!
-//! Las claves que no se conocen se conservan tal cual.
+//! Las claves que no se conocen se conservan tal cual. `v` es la versión de los ajustes: al cargar
+//! unos más viejos que [`VERSION`] se aplican los cambios de valores por defecto (ver [`cargar`]).
 
 use leptos::prelude::*;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
 use super::{Estado, Id};
+
+/// Versión de `overlay.json`. 2: el overlay es «solo para ver» (los clics van al juego) y el módulo
+/// «Daño de monstruos» empieza oculto.
+pub const VERSION: i64 = 2;
 
 /// Posición, tamaño y visibilidad de un módulo. `x` es el borde izquierdo, el derecho o el centro
 /// según [`super::Ancla`].
@@ -28,11 +33,9 @@ pub struct Modulo {
 #[derive(Clone, PartialEq, Debug, Serialize, Deserialize)]
 pub struct Opciones {
     #[serde(default = "si")]
-    pub solo_aliados: bool,
-    #[serde(default = "si")]
     pub nombres: bool,
-    /// «dejar pasar los clics al juego»
-    #[serde(default)]
+    /// «solo para ver»: los clics (y el ratón) van al juego; solo se toca editando el diseño
+    #[serde(default = "si")]
     pub paso: bool,
     #[serde(default = "uno")]
     pub opacidad: f64,
@@ -55,14 +58,14 @@ fn uno() -> f64 {
 
 impl Default for Opciones {
     fn default() -> Self {
-        Opciones { solo_aliados: true, nombres: true, paso: false, opacidad: 1.0, equipo: None, pantalla: None, resto: Map::new() }
+        Opciones { nombres: true, paso: true, opacidad: 1.0, equipo: None, pantalla: None, resto: Map::new() }
     }
 }
 
 /// Disposición por defecto para una ventana de `ancho` px, agrupada por zonas:
 /// - izquierda, **combate**: estado del combate y el medidor (que crece hacia abajo sin tope de filas);
 /// - arriba al centro, **misiones**: caza Modulox;
-/// - derecha, **enemigos**: contra quién luchas y, debajo, quién te pega;
+/// - derecha, **enemigos**: contra quién luchas y, debajo, quién te pega (oculto: solo se ve tu equipo);
 /// - centro, **avisos de botín** (por debajo de la zona de misiones).
 pub fn por_defecto(ancho: f64) -> [Modulo; 6] {
     let y0 = 56.0;
@@ -70,7 +73,8 @@ pub fn por_defecto(ancho: f64) -> [Modulo; 6] {
     Id::TODOS.map(|id| match id {
         Id::Combate => m(24.0, y0),
         Id::Medidor => m(24.0, y0 + 64.0),
-        Id::Monstruos => m((ancho - 324.0).max(24.0), y0 + 100.0), // bajo las fichas de enemigos
+        // bajo las fichas de enemigos; oculto de entrada (el daño de los monstruos no interesa)
+        Id::Monstruos => Modulo { show: false, ..m((ancho - 324.0).max(24.0), y0 + 100.0) },
         Id::Caza => m((ancho / 2.0 - 150.0).max(24.0).round(), y0),
         Id::Enemigos => m(ancho - 24.0, y0),                // x = borde derecho
         Id::Avisos => m((ancho / 2.0).round(), y0 + 170.0), // x = centro
@@ -84,8 +88,16 @@ pub fn cargar(e: &Estado, texto: &str) {
         return;
     };
     let guardados = todo.remove("modules");
+    let viejos = todo.remove("v").and_then(|v| v.as_i64()).unwrap_or(1) < VERSION;
+    // ya no se usa: el overlay y la app enseñan siempre solo tu equipo
+    todo.remove("solo_aliados");
     match serde_json::from_value::<Opciones>(Value::Object(todo)) {
-        Ok(o) => e.opciones.set(o),
+        Ok(mut o) => {
+            if viejos {
+                o.paso = true;
+            }
+            e.opciones.set(o)
+        }
         Err(err) => super::avisar_error(format!("overlay.json: {err}")),
     }
     let base = por_defecto(e.tam.get_untracked().0);
@@ -104,8 +116,14 @@ pub fn cargar(e: &Estado, texto: &str) {
             if let Some(v) = g.get("show").and_then(Value::as_bool) {
                 m.show = v;
             }
+            if viejos && id == Id::Monstruos {
+                m.show = false;
+            }
         }
         e.modulo(id).set(m);
+    }
+    if viejos {
+        e.guardar(); // que la migración quede escrita (con `v`) aunque no se toque nada
     }
 }
 
@@ -140,5 +158,6 @@ pub fn a_json(e: &Estado) -> String {
         }
     }
     todo.insert("modules".into(), Value::Object(modulos));
+    todo.insert("v".into(), Value::from(VERSION));
     serde_json::to_string_pretty(&Value::Object(todo)).unwrap_or_else(|_| "{}".into())
 }

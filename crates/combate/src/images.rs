@@ -71,6 +71,11 @@ impl Images {
         self.existing(format!("img/monstruos/{}.png", m.gfx))
     }
 
+    /// ¿Es el nombre de un monstruo del juego? (aunque no tenga imagen)
+    pub fn is_monster(&self, name: &str) -> bool {
+        self.monsters.contains_key(&norm(name))
+    }
+
     pub fn is_boss(&self, name: &str) -> bool {
         self.monsters.get(&norm(name)).is_some_and(|m| m.boss)
     }

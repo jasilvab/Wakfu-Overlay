@@ -311,3 +311,47 @@ fn old_hunt_is_ignored() {
     t.feed(&info("03:00:00", "La misión Caza de los jefes, 96 a 110 ha comenzado."), reference, reference + chrono::Duration::days(1));
     assert!(t.hunt.is_none());
 }
+
+#[test]
+fn allies_only_hides_ai_even_without_known_allies() {
+    let mut h = History::new(5);
+    let seq = h.new_fight(0, None);
+    let f = h.get_mut(seq).unwrap();
+    f.ai.insert("Eskualo lancero".into());
+    f.add(DANO, "Eskualo lancero", "Lanzada", 300, None, false);
+    f.add(DANO, "Logolidas", "Flecha", 500, None, false);
+    let solo: Vec<&str> = f.rows(DANO, true).into_iter().map(|r| r.0).collect();
+    assert_eq!(solo, ["Logolidas"]);
+    assert_eq!(f.rows(DANO, false).len(), 2);
+}
+
+#[test]
+fn allies_only_keeps_ai_marked_summon_of_known_ally() {
+    let mut h = History::new(5);
+    let seq = h.new_fight(0, None);
+    let f = h.get_mut(seq).unwrap();
+    f.allies.insert("Logolidas".into());
+    f.ai.insert("Eskualo lancero".into());
+    f.ai.insert("Jalató".into());
+    f.summons.insert("Jalató".into(), "Logolidas".into());
+    f.summons.insert("Cría de eskualo".into(), "Eskualo lancero".into());
+    for actor in ["Jalató", "Cría de eskualo", "Eskualo lancero", "Desconocido"] {
+        f.add(DANO, actor, "Golpe", 100, None, false);
+    }
+    let solo: Vec<_> = f.rows(DANO, true).into_iter().map(|r| r.0).collect();
+    assert_eq!(solo, ["Jalató"]);
+}
+
+#[test]
+fn damage_from_an_allied_summon_is_credited_to_its_owner() {
+    let h = run(&with(
+        base(),
+        &[
+            join("10:00:01", 77, "Jalató", 123, -18, true),
+            c("10:00:02", "Logolidas: Invoca un(a) Jalató"),
+            c("10:00:03", "Jalató lanza el hechizo Mordisco."),
+            c("10:00:04", "Eskualo lancero: -120 PdV (tierra)"),
+        ],
+    ));
+    assert_eq!(totals(&h, DANO), HashMap::from([("Logolidas".to_string(), 120)]));
+}

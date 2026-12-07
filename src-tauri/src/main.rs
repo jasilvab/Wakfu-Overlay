@@ -151,6 +151,11 @@ fn main() {
         if std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none() {
             std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
         }
+        // en una ventana transparente, la composición acelerada de WebKitGTK repinta mal lo que
+        // cambia al pasar el ratón (trozos del overlay que se borran); `=0` en el entorno la deja puesta
+        if std::env::var_os("WEBKIT_DISABLE_COMPOSITING_MODE").is_none() {
+            std::env::set_var("WEBKIT_DISABLE_COMPOSITING_MODE", "1");
+        }
     }
     #[cfg(not(target_os = "linux"))]
     let _ = (args.wayland, args.x11);

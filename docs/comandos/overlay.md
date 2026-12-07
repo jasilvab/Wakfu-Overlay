@@ -25,7 +25,7 @@ de un rectángulo (y con Wakfu activo).
 
 - **Argumentos**: `{ rects: [[x, y, ancho, alto], …], todo: bool, paso: bool }` en px CSS relativos a la ventana.
   - `todo`: editando el diseño, toda la pantalla acepta el ratón.
-  - `paso`: «dejar pasar los clics»: nunca acepta el ratón (salvo con `todo`). Marca también la casilla del menú de la bandeja.
+  - `paso`: «solo para ver» (lo normal desde `v: 2` de `overlay.json`): nunca acepta el ratón (salvo con `todo`). Marca también la casilla del menú de la bandeja.
 - **Respuesta**: nada.
 
 ```js
@@ -74,7 +74,7 @@ se puso delante. La lógica está en `src-tauri/src/primer_plano.rs`.
 
 ### `overlay_menu`
 
-Lo mismo que elegir en la bandeja «Editar diseño del overlay» o «Dejar pasar los clics al juego», desde la app.
+Lo mismo que elegir en la bandeja «Editar diseño del overlay» o «Overlay solo para ver», desde la app.
 
 - **Argumentos**: `{ id: "editar" | "paso" }`.
 - **Respuesta**: `Result<(), String>`. Emite `menu` (carga: el id) solo al overlay.
@@ -102,7 +102,7 @@ Lo mismo que elegir en la bandeja «Editar diseño del overlay» o «Dejar pasar
 | Evento | Carga | Cuándo |
 |---|---|---|
 | `juego` | `bool` | Wakfu entra (`true`) o sale (`false`) del primer plano |
-| `menu` | `String` (id) | elección en la bandeja que debe hacer la interfaz: `"editar"` (editar diseño), `"paso"` (casilla «Dejar pasar los clics»: la interfaz alterna su estado y llama a `overlay_zonas`) |
+| `menu` | `String` (id) | elección en la bandeja que debe hacer la interfaz: `"editar"` (editar diseño), `"paso"` (casilla «Overlay solo para ver»: la interfaz alterna su estado y llama a `overlay_zonas`) |
 | `pantalla` | `String` (nombre del monitor) | el overlay cambió de monitor (desde la bandeja o siguiendo a Wakfu): guarda `"pantalla"` en los ajustes |
 
 Las opciones «Abrir la app», «Pasar a la otra pantalla» y «Salir» de la bandeja las hace el back solo.
